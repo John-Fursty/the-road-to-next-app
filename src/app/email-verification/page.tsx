@@ -1,15 +1,17 @@
-import Link from "next/link";
 import { CardCompact } from "@/components/card-compact";
 import { EmailVerificationForm } from "@/features/auth/components/email-verification-form";
 import { EmailVerificationResendForm } from "@/features/auth/components/email-verification-resend-form";
+import { useTranslations } from "next-intl";
 
 const EmailVerificationPage = () => {
+  const t = useTranslations("Pages.EmailVerification");
+
   return (
     <>
       <div className="flex flex-col justify-center items-center flex-1">
         <CardCompact
-          title="Verify Email"
-          description="Please verify your email to continue"
+          title={t("Title")}
+          description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
           content={
             <div className="flex flex-col gap-y-2">

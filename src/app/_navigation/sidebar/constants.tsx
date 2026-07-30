@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import {
   LucideBook,
   LucideBookCopy,
@@ -14,34 +16,38 @@ import {
 } from "@/paths";
 import { NavItem } from "./types";
 
-export const navItems: NavItem[] = [
-  {
-    title: "All tickets",
-    icon: <LucideLibrary />,
-    href: homePath(),
-  },
-  {
-    title: "Our tickets",
-    icon: <LucideBookCopy />,
-    href: ticketsByOrganizationPath(),
-  },
-  {
-    title: "My tickets",
-    icon: <LucideBook />,
-    href: ticketsPath(),
-  },
-  {
-    separator: true,
-    title: "Account",
-    icon: <LucideCircleUser />,
-    href: accountProfilePath(),
-  },
-  {
-    title: "Organizations",
-    icon: <LucideUsers />,
-    href: organizationsPath(),
-  },
-];
+export const useNavItems = (): NavItem[] => {
+  const t = useTranslations("Sidebar");
+
+  return [
+    {
+      title: t("FirstSection"),
+      icon: <LucideLibrary />,
+      href: homePath(),
+    },
+    {
+      title: t("SecondSection"),
+      icon: <LucideBookCopy />,
+      href: ticketsByOrganizationPath(),
+    },
+    {
+      title: t("ThirdSection"),
+      icon: <LucideBook />,
+      href: ticketsPath(),
+    },
+    {
+      separator: true,
+      title: t("FourthSection"),
+      icon: <LucideCircleUser />,
+      href: accountProfilePath(),
+    },
+    {
+      title: t("FifthSection"),
+      icon: <LucideUsers />,
+      href: organizationsPath(),
+    },
+  ];
+};
 
 export const closedClassName =
   "text-background opacity-0 transition-all duration-300 group-hover:z-40 group-hover:ml-4 group-hover:rounded group-hover:bg-foreground group-hover:p-2 group-hover:opacity-100";

@@ -9,6 +9,7 @@ import {
 } from "../ui/select";
 import { useTransition } from "react";
 import { PAGE_SIZES } from "./constants";
+import { useTranslations } from "next-intl";
 
 type PageAndSize = {
   page: number;
@@ -26,6 +27,8 @@ const Pagination = ({
   onPagination,
   paginationMetadata: { count, hasNextPage },
 }: PaginationProps) => {
+  const t = useTranslations("Pagination");
+
   const startOffset = pagination.page * pagination.size + 1;
   const endOffset = startOffset - 1 + pagination.size;
   const actualEndOffset = Math.min(endOffset, count);
@@ -57,7 +60,7 @@ const Pagination = ({
       disabled={pagination.page < 1 || isPending}
       onClick={handlePreviousPage}
     >
-      Previous
+      {t("Previous")}
     </Button>
   );
 
@@ -68,7 +71,7 @@ const Pagination = ({
       disabled={!hasNextPage || isPending}
       onClick={handleNextPage}
     >
-      Next
+      {t("Next")}
     </Button>
   );
 

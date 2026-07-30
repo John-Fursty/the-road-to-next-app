@@ -1,0 +1,175 @@
+{
+  "AccountDropdown": {
+    "Label": "My Account",
+    "Profile": "Profile",
+    "Password": "Password",
+    "SignOut": "Sign Out",
+    "SignUp": "Sign Up",
+    "SignIn": "Sign In"
+  },
+
+  "TicketBounty": {
+    "Logo": "The website of Informatics teacher Natalia Viktorovna Rybachonak"
+  },
+
+  "Pagination": {
+    "Next": "Next",
+    "Previous": "Previous",
+    "Cancel": "Cancel"
+  },
+
+  "Sidebar": {
+    "FirstSection": "All material",
+    "SecondSection": "Our material",
+    "ThirdSection": "My material",
+    "FourthSection": "Account",
+    "FifthSection": "Classes"
+  },
+  "Profile": {
+    "PasswordTitle": "Password",
+    "PasswordDescription": "Keep your account secure",
+    "PasswordChangeTitle": "Change password",
+    "PasswordChangeDescription": "Enter your current passwort",
+    "ProfileLabel": "Profile",
+    "PasswordLabel": "Password"
+  },
+  "Credentials": {
+    "FirstTitle": "Memberships",
+    "SecondTitle": "Invitation",
+    "ThirdTitle": "Credentials"
+  },
+
+  "Pages": {
+    "Organization": {
+      "Create": {
+        "Title": "Create classes",
+        "Description": "Create a new class"
+      },
+      "Credentials": {
+        "Title": "Credentials",
+        "Description": "Manage your organization's API secrets"
+      },
+      "Invitations": {
+        "Title": "Invitations",
+        "Description": "Manage members in organization's invitations"
+      },
+      "Memberships": {
+        "Title": "Memberships",
+        "Description": "Manage members in your organization"
+      },
+
+      "LinkLabel": "Create class",
+      "Title": "Classes",
+      "Description": "All your classes"
+    },
+
+    "Ticket": {
+      "Edit": {
+        "Title": "Edit Ticket",
+        "Description": "Edit an current ticket",
+        "BreadCrumbs": {
+          "FirstBreadCrumb": "Material",
+          "SecondBreadCrumb": "Edit"
+        }
+      },
+      "NotFound": {
+        "Label": "Ticket not found!",
+        "buttonLabel": "Go to Material"
+      },
+      "Organization": {
+        "HeadingDescription": "All tickets related to our organization",
+        "CardTitle": "Create Ticket",
+        "CardDescription": "A new ticket will be created"
+      },
+      "Create": {
+        "HeadingTitle": "My Material",
+        "HeadingDescription": "All your tickets at one place",
+        "Title": "Create Ticket",
+        "Description": "A new ticket will be created"
+      }
+    },
+
+    "EmailInvitation": {
+      "Title": "Invitation to Class",
+      "Description": "Accept the invitation to join the class"
+    },
+
+    "EmailVerification": {
+      "Title": "Verify Email",
+      "Description": "Please verify your email to continue"
+    },
+
+    "PasswordForgot": {
+      "Title": "Forgot password",
+      "Description": "Enter your email address to reset your password"
+    },
+
+    "PasswordResetPage": {
+      "Title": "New Password",
+      "Description": "Enter a new password for your account"
+    },
+
+    "SignIn": {
+      "Title": "Sign In",
+      "Description": "Sign in to your account",
+      "FirstLink": "No account yet?",
+      "SecondLink": "Forgot Password"
+    },
+
+    "SignUp": {
+      "Title": "Sign Up",
+      "Description": "Create account to get started",
+      "FirstLink": "Have an account? Sign In now."
+    },
+
+    "Home": {
+      "Title": "All Material",
+      "Description": "Material by everyone at one place"
+    }
+  },
+
+  "OnBoarding": {
+    "Title": "Create Organization",
+    "Description": "Create an organization to get started",
+    "SelectActive": {
+      "Title": "Select organization",
+      "Description": "Pick one class to work with"
+    }
+  },
+
+  "EmailVerification": {
+    "FirstPartText": "Hello",
+    "SecondPartText": "please verify your email address by using the following code:"
+  },
+
+  "EmailInvitation": {
+    "FirstPartText": "Hello there",
+    "SecondPartText": "invited you to join",
+    "ThirdPartText": "Click the link below to accept the invitation.",
+    "ButtonLabel": "Accept Invitation"
+  },
+
+  "EmailPasswordReset": {
+    "FirstPartText": "Hello",
+    "SecondPartText": "you have requested to reset your password. Click the button below to reset your password.",
+    "ButtonLabel": "Reset Password"
+  },
+
+  "ActionState": {
+    "SuccessUpload": "Attachment(s) uploaded",
+    "SuccessDeleted": "Attachment deleted",
+    "ErrorNotOwner": "Not the owner of this subject",
+    "ErrorNotFound": "Subject not found",
+    "ErrorNotAuthorized": "Not authorized"
+  },
+
+  "Attachments": {
+    "TitleUpload": "Upload File(s)",
+    "DescriptionUpload": "Attach images or PDFs",
+    "Title": "Attachments",
+    "Description": "Attached images or PDFs",
+    "FirstSchemaError": "The maximum file size is",
+    "SecondSchemaError": "File type is not supported",
+    "FileRequiredError": "File is required"
+  }
+}

@@ -10,8 +10,10 @@ import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import * as attachmentData from "../data";
 import * as attachmentSubjectDTO from "../dto/attachment-subject-dto";
+import { getTranslations } from "next-intl/server";
 
 export const deleteAttachment = async (id: string) => {
+  const t = await getTranslations("ActionState");
   const { user } = await getAuthOrRedirect();
 
   const attachment = await attachmentData.getAttachment(id);
@@ -27,11 +29,11 @@ export const deleteAttachment = async (id: string) => {
   }
 
   if (!subject || !attachment) {
-    return toActionState("ERROR", "Subject not found");
+    return toActionState("ERROR", t("ErrorNotFound"));
   }
 
   if (!isOwner(user, subject)) {
-    return toActionState("ERROR", "Not authorized");
+    return toActionState("ERROR", t("ErrorNotAuthorized"));
   }
 
   try {
@@ -55,5 +57,5 @@ export const deleteAttachment = async (id: string) => {
     return fromErrorToAction(error);
   }
 
-  return toActionState("SUCCESS", "Attachment deleted");
+  return toActionState("SUCCESS", t("SuccessDeleted"));
 };

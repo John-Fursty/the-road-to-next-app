@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Body,
   Container,
@@ -20,6 +21,8 @@ const EmailInvitation = ({
   fromOrganization,
   url,
 }: EmailInvitationProps) => {
+  const t = useTranslations("EmailInvitation");
+
   return (
     <Html>
       <Head />
@@ -28,8 +31,8 @@ const EmailInvitation = ({
           <Container>
             <Section>
               <Text>
-                Hello there, {fromUser}, invited you to join {fromOrganization}.
-                Click the link below to accept the invitation.
+                `{t("FirstPartText")}, {fromUser}, {t("SecondPartText")}{" "}
+                {fromOrganization}. {t("ThirdPartText")}`
               </Text>
             </Section>
             <Section>
@@ -37,7 +40,7 @@ const EmailInvitation = ({
                 href={url}
                 className="bg-black rounded text-white p-2 m-2"
               >
-                Accept Invitation
+                {t("ButtonLabel")}
               </Button>
             </Section>
           </Container>

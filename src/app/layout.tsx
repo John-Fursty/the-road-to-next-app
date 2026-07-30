@@ -15,6 +15,10 @@ import { SideBar } from "@/app/_navigation/sidebar/components/sidebar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { ReactQueryProvider } from "./_providers/react-query/react-query-provider";
+import HeaderWrapper from "@/features/layout/components/header-wrapper";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "@/components/language/get-locale";
+import { getMessages } from "next-intl/server";
 
 const geistHeading = Geist({ subsets: ["latin"], variable: "--font-heading" });
 
@@ -36,36 +40,41 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Road Next",
-  description: "My Road to Next application ...",
+  title: "Natalia Viktorovna Rybachonak",
+  description:
+    "The website of Informatics teacher Natalia Viktorovna Rybachonak",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       // className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, ebGaramond.variable, "font-sans", geist.variable, geistHeading.variable)}
     >
       <body className="">
-        <ThemeProvider>
-          <ReactQueryProvider>
-            <NuqsAdapter>
-              <Header />
-              <div className="flex h-screen overflow-hidden border-collapse">
-                <SideBar />
+        <NextIntlClientProvider locale={locale}>
+          <ThemeProvider>
+            <ReactQueryProvider>
+              <NuqsAdapter>
+                <HeaderWrapper />
+                <div className="flex h-screen overflow-hidden border-collapse">
+                  <SideBar />
 
-                <main className="min-h-screen flex-1 overflow-y-auto overflow-x-hidden py-24 px-8 bg-secondary/20 flex flex-col">
-                  {children}
-                </main>
-              </div>
-              <Toaster expand />
-            </NuqsAdapter>
-          </ReactQueryProvider>
-        </ThemeProvider>
+                  <main className="min-h-screen flex-1 overflow-y-auto overflow-x-hidden py-24 px-8 bg-secondary/20 flex flex-col">
+                    {children}
+                  </main>
+                </div>
+                <Toaster expand />
+              </NuqsAdapter>
+            </ReactQueryProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

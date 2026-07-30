@@ -4,6 +4,7 @@ import { Spinner } from "@/features/ticket/components/spinner";
 import { Suspense } from "react";
 import { OrganizationBreadcrumbs } from "../_navigation/tabs";
 import { InvitationCreateButton } from "@/features/invitation/components/invitation-create-button";
+import { getTranslations } from "next-intl/server";
 
 type MembershipsPageProps = {
   params: Promise<{
@@ -14,12 +15,21 @@ type MembershipsPageProps = {
 const MembershipsPage = async ({ params }: MembershipsPageProps) => {
   const { organizationId } = await params;
 
+  const t = await getTranslations("Credentials");
+  const t2 = await getTranslations("Pages.Organization.Memberships");
+
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading
-        title="Memberships"
-        description="Manage members in your organization"
-        tabs={<OrganizationBreadcrumbs />}
+        title={t2("Title")}
+        description={t2("Description")}
+        tabs={
+          <OrganizationBreadcrumbs
+            firstTitle={t("FirstTitle")}
+            secondTitle={t("SecondTitle")}
+            thirdTitle={t("ThirdTitle")}
+          />
+        }
         actions={<InvitationCreateButton organizationId={organizationId} />}
       ></Heading>
 

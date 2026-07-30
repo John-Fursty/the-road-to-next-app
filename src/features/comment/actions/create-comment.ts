@@ -15,11 +15,7 @@ import * as commentData from "../data";
 import * as attachmentSubjectDTO from "@/features/attachments/dto/attachment-subject-dto";
 import * as ticketData from "@/features/ticket/data";
 import { findIdsFromText } from "@/utils/find-ids-from-text";
-
-const createCommentSchema = z.object({
-  content: z.string().min(1).max(1024),
-  files: filesSchema,
-});
+import { getTranslations } from "next-intl/server";
 
 export const createComment = async (
   ticketId: string,
@@ -28,6 +24,13 @@ export const createComment = async (
 ): Promise<ActionState> => {
   const { user } = await getAuthOrRedirect();
   let comment;
+
+  const t = await getTranslations("Attachments");
+
+  const createCommentSchema = z.object({
+    content: z.string().min(1).max(1024),
+    files: filesSchema(t),
+  });
 
   try {
     const { content, files } = createCommentSchema.parse({

@@ -1,5 +1,6 @@
 import { CardCompact } from "@/components/card-compact";
 import { PasswordResetForm } from "@/features/password/components/password-reset-form";
+import { getTranslations } from "next-intl/server";
 
 type PasswordResetPageProps = {
   params: Promise<{
@@ -8,13 +9,14 @@ type PasswordResetPageProps = {
 };
 const PasswordResetPage = async ({ params }: PasswordResetPageProps) => {
   const { tokenId } = await params;
+  const t = await getTranslations("AccountDropdown");
 
   return (
     <>
       <div className="flex flex-col justify-center items-center flex-1">
         <CardCompact
-          title="New Password"
-          description="Enter a new password for your account"
+          title={t("Title")}
+          description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
           content={<PasswordResetForm tokenId={tokenId} />}
         />

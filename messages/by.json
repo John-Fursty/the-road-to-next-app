@@ -1,0 +1,13 @@
+{
+  "AccountDropdown": {
+    "Label": "Мой акаунт",
+    "Profile": "Профіль",
+    "Password": "Пароль",
+    "SignOut": "Выйсці",
+    "SignUp": "Sign Up",
+    "SignIn": "Sign In"
+  },
+  "TicketBounty": {
+    "Logo": "The website of Informatics teacher Natalia Viktorovna Rybachonak"
+  }
+}

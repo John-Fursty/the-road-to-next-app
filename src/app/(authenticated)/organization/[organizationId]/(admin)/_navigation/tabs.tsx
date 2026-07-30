@@ -9,35 +9,46 @@ import {
 } from "@/paths";
 import { useParams, usePathname } from "next/navigation";
 
-const OrganizationBreadcrumbs = () => {
+type OrganizationBreadcrumbsProps = {
+  firstTitle: string;
+  secondTitle: string;
+  thirdTitle: string;
+};
+
+const OrganizationBreadcrumbs = ({
+  firstTitle,
+  secondTitle,
+  thirdTitle,
+}: OrganizationBreadcrumbsProps) => {
   const params = useParams<{ organizationId: string }>();
   const pathName = usePathname();
 
   const title = {
-    memberships: "Memberships" as const,
-    invitations: "Invitations" as const,
-    credentials: "Credentials" as const,
-  }[
-    pathName.split("/").at(-1) as "memberships" | "invitations" | "credentials"
-  ];
+    memberships: firstTitle,
+    invitations: secondTitle,
+    credentials: thirdTitle,
+  };
+
+  const lastSegment = pathName.split("/").at(-1) as keyof typeof title;
+  const currentTitle = title[lastSegment] || firstTitle;
 
   return (
     <Breadcrumbs
       breadcrumbs={[
         { title: "Organization", href: organizationsPath() },
         {
-          title,
+          title: currentTitle,
           dropdown: [
             {
-              title: "Memberships",
+              title: firstTitle,
               href: membershipsPath(params.organizationId),
             },
             {
-              title: "Invitation",
+              title: secondTitle,
               href: invitationPath(params.organizationId),
             },
             {
-              title: "Credentials",
+              title: thirdTitle,
               href: credentialsPath(params.organizationId),
             },
           ],

@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { CardCompact } from "@/components/card-compact";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
-import { SignUpForm } from "@/features/auth/components/sign-up-form";
-import { passwordForgotPath, signInPath, signUpPath } from "@/paths";
+import { passwordForgotPath, signUpPath } from "@/paths";
+import { useTranslations } from "next-intl";
 
 const SignInPage = () => {
+  const t = useTranslations("Pages.SignIn");
+
   return (
     <>
       <div className="flex flex-col justify-center items-center flex-1">
         <CardCompact
-          title="Sign In "
-          description="Sign in to your account"
+          title={t("Title")}
+          description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
           content={<SignInForm />}
           footer={
@@ -19,14 +21,14 @@ const SignInPage = () => {
                 className="text-sm text-muted-foreground"
                 href={signUpPath()}
               >
-                No account yet?
+                {t("FirstLink")}
               </Link>
 
               <Link
                 className="text-sm text-muted-foreground"
                 href={passwordForgotPath()}
               >
-                Forgot Password?
+                {t("SecondLink")}
               </Link>
             </>
           }

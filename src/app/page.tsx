@@ -4,22 +4,24 @@ import { Heading } from "@/components/heading";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { searchParamsCache } from "@/features/ticket/search-params";
+import { useTranslations } from "next-intl";
 
 type HomePageProps = {
   searchParams: SearchParams;
-}
+};
 
 const HomePage = ({ searchParams }: HomePageProps) => {
+  const t = useTranslations("Pages.Home");
+
   return (
     <div className="flex-1 flex flex-col gap-y-8">
-      <Heading title="All Tickets" description="Tickets by everyone at one place"/>
+      <Heading title={t("Title")} description={t("Description")} />
 
-      
       <Suspense fallback={<Spinner />}>
-        <TicketList searchParams={searchParamsCache.parse(searchParams)}/>
+        <TicketList searchParams={searchParamsCache.parse(searchParams)} />
       </Suspense>
     </div>
   );
-}
+};
 
-export default HomePage
+export default HomePage;

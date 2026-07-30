@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Body,
   Button,
@@ -15,6 +16,8 @@ type EmailPasswordResetProps = {
 };
 
 const EmailPasswordReset = ({ toName, url }: EmailPasswordResetProps) => {
+  const t = useTranslations("EmailPasswordReset");
+
   return (
     <Html>
       <Head />
@@ -23,8 +26,7 @@ const EmailPasswordReset = ({ toName, url }: EmailPasswordResetProps) => {
           <Container>
             <Section>
               <Text>
-                Hello {toName}, you have requested to reset your password. Click
-                the button below to reset your password.
+                `{t("FirstPartText")} {toName}, {t("SecondPartText")}`
               </Text>
             </Section>
             <Section>
@@ -32,7 +34,7 @@ const EmailPasswordReset = ({ toName, url }: EmailPasswordResetProps) => {
                 href={url}
                 className="bg-black rounded text-white p-2 m-2"
               >
-                Reset Password
+                {t("ButtonLabel")}
               </Button>
             </Section>
           </Container>

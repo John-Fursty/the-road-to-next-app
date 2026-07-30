@@ -7,6 +7,7 @@ import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
+import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,15 +16,19 @@ type TicketsPageProps = {
 };
 
 const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
+  const t = await getTranslations("Pages.Ticket.Create");
   const { user } = await getAuth();
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
-      <Heading title="My Tickets" description="All your tickets at one place" />
+      <Heading
+        title={t("HeadingTitle")}
+        description={t("HeadingDescription")}
+      />
 
       <CardCompact
-        title="Create Ticket"
-        description="A new ticket will be created"
+        title={t("Title")}
+        description={t("Description")}
         className="self-center w-full max-w-105"
         content={<TicketUpsertForm />}
       />

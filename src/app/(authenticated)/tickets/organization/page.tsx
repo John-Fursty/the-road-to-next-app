@@ -7,6 +7,7 @@ import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
+import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
@@ -17,18 +18,21 @@ type TicketByOrganizationPageProps = {
 const TicketByOrganizationPage = async ({
   searchParams,
 }: TicketByOrganizationPageProps) => {
-  const { user } = await getAuth();
+  await getAuth();
+
+  const t = await getTranslations("Sidebar");
+  const t2 = await getTranslations("Pages.Ticket.Organization");
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading
-        title="Our Tickets"
-        description="All tickets related to our organization"
+        title={t("secondSection")}
+        description={t2("HeadingDescription")}
       />
 
       <CardCompact
-        title="Create Ticket"
-        description="A new ticket will be created"
+        title={t2("CardTitle")}
+        description={t2("CardDescription")}
         className="self-center w-full max-w-105"
         content={<TicketUpsertForm />}
       />

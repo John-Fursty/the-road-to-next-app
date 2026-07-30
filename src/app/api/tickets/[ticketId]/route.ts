@@ -38,7 +38,7 @@ export async function DELETE(
   });
 
   if (!ticket) {
-    return Response.json({ error: "123Ticket not found" }, { status: 404 });
+    return Response.json({ error: "Ticket not found" }, { status: 404 });
   }
 
   const credential = await prisma.credential.findUnique({

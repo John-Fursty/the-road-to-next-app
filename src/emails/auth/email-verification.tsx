@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Body,
   Container,
@@ -14,6 +15,8 @@ type EmailPasswVerificationProps = {
 };
 
 const EmailVerification = ({ toName, code }: EmailPasswVerificationProps) => {
+  const t = useTranslations("EmailVerification");
+
   return (
     <Html>
       <Head />
@@ -22,8 +25,7 @@ const EmailVerification = ({ toName, code }: EmailPasswVerificationProps) => {
           <Container>
             <Section>
               <Text>
-                Hello {toName}, please verify your email address by using the
-                following code:
+                `{t("FirstPartText")} {toName}, {t("SecondPartText")}`
               </Text>
             </Section>
             <Section>

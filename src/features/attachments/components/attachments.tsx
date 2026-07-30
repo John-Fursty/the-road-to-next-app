@@ -4,6 +4,7 @@ import { getAttachments } from "../queries/get-attachments";
 import { AttachmentList } from "./attachment-list";
 import { AttachmentDeleteButton } from "./attachment-delete-button";
 import { AttachmentEntity } from "@/generated/prisma/enums";
+import { getTranslations } from "next-intl/server";
 
 type AttachmentsProps = {
   entityId: string;
@@ -13,11 +14,12 @@ type AttachmentsProps = {
 
 const Attachments = async ({ entityId, entity, isOwner }: AttachmentsProps) => {
   const attachments = await getAttachments(entityId, entity);
+  const t = await getTranslations("Attachments");
 
   return (
     <CardCompact
-      title="Attachments"
-      description="Attached images or PDFs"
+      title={t("Title")}
+      description={t("Description")}
       content={
         <>
           <AttachmentList

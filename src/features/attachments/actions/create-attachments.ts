@@ -13,10 +13,7 @@ import z from "zod";
 import { AttachmentEntity } from "@/generated/prisma/client";
 import * as attachmentService from "../service";
 import { filesSchema } from "../schema/files";
-
-const createAttachmentsSchema = z.object({
-  files: filesSchema.refine((files) => files.length !== 0, "File is required"),
-});
+import { getTranslations } from "next-intl/server";
 
 type CreateAttachmentArgs = {
   entityId: string;
@@ -28,7 +25,16 @@ export const createAttachments = async (
   _actionState: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+
   const { user } = await getAuthOrRedirect();
+
+  const createAttachmentsSchema = z.object({
+    files: filesSchema(t).refine(
+      (files) => files.length !== 0,
+      t("FileRequiredError"),
+    ),
+  });
 
   const subject = await attachmentService.getAttachmentSubject(
     entityId,
@@ -36,11 +42,11 @@ export const createAttachments = async (
   );
 
   if (!subject) {
-    return toActionState("ERROR", "Subject not found");
+    return toActionState("ERROR", t("ErrorNotFound"));
   }
 
   if (!isOwner(user, subject)) {
-    return toActionState("ERROR", "Not the owner of this subject");
+    return toActionState("ERROR", t("ErrorNotOwner"));
   }
 
   try {
@@ -60,5 +66,5 @@ export const createAttachments = async (
 
   revalidatePath(ticketPath(subject.ticketId));
 
-  return toActionState("SUCCESS", "Attachment(s) uploaded");
+  return toActionState("SUCCESS", t("SuccessUpload"));
 };

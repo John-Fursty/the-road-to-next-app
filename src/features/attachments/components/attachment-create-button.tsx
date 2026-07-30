@@ -15,6 +15,7 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { AttachmentEntity } from "@/generated/prisma/enums";
 import { AttachmentCreateForm } from "./attachment-create-form";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 type AttachmentCreateButtonProps = {
   entityId: string;
@@ -27,6 +28,9 @@ const AttachmentCreateButton = ({
   entity,
   onCreateAttachment,
 }: AttachmentCreateButtonProps) => {
+  const t = useTranslations("Attachments");
+  const t2 = useTranslations("Pagination");
+
   const [open, setOpen] = useState(false);
 
   const handleSuccess = () => {
@@ -47,8 +51,8 @@ const AttachmentCreateButton = ({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Upload File(s)</DialogTitle>
-          <DialogDescription>Attach images or PDFs</DialogDescription>
+          <DialogTitle>{t("TitleUpload")}</DialogTitle>
+          <DialogDescription>{t("DescriptionUpload")}</DialogDescription>
         </DialogHeader>
         <AttachmentCreateForm
           entityId={entityId}
@@ -56,7 +60,7 @@ const AttachmentCreateButton = ({
           buttons={
             <DialogFooter>
               <Button type="button" variant="outline" onClick={handleCancel}>
-                Cancel
+                {t2("Cancel")}
               </Button>
               <SubmitButton label="Upload"></SubmitButton>
             </DialogFooter>

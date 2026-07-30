@@ -9,7 +9,7 @@ import { PAGE_SIZES } from "@/components/pagination/constants";
 export const getTickets = async (
   userId: string | undefined,
   byOrganization: boolean,
-  searchParams: Promise<ParseSearchParams>,
+  searchParams: ParseSearchParams,
 ) => {
   const resolvedSearchParams = await searchParams;
 
