@@ -3,7 +3,6 @@ import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -12,9 +11,7 @@ import {
 import {
   LucideArrowLeftRight,
   LucideArrowUpRightFromSquare,
-  LucideLoaderCircle,
   LucidePen,
-  LucideTrash,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OrganizationSwitchButton } from "./organization-switch-button";
@@ -23,12 +20,15 @@ import { OrganizationDeleteButton } from "./organization-delete-button";
 import Link from "next/link";
 import { membershipsPath } from "@/paths";
 import { MembershipDeleteButton } from "@/features/membership/components/membership-delete-button";
+import { getTranslations } from "next-intl/server";
 
 type OrganizationListProps = {
   limitedAccess?: boolean;
 };
 
 const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
+  const t = await getTranslations("Components.Organization");
+
   const organizations = await getOrganizationsByUser();
 
   const hasActive = organizations.some(
@@ -43,10 +43,10 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
         <TableHeader>
           <TableRow>
             <TableHead className="w-60">ID</TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Joined At</TableHead>
-            <TableHead>Members</TableHead>
-            <TableHead>My Role</TableHead>
+            <TableHead>{t("Name")}</TableHead>
+            <TableHead>{t("JoinedAt")}</TableHead>
+            <TableHead>{t("Members")}</TableHead>
+            <TableHead>{t("MyRole")}</TableHead>
             <TableHead />
           </TableRow>
         </TableHeader>

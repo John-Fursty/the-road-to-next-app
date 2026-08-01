@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { membershipsPath } from "@/paths";
 import { getMemberships } from "../queries/get-memberships";
+import { getTranslations } from "next-intl/server";
 
 export const updateMembershipRole = async ({
   userId,
@@ -17,6 +18,8 @@ export const updateMembershipRole = async ({
   organizationId: string;
   membershipRole: MembershipRole;
 }) => {
+  const t = await getTranslations("ActionState");
+
   await getAdminOrRedirect(organizationId);
 
   const memberships = await getMemberships(organizationId);
@@ -28,7 +31,7 @@ export const updateMembershipRole = async ({
   );
 
   if (!targetMembership) {
-    return toActionState("ERROR", "Membership not found");
+    return toActionState("ERROR", t("ErrorDeleteMembershipNotFound"));
   }
 
   // Check if last admin
@@ -41,10 +44,7 @@ export const updateMembershipRole = async ({
   const isLastAdmin = adminMemberships.length <= 1;
 
   if (removesAdmin && isLastAdmin) {
-    return toActionState(
-      "ERROR",
-      "You cannot remove the last of an organization",
-    );
+    return toActionState("ERROR", t("ErrorDeleteOrganizationLast"));
   }
 
   // Okay: Everything checked ...
@@ -63,5 +63,5 @@ export const updateMembershipRole = async ({
 
   revalidatePath(membershipsPath(organizationId));
 
-  return toActionState("SUCCESS", "The role has been updated");
+  return toActionState("SUCCESS", t("SuccessRolePermission"));
 };

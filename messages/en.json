@@ -137,6 +137,80 @@
     }
   },
 
+  "Email": {
+    "errorToSend": "Failed to send verification email",
+    "successToSend": "Verification email has been sent",
+    "errorVerified": "Invalid or expired code",
+    "sucessVerified": "Email verified",
+    "errorResend": "You can only resend the verification email once every minute"
+  },
+
+  "auth": {
+    "errorInvalid": "Incorrect email or password",
+    "emailResend": "Email verification from 'The website of Informatics teacher Natalia Viktorovna Rybachonak'",
+    "invitationResendFirst": "Invitation to",
+    "invitationResendSecond": "from 'The website of Informatics teacher Natalia Viktorovna Rybachonak'"
+  },
+
+  "Components": {
+    "SubmitForEmail": "Verify email",
+    "SubmitForResendEmail": "Resend email",
+    "Email": "Email",
+    "Password": "Password",
+    "Username": "Username",
+    "ConfirmPassword": "Confirm Password",
+    "SignIn": "Sign In",
+    "SignUp": "Sign Up",
+    "Accept": "Accept",
+    "Created": "created",
+    "Create": "Create",
+    "Comments": {
+      "Title": "Create Comment",
+      "Description": "A new comment will be created",
+      "NoMoreComment": "No more comments",
+      "Label": "Comment",
+      "Placeholder": "What's on your mind"
+    },
+    "Credential": {
+      "ButtonCreate": "Create Credential",
+      "Description": "Create a new API secret api for your organization",
+      "NameLabel": "Name",
+      "CancelLabel": "Cancel",
+      "CreateButton": "Create",
+      "CreatedAt": "Created At",
+      "LastUsed": "Last Used",
+      "Placeholder": "No credentials for this organization"
+    },
+    "Invitation": {
+      "ButtonCreate": "Invite Member",
+      "Description": "Invite a user by email to your organization",
+      "Email": "Email",
+      "Cancel": "Cancel",
+      "InvitedAt": "Invited At",
+      "InvitedBy": "Invited By",
+      "Placeholder": "No invitations for this organization"
+    },
+    "Memberships": {
+      "Username": "Username",
+      "Email": "Email",
+      "JoinedAt": "JoinedAt",
+      "VerifiedEmail": "Verified Email",
+      "Role": "Role",
+      "CanDeleteTicket": "Can Delete Ticket",
+      "Admin": "Admin",
+      "Member": "Member",
+      "Roles": "Roles",
+      "ToastUpdating": "Updating role..."
+    },
+    "Organization": {
+      "Organization": "Organization",
+      "Name": "Name",
+      "JoinedAt": "JoinedAt",
+      "Members:": "Members",
+      "MyRole": "My Role"
+    }
+  },
+
   "EmailVerification": {
     "FirstPartText": "Hello",
     "SecondPartText": "please verify your email address by using the following code:"
@@ -160,7 +234,32 @@
     "SuccessDeleted": "Attachment deleted",
     "ErrorNotOwner": "Not the owner of this subject",
     "ErrorNotFound": "Subject not found",
-    "ErrorNotAuthorized": "Not authorized"
+    "ErrorNotAuthorized": "Not authorized",
+    "ErrorCreateComment": "Comment not created",
+    "SuccessCreateComment": "Comment created",
+    "SuccessDeleteComment": "Comment deleted",
+    "ErrorDeleteComment": "Not authorized",
+    "SuccessCredential": "Copy the sercet, we will not show it again:",
+    "SuccessDeleteCredential": "Credential deleted",
+    "ErrorDeleteCredential": "Credential not found",
+    "ErrorInvitationToken": "Revoked or invalid verification token",
+    "SuccessInvitation": "Invitation accepted",
+    "SuccessCreateInvitation": "User invited to organization",
+    "ErrorCreateInvitation": "User is already a member of this clas",
+    "SuccessDeleteInvitation": "Invitation deleted",
+    "ErrorDeleteInvitation": "Invitation not found",
+    "ErrorDeleteMembershipLastMember": "You can't delete the last membership of an class",
+    "ErrorDeleteMembershipNotFound": "Membership not found",
+    "ErrorDeleteMembershipLastAdmin": "You cannot delete the last admin of an class",
+    "ErrorDeleteMembershipNotAdmin": "You can only delete memberships as an admin",
+    "SuccessDeleteMembership": "The membership has been deleted",
+    "SuccessLeaveOrganization": "You have left the class",
+    "SuccessChangePermission": "Permission updated",
+    "SuccessRolePermission": "The role has been updated",
+    "ErrorDeleteOrganizationLast": "You cannot remove the last of an class",
+    "ErrorDeleteOrganizationNotMember": "Not a member of this organization",
+    "SuccessDeleteOrganization": "Organization deleted",
+    "SuccessSwitchOrganization": "Active organization has been switched"
   },
 
   "Attachments": {
@@ -170,6 +269,7 @@
     "Description": "Attached images or PDFs",
     "FirstSchemaError": "The maximum file size is",
     "SecondSchemaError": "File type is not supported",
-    "FileRequiredError": "File is required"
+    "FileRequiredError": "File is required",
+    "IsRequired": "Is required"
   }
 }

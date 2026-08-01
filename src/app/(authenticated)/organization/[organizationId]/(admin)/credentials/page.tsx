@@ -17,6 +17,7 @@ const CredentiaslPage = async ({ params }: CredentiaslPageProps) => {
 
   const t = await getTranslations("Credentials");
   const t2 = await getTranslations("Pages.Organization.Credentials");
+  const t3 = await getTranslations("Components.Credential");
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
@@ -30,7 +31,9 @@ const CredentiaslPage = async ({ params }: CredentiaslPageProps) => {
             thirdTitle={t("ThirdTitle")}
           />
         }
-        actions={<CredentialCreateButton organizationId={organizationId} />}
+        actions={
+          <CredentialCreateButton organizationId={organizationId} t={t3} />
+        }
       ></Heading>
 
       <Suspense fallback={<Spinner />}>

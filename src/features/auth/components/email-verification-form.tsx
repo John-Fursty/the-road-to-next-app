@@ -8,7 +8,11 @@ import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { emailVerification } from "../actions/email-verifications";
 
-const EmailVerificationForm = () => {
+type EmailVerificationFormProps = {
+  label: string;
+};
+
+const EmailVerificationForm = ({ label }: EmailVerificationFormProps) => {
   const [actionState, action] = useActionState(
     emailVerification,
     EMPTY_ACTION_STATE,
@@ -23,7 +27,7 @@ const EmailVerificationForm = () => {
       />
       <FieldError actionState={actionState} name="code" />
 
-      <SubmitButton label="Verify email" />
+      <SubmitButton label={label} />
     </Form>
   );
 };

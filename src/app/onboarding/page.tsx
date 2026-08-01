@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 const OnboardingPage = () => {
   const t = useTranslations("OnBoarding");
+  const t2 = useTranslations("Components");
 
   return (
     <div className="flex-1 flex flex-col justify-center items-center">
@@ -11,7 +12,7 @@ const OnboardingPage = () => {
         title={t("Title")}
         description={t("Description")}
         className="w-full max-w-105 fade-in-from-top"
-        content={<OrganizationCreateForm />}
+        content={<OrganizationCreateForm label={t2("Create")} />}
       />
     </div>
   );

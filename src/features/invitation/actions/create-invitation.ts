@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 import z from "zod";
 import { generateInvitationLink } from "../utils/generate-invitation";
 import { inngest } from "@/lib/inngest";
+import { getTranslations } from "next-intl/server";
 
 const createInvitationSchema = z.object({
   email: z.email({ message: "Invalid email address" }),
@@ -22,6 +23,8 @@ export const createInvitation = async (
   _actionState: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+
   const { user } = await getAdminOrRedirect(organizationId);
 
   try {
@@ -39,10 +42,7 @@ export const createInvitation = async (
     });
 
     if (targetMembership) {
-      return toActionState(
-        "ERROR",
-        "User is already a member of this organization",
-      );
+      return toActionState("ERROR", t("ErrorCreateInvitation"));
     }
 
     // TODO: invite by email link to join organization
@@ -70,5 +70,5 @@ export const createInvitation = async (
 
   revalidatePath(invitationPath(organizationId));
 
-  return toActionState("SUCCESS", "User invited to organization");
+  return toActionState("SUCCESS", t("SuccessCreateInvitation"));
 };

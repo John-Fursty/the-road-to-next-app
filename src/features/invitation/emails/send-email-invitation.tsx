@@ -1,5 +1,6 @@
 import EmailInvitation from "@/emails/invitation/email-invitation";
 import { resend } from "@/lib/resend";
+import { getTranslations } from "next-intl/server";
 
 export const sendEmailInvitation = async (
   username: string,
@@ -7,10 +8,12 @@ export const sendEmailInvitation = async (
   email: string,
   emailInvitationLink: string,
 ) => {
+  const t = await getTranslations("auth");
+
   return await resend.emails.send({
     from: "no-reply@app.road-to-nest-app.com",
     to: email,
-    subject: `Invitation to ${organizationName} from TicketBounty`,
+    subject: `${t("invitationResendFirst")} ${organizationName} ${t("invitationResendSecond")}`,
     react: (
       <EmailInvitation
         fromUser={username}

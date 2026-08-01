@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 const SignUpPage = () => {
   const t = useTranslations("Pages.SignUp");
+  const t2 = useTranslations("Components");
 
   return (
     <>
@@ -14,7 +15,7 @@ const SignUpPage = () => {
           title={t("Title") || "Sign Up"}
           description={t("Description") || "Create account to get started"}
           className="w-full max-w-105 fade-in-from-top"
-          content={<SignUpForm />}
+          content={<SignUpForm t={t2} />}
           footer={
             <Link className="text-sm text-muted-foreground" href={signInPath()}>
               {t("FirstLink") || "Have an account? Sign In now."}

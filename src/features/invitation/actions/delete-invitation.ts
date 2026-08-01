@@ -3,6 +3,7 @@
 import { toActionState } from "@/components/form/utils/to-action-state";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
+import { getTranslations } from "next-intl/server";
 
 type DeleteInvitationProps = {
   email: string;
@@ -13,6 +14,8 @@ export const deleteInvitation = async ({
   email,
   organizationId,
 }: DeleteInvitationProps) => {
+  const t = await getTranslations("ActionState");
+
   await getAdminOrRedirect(organizationId);
 
   const invitation = await prisma.invitation.findUnique({
@@ -25,7 +28,7 @@ export const deleteInvitation = async ({
   });
 
   if (!invitation) {
-    return toActionState("ERROR", "Invitation not found");
+    return toActionState("ERROR", t("ErrorDeleteInvitation"));
   }
 
   await prisma.invitation.delete({
@@ -37,5 +40,5 @@ export const deleteInvitation = async ({
     },
   });
 
-  return toActionState("SUCCESS", "Invitation failed");
+  return toActionState("SUCCESS", t("SuccessDeleteInvitation"));
 };

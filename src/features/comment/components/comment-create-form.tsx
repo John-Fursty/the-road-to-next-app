@@ -13,15 +13,18 @@ import { createComment } from "../actions/create-comment";
 import { CommentWithMetadata } from "../types";
 import { Input } from "@/components/ui/input";
 import { ACCEPTED } from "@/features/attachments/constants";
+import { useTranslations } from "next-intl";
 
 type CommentCreateFormProps = {
   ticketId: string;
   onCreateComment?: (comment: CommentWithMetadata | undefined) => void;
+  t: ReturnType<typeof useTranslations>;
 };
 
 const CommentCreateForm = ({
   ticketId,
   onCreateComment,
+  t,
 }: CommentCreateFormProps) => {
   const [actionState, action] = useActionState(
     createComment.bind(null, ticketId),
@@ -36,7 +39,7 @@ const CommentCreateForm = ({
 
   return (
     <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
-      <Textarea name="content" placeholder="What's on your mind"></Textarea>
+      <Textarea name="content" placeholder={t("Placeholder")}></Textarea>
       <FieldError name="content" actionState={actionState} />
 
       <Input
@@ -48,7 +51,7 @@ const CommentCreateForm = ({
       />
       <FieldError actionState={actionState} name="files"></FieldError>
 
-      <SubmitButton label="Comment" />
+      <SubmitButton label={t("Label")} />
     </Form>
   );
 };

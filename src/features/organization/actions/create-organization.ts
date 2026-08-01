@@ -7,7 +7,8 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
-import { membershipsPath, organizationCreatePath, ticketsPath } from "@/paths";
+import { membershipsPath, ticketsPath } from "@/paths";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import z from "zod";
 
@@ -19,6 +20,9 @@ export const createOrganization = async (
   _actionate: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("Components");
+  const t2 = await getTranslations("Components.Organization");
+
   const { user } = await getAuthOrRedirect({
     checkOrganization: false,
     checkActiveOrganization: false,
@@ -63,7 +67,7 @@ export const createOrganization = async (
 
   await setCookieByKey(
     "toast",
-    `<a href=${membershipsPath(organization?.id)}>Organization</a> created`,
+    `<a href=${membershipsPath(organization?.id)}>${t2("Organization")}</a> ${t("Created")}`,
   );
   redirect(ticketsPath());
 };

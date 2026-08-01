@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 const EmailVerificationPage = () => {
   const t = useTranslations("Pages.EmailVerification");
+  const t2 = useTranslations("Components");
 
   return (
     <>
@@ -15,8 +16,8 @@ const EmailVerificationPage = () => {
           className="w-full max-w-105 fade-in-from-top"
           content={
             <div className="flex flex-col gap-y-2">
-              <EmailVerificationForm />
-              <EmailVerificationResendForm />
+              <EmailVerificationForm label={t2("SubmitForEmail")} />
+              <EmailVerificationResendForm label={t2("SubmitForResendEmail")} />
             </div>
           }
         />

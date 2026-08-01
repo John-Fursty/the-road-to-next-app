@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { membershipsPath } from "@/paths";
 import { toActionState } from "@/components/form/utils/to-action-state";
 import { PermissionKey } from "../types";
+import { getTranslations } from "next-intl/server";
 
 export const togglePermission = async ({
   userId,
@@ -16,6 +17,8 @@ export const togglePermission = async ({
   organizationId: string;
   permissionKey: PermissionKey;
 }) => {
+  const t = await getTranslations("ActionState");
+
   await getAdminOrRedirect(organizationId);
 
   const where = {
@@ -30,7 +33,7 @@ export const togglePermission = async ({
   });
 
   if (!membership) {
-    return toActionState("ERROR", "Membership not found");
+    return toActionState("ERROR", t("ErrorDeleteMembershipNotFound"));
   }
 
   await prisma.membership.update({
@@ -42,5 +45,5 @@ export const togglePermission = async ({
 
   revalidatePath(membershipsPath(organizationId));
 
-  return toActionState("SUCCESS", "Permission updated");
+  return toActionState("SUCCESS", t("SuccessChangePermission"));
 };

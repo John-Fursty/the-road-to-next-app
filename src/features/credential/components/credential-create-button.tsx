@@ -19,13 +19,16 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { createCredential } from "../actions/create-credential";
+import { useTranslations } from "next-intl";
 
 type CredentialCreateButtonProps = {
   organizationId: string;
+  t: ReturnType<typeof useTranslations>;
 };
 
 const CredentialCreateButton = ({
   organizationId,
+  t,
 }: CredentialCreateButtonProps) => {
   const [open, setOpen] = useState(false);
 
@@ -43,15 +46,13 @@ const CredentialCreateButton = ({
       <DialogTrigger asChild>
         <Button>
           <LucidePlus className="w-4 h-4" />
-          Create Credential
+          {t("ButtonCreate")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Credential</DialogTitle>
-          <DialogDescription>
-            Create a new API secret api for your organization{" "}
-          </DialogDescription>
+          <DialogTitle> {t("ButtonCreate")}</DialogTitle>
+          <DialogDescription>{t("Description")} </DialogDescription>
         </DialogHeader>
         <Form
           action={action}
@@ -63,7 +64,7 @@ const CredentialCreateButton = ({
             <div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="name" className="text-right">
-                  Name
+                  {t("NameLabel")}
                 </Label>
                 <Input name="name" id="name" className="col-span-3" />
               </div>
@@ -80,9 +81,9 @@ const CredentialCreateButton = ({
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={handleClose}>
-              Cancel
+              {t("CancelLabel")}
             </Button>
-            <SubmitButton label="Create" />
+            <SubmitButton label={t("CreateButton")} />
           </DialogFooter>
         </Form>
       </DialogContent>

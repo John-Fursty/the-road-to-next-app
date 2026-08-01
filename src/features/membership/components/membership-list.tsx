@@ -12,24 +12,27 @@ import { format } from "date-fns";
 import { MembershipDeleteButton } from "./membership-delete-button";
 import { MembershipMoreMenu } from "./membership-more-menu";
 import { PermissionToggle } from "./permission-toggle";
+import { getTranslations } from "next-intl/server";
 
 type MembershipsListProps = {
   organizationId: string;
 };
 
 const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
+  const t = await getTranslations("Components.Memberships");
+
   const memberships = await getMemberships(organizationId);
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Username</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Joined At</TableHead>
-          <TableHead>Verified Email</TableHead>
-          <TableHead>Role</TableHead>
-          <TableHead>Can Delete Ticket</TableHead>
+          <TableHead>{t("Username")}</TableHead>
+          <TableHead>{t("Email")}</TableHead>
+          <TableHead>{t("JoinedAt")}</TableHead>
+          <TableHead>{t("VerifiedEmail")}</TableHead>
+          <TableHead>{t("Role")}</TableHead>
+          <TableHead>{t("CanDeleteTicket")}</TableHead>
           <TableHead />
         </TableRow>
       </TableHeader>
@@ -40,6 +43,7 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
               userId={membership.userId}
               organizationId={membership.organizationId}
               membershipRole={membership.membershipRole}
+              t={t}
             />
           );
 

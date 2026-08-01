@@ -15,6 +15,7 @@ import { generateRandomToken } from "@/utils/crypto";
 import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
 import { setCookieByKey } from "@/actions/cookies";
 import { validateEmailVerificationCode } from "../utils/validate-email-verification-code";
+import { getTranslations } from "next-intl/server";
 
 const emailVerificationSchema = z.object({
   code: z.string().length(8),
@@ -24,6 +25,7 @@ export const emailVerification = async (
   _actionate: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("Email");
   const { user } = await getAuthOrRedirect({
     checkEmailVerified: false,
     checkOrganization: false,
@@ -42,7 +44,7 @@ export const emailVerification = async (
     );
 
     if (!validCode) {
-      return toActionState("ERROR", "Invalid or expired code");
+      return toActionState("ERROR", t("errorVerified"));
     }
 
     await prisma.session.deleteMany({
@@ -69,6 +71,6 @@ export const emailVerification = async (
     return fromErrorToAction(error, formData);
   }
 
-  await setCookieByKey("toast", "Email verified");
+  await setCookieByKey("toast", t("sucessVerified"));
   redirect(ticketsPath());
 };

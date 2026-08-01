@@ -8,12 +8,16 @@ import { homePath } from "@/paths";
 import { Comments } from "@/features/comment/components/comments/comments";
 import { Attachments } from "@/features/attachments/components/attachments";
 import { ReferencedTickets } from "@/features/ticket/components/referenced-ticket";
+import { getTranslations } from "next-intl/server";
 
 type TicketPageProps = {
   params: Promise<{ ticketId: string }>;
 };
 
 const TicketPage = async ({ params }: TicketPageProps) => {
+  const t = await getTranslations("AccountDropdown");
+  const t2 = await getTranslations("Components.Comments");
+
   const { ticketId } = await params;
 
   const ticketPromise = getTicket(ticketId);
@@ -55,6 +59,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
             <Comments
               ticketId={ticket.id}
               paginatedComments={paginatedComments}
+              t={t2}
             />
           }
         />

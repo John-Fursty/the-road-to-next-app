@@ -4,6 +4,7 @@ import { toActionState } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
 import { getMemberships } from "../queries/get-memberships";
+import { getTranslations } from "next-intl/server";
 
 export const deleteMembership = async ({
   userId,
@@ -12,6 +13,8 @@ export const deleteMembership = async ({
   userId: string;
   organizationId: string;
 }) => {
+  const t = await getTranslations("ActionState");
+
   const { user } = await getAuthOrRedirect();
   const memberships = await getMemberships(organizationId);
 
@@ -20,10 +23,7 @@ export const deleteMembership = async ({
   const isLastMembership = (memberships ?? []).length === 1;
 
   if (isLastMembership) {
-    return toActionState(
-      "ERROR",
-      "You can't delete the last membership of an organization",
-    );
+    return toActionState("ERROR", t("ErrorDeleteMembershipLastAdmin"));
   }
 
   // Check is membership exists
@@ -33,7 +33,7 @@ export const deleteMembership = async ({
   );
 
   if (!targetMembership) {
-    return toActionState("ERROR", "Membership not found");
+    return toActionState("ERROR", t("ErrorDeleteMembershipNotFound"));
   }
 
   // Check if user is deleting last admin
@@ -46,10 +46,7 @@ export const deleteMembership = async ({
   const isLastAdmin = adminMemberships.length <= 1;
 
   if (removesAdmin && isLastAdmin) {
-    return toActionState(
-      "ERROR",
-      "You cannot delete the last admin of an organization",
-    );
+    return toActionState("ERROR", t("ErrorDeleteMembershipLastAdmin"));
   }
 
   // Check if user is authorized
@@ -62,10 +59,7 @@ export const deleteMembership = async ({
   const isAdmin = myMembership?.membershipRole === "ADMIN";
 
   if (!isAdmin && !isMyself) {
-    return toActionState(
-      "ERROR",
-      "You can only delete memberships as an admin",
-    );
+    return toActionState("ERROR", t("ErrorDeleteMembershipNotAdmin"));
   }
 
   // Okay: Everything checked ...
@@ -81,8 +75,6 @@ export const deleteMembership = async ({
 
   return toActionState(
     "SUCCESS",
-    isMyself
-      ? "You have left the organization"
-      : "The membership has been deleted",
+    isMyself ? t("SuccessDeleteMembership") : t("SuccessLeaveOrganization"),
   );
 };

@@ -5,11 +5,14 @@ import { FieldError } from "@/components/form/form-error";
 import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useActionState } from "react";
 import { createOrganization } from "../actions/create-organization";
 
-const OrganizationCreateForm = () => {
+type OrganizationCreateFormProps = {
+  label: string;
+};
+
+const OrganizationCreateForm = ({ label }: OrganizationCreateFormProps) => {
   const [actionState, action] = useActionState(
     createOrganization,
     EMPTY_ACTION_STATE,
@@ -25,7 +28,7 @@ const OrganizationCreateForm = () => {
 
       <FieldError name="name" actionState={actionState} />
 
-      <SubmitButton label="Create" />
+      <SubmitButton label={label} />
     </Form>
   );
 };

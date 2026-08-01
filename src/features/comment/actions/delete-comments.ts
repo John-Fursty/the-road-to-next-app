@@ -10,8 +10,11 @@ import { isOwner } from "@/features/auth/utils/is-owner";
 import { prisma } from "@/lib/prisma";
 import { ticketPath } from "@/paths";
 import * as ticketService from "@/features/ticket/service";
+import { getTranslations } from "next-intl/server";
 
 export const deleteComment = async (commentId: string) => {
+  const t = await getTranslations("ActionState");
+
   const { user } = await getAuthOrRedirect();
 
   const comment = await prisma.comment.findUnique({
@@ -21,7 +24,7 @@ export const deleteComment = async (commentId: string) => {
   });
 
   if (!comment || !isOwner(user, comment)) {
-    return toActionState("ERROR", "Not authorized");
+    return toActionState("ERROR", t("ErrorDeleteComment"));
   }
 
   try {
@@ -38,5 +41,5 @@ export const deleteComment = async (commentId: string) => {
 
   revalidatePath(ticketPath(comment.ticketId));
 
-  return toActionState("SUCCESS", "Comment deleted");
+  return toActionState("SUCCESS", t("SuccessDeleteComment"));
 };

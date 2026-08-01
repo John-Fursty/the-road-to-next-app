@@ -8,8 +8,10 @@ import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
 import { sendEmailVerification } from "../emails/send-email-verification";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 import { canResendVerificationEmail } from "../utils/can-resend-verification-email";
+import { getTranslations } from "next-intl/server";
 
 export const emailVerificationResend = async () => {
+  const t = await getTranslations("Email");
   const { user } = await getAuthOrRedirect({
     checkEmailVerified: false,
     checkOrganization: false,
@@ -20,10 +22,7 @@ export const emailVerificationResend = async () => {
     const canResend = await canResendVerificationEmail(user.id);
 
     if (!canResend) {
-      return toActionState(
-        "ERROR",
-        "You can only resend the verification email once every minute",
-      );
+      return toActionState("ERROR", t("errorResend"));
     }
     const verificationCode = await generateEmailVerificationCode(
       user.id,
@@ -39,11 +38,11 @@ export const emailVerificationResend = async () => {
     console.log(verificationCode); // TODO: remove after validated email will be integrited
 
     if (result.error) {
-      return toActionState("ERROR", "Failed to send verification email");
+      return toActionState("ERROR", t("errorToSend"));
     }
   } catch (error) {
     return fromErrorToAction(error);
   }
 
-  return toActionState("SUCCESS", "Verification email has been sent");
+  return toActionState("SUCCESS", t("successToSend"));
 };

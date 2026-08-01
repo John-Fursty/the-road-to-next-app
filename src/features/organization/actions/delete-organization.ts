@@ -7,8 +7,11 @@ import {
 import { prisma } from "@/lib/prisma";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
+import { getTranslations } from "next-intl/server";
 
 export const deleteOrganization = async (organizationId: string) => {
+  const t = await getTranslations("ActionState");
+
   await getAdminOrRedirect(organizationId);
 
   const organizations = await getOrganizationsByUser();
@@ -18,7 +21,7 @@ export const deleteOrganization = async (organizationId: string) => {
   });
 
   if (!canDelete) {
-    return toActionState("ERROR", "Not a member of this organization");
+    return toActionState("ERROR", t("ErrorDeleteOrganizationNotMember"));
   }
 
   try {
@@ -31,5 +34,5 @@ export const deleteOrganization = async (organizationId: string) => {
     return fromErrorToAction(error);
   }
 
-  return toActionState("SUCCESS", "Organization deleted");
+  return toActionState("SUCCESS", t("SuccessDeleteOrganization"));
 };

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 const SignInPage = () => {
   const t = useTranslations("Pages.SignIn");
+  const t2 = useTranslations("Components");
 
   return (
     <>
@@ -14,7 +15,7 @@ const SignInPage = () => {
           title={t("Title")}
           description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<SignInForm />}
+          content={<SignInForm t={t2} />}
           footer={
             <>
               <Link

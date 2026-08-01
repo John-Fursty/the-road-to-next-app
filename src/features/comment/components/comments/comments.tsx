@@ -4,20 +4,20 @@ import { useInView } from "react-intersection-observer";
 import { CardCompact } from "@/components/card-compact";
 import { CommentWithMetadata } from "../../types";
 import { CommentCreateForm } from ".././comment-create-form";
-import { CommentDeleteButton } from ".././comment-delete-button";
-import { CommentItem } from ".././comment-item";
 import { PaginatedData } from "@/types/paginations";
 import { useEffect } from "react";
 import { usePaginatedComment } from "./use-paginated-comment";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CommentList } from "../comments-list";
+import { useTranslations } from "next-intl";
 
 type CommentsProps = {
   ticketId: string;
   paginatedComments: PaginatedData<CommentWithMetadata>;
+  t: ReturnType<typeof useTranslations>;
 };
 
-const Comments = ({ ticketId, paginatedComments }: CommentsProps) => {
+const Comments = ({ ticketId, paginatedComments, t }: CommentsProps) => {
   const {
     comments,
     fetchNextPage,
@@ -39,12 +39,13 @@ const Comments = ({ ticketId, paginatedComments }: CommentsProps) => {
   return (
     <>
       <CardCompact
-        title="Create Comment"
-        description="A new comment will be created"
+        title={t("Title")}
+        description={t("Description")}
         content={
           <CommentCreateForm
             ticketId={ticketId}
             onCreateComment={onCreateComment}
+            t={t}
           />
         }
       />
@@ -72,7 +73,7 @@ const Comments = ({ ticketId, paginatedComments }: CommentsProps) => {
 
       <div ref={ref}>
         {!hasNextPage && (
-          <p className="text-right text-xs italic">No more comments</p>
+          <p className="text-right text-xs italic">{t("NoMoreComment")}</p>
         )}
       </div>
     </>

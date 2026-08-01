@@ -3,6 +3,7 @@
 import { toActionState } from "@/components/form/utils/to-action-state";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
+import { getTranslations } from "next-intl/server";
 
 type deleteCredentialProps = {
   organizationId: string;
@@ -13,6 +14,8 @@ export const deleteCredential = async ({
   organizationId,
   id,
 }: deleteCredentialProps) => {
+  const t = await getTranslations("ActionState");
+
   await getAdminOrRedirect(organizationId);
 
   const credential = await prisma.credential.findUnique({
@@ -22,7 +25,7 @@ export const deleteCredential = async ({
   });
 
   if (!credential) {
-    return toActionState("ERROR", "Credential not found");
+    return toActionState("ERROR", t("ErrorDeleteCredential"));
   }
 
   await prisma.credential.delete({
@@ -31,5 +34,5 @@ export const deleteCredential = async ({
     },
   });
 
-  return toActionState("SUCCESS", "Credential deleted");
+  return toActionState("SUCCESS", t("SuccessDeleteCredential"));
 };

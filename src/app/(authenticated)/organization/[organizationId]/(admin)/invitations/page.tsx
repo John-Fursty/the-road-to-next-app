@@ -17,6 +17,7 @@ const InvitationsPage = async ({ params }: InvitationsPageProps) => {
 
   const t = await getTranslations("Credentials");
   const t2 = await getTranslations("Pages.Organization.Invitations");
+  const t3 = await getTranslations("Components.Invitation");
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
@@ -30,7 +31,9 @@ const InvitationsPage = async ({ params }: InvitationsPageProps) => {
             thirdTitle={t("ThirdTitle")}
           />
         }
-        actions={<InvitationCreateButton organizationId={organizationId} />}
+        actions={
+          <InvitationCreateButton organizationId={organizationId} t={t3} />
+        }
       ></Heading>
 
       <Suspense fallback={<Spinner />}>

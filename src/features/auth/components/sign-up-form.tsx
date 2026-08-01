@@ -7,29 +7,34 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { signUp } from "../actions/sign-up";
+import { useTranslations } from "next-intl";
 
-const SignUpForm = () => {
+type SignUpFormProps = {
+  t: ReturnType<typeof useTranslations>;
+};
+
+const SignUpForm = ({ t }: SignUpFormProps) => {
   const [actionState, action] = useActionState(signUp, EMPTY_ACTION_STATE);
 
   return (
     <Form action={action} actionState={actionState}>
       <Input
         name="username"
-        placeholder="Username"
+        placeholder={t("Username")}
         defaultValue={actionState.payload?.get("username") as string}
       />
       <FieldError actionState={actionState} name="username" />
 
       <Input
         name="email"
-        placeholder="Email"
+        placeholder={t("Email")}
         defaultValue={actionState.payload?.get("email") as string}
       />
       <FieldError actionState={actionState} name="email" />
 
       <Input
         name="password"
-        placeholder="Password"
+        placeholder={t("Password")}
         type="password"
         defaultValue={actionState.payload?.get("password") as string}
       />
@@ -37,13 +42,13 @@ const SignUpForm = () => {
 
       <Input
         name="confirmPassword"
-        placeholder="Confirm Password"
+        placeholder={t("ConfirmPassword")}
         type="password"
         defaultValue={actionState.payload?.get("confirmPassword") as string}
       />
       <FieldError actionState={actionState} name="confirmPassword" />
 
-      <SubmitButton label="Sign Up" />
+      <SubmitButton label={t("SignUp")} />
     </Form>
   );
 };

@@ -26,6 +26,7 @@ export const createComment = async (
   let comment;
 
   const t = await getTranslations("Attachments");
+  const t2 = await getTranslations("ActionState");
 
   const createCommentSchema = z.object({
     content: z.string().min(1).max(1024),
@@ -51,7 +52,7 @@ export const createComment = async (
     const subject = attachmentSubjectDTO.fromComment(comment);
 
     if (!subject) {
-      return toActionState("ERROR", "Comment not created");
+      return toActionState("ERROR", t2("ErrorCreateComment"));
     }
 
     await attachmentService.createAttachments({
@@ -70,7 +71,7 @@ export const createComment = async (
   }
 
   revalidatePath(ticketPath(ticketId));
-  return toActionState("SUCCESS", "Comment created", undefined, {
+  return toActionState("SUCCESS", t2("SuccessCreateComment"), undefined, {
     ...comment,
     isOwner: true,
   });

@@ -10,25 +10,28 @@ import {
 import { getInvitations } from "../queries/get-invitations";
 import { Placeholder } from "@/components/placeholder";
 import { InvitationDeleteButton } from "./invitation-delete-button";
+import { getTranslations } from "next-intl/server";
 
 type InvitationListProps = {
   organizationId: string;
 };
 
 const InvitationList = async ({ organizationId }: InvitationListProps) => {
+  const t = await getTranslations("Components.Invitation");
+
   const invitations = await getInvitations(organizationId);
 
   if (!invitations.length) {
-    return <Placeholder label="No invitations for this organization" />;
+    return <Placeholder label={t("Placeholder")} />;
   }
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Email</TableHead>
-          <TableHead>Invited At</TableHead>
-          <TableHead>Invited By</TableHead>
+          <TableHead>{t("Email")}</TableHead>
+          <TableHead>{t("InvitedAt")}</TableHead>
+          <TableHead>{t("InvitedBy")}</TableHead>
           <TableHead />
         </TableRow>
       </TableHeader>

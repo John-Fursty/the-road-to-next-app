@@ -12,6 +12,7 @@ const EmailInvitationPage = async ({ params }: EmailInvitationPageProps) => {
   const { tokenId } = await params;
 
   const t = await getTranslations("Pages.EmailInvitation");
+  const t2 = await getTranslations("Components");
 
   return (
     <>
@@ -20,7 +21,9 @@ const EmailInvitationPage = async ({ params }: EmailInvitationPageProps) => {
           title={t("Title")}
           description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<InvitationAcceptForm tokenId={tokenId} />}
+          content={
+            <InvitationAcceptForm tokenId={tokenId} label={t2("Accept")} />
+          }
         />
       </div>
     </>

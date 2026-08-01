@@ -6,7 +6,13 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { emailVerificationResend } from "../actions/email-verification-resend";
 
-const EmailVerificationResendForm = () => {
+type EmailVerificationResendFormProps = {
+  label: string;
+};
+
+const EmailVerificationResendForm = ({
+  label,
+}: EmailVerificationResendFormProps) => {
   const [actionState, action] = useActionState(
     emailVerificationResend,
     EMPTY_ACTION_STATE,
@@ -14,7 +20,7 @@ const EmailVerificationResendForm = () => {
 
   return (
     <Form action={action} actionState={actionState}>
-      <SubmitButton label="Resend email" variant="ghost" />
+      <SubmitButton label={label} variant="ghost" />
     </Form>
   );
 };

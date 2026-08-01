@@ -6,11 +6,13 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state";
 import { prisma } from "@/lib/prisma";
-import { signInPath, signUpPath } from "@/paths";
+import { signInPath } from "@/paths";
 import { hashToken } from "@/utils/crypto";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 export const acceptInvitation = async (tokenId: string) => {
+  const t = await getTranslations("ActionState");
   try {
     const tokenHash = hashToken(tokenId);
 
@@ -21,7 +23,7 @@ export const acceptInvitation = async (tokenId: string) => {
     });
 
     if (!invitation) {
-      return toActionState("ERROR", "Revoked or invalid verification token");
+      return toActionState("ERROR", t("ErrorInvitationToken"));
     }
 
     const user = await prisma.user.findUnique({
@@ -31,7 +33,6 @@ export const acceptInvitation = async (tokenId: string) => {
     });
 
     if (user) {
-      console.log("yes user");
       await prisma.$transaction([
         prisma.invitation.delete({
           where: {
@@ -48,7 +49,6 @@ export const acceptInvitation = async (tokenId: string) => {
         }),
       ]);
     } else {
-      console.log("no user");
       await prisma.invitation.update({
         where: {
           tokenHash,
@@ -62,6 +62,6 @@ export const acceptInvitation = async (tokenId: string) => {
     return fromErrorToAction(error);
   }
 
-  await setCookieByKey("toast", "Invitation accepted");
+  await setCookieByKey("toast", t("SuccessInvitation"));
   redirect(signInPath());
 };
