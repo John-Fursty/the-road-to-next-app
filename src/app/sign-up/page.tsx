@@ -15,10 +15,18 @@ const SignUpPage = () => {
           title={t("Title") || "Sign Up"}
           description={t("Description") || "Create account to get started"}
           className="w-full max-w-105 fade-in-from-top"
-          content={<SignUpForm t={t2} />}
+          content={
+            <SignUpForm
+              usernamePlaceholder={t2("Username")}
+              emailPlaceholder={t2("Email")}
+              passwordPlaceholder={t2("Password")}
+              confirmPasswordPlaceholder={t2("ConfirmPassword")}
+              signUpLabel={t2("SignUp")}
+            />
+          }
           footer={
             <Link className="text-sm text-muted-foreground" href={signInPath()}>
-              {t("FirstLink") || "Have an account? Sign In now."}
+              {t("FirstLink")}
             </Link>
           }
         />

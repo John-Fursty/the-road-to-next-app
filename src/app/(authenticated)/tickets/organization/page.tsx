@@ -22,11 +22,12 @@ const TicketByOrganizationPage = async ({
 
   const t = await getTranslations("Sidebar");
   const t2 = await getTranslations("Pages.Ticket.Organization");
+  const t3 = await getTranslations("Components.Ticket");
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading
-        title={t("secondSection")}
+        title={t("Admin.SecondSection")}
         description={t2("HeadingDescription")}
       />
 
@@ -34,7 +35,16 @@ const TicketByOrganizationPage = async ({
         title={t2("CardTitle")}
         description={t2("CardDescription")}
         className="self-center w-full max-w-105"
-        content={<TicketUpsertForm />}
+        content={
+          <TicketUpsertForm
+            title={t3("Title")}
+            content={t3("Content")}
+            deadline={t3("Deadline")}
+            bounty={t3("Bounty")}
+            edit={t3("Edit")}
+            create={t3("Create")}
+          />
+        }
       />
 
       <Suspense fallback={<Spinner />}>

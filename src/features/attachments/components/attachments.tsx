@@ -15,6 +15,7 @@ type AttachmentsProps = {
 const Attachments = async ({ entityId, entity, isOwner }: AttachmentsProps) => {
   const attachments = await getAttachments(entityId, entity);
   const t = await getTranslations("Attachments");
+  const t2 = await getTranslations("ConfirmDialog");
 
   return (
     <CardCompact
@@ -26,8 +27,19 @@ const Attachments = async ({ entityId, entity, isOwner }: AttachmentsProps) => {
             attachments={attachments}
             buttons={(attachmentId) => [
               ...(isOwner
-                ? [<AttachmentDeleteButton key="0" id={attachmentId} />]
+                ? [
+                    <AttachmentDeleteButton
+                      key="0"
+                      id={attachmentId}
+                      title={t2("Title")}
+                      description={t2("Description")}
+                      toastDeleting={t2("SubmitButton")}
+                      cancelButton={t2("CancelButton")}
+                      submitButton={t2("ToastDeleting")}
+                    />,
+                  ]
                 : []),
+              ,
             ]}
           />
 

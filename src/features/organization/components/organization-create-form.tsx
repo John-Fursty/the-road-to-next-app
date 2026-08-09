@@ -10,9 +10,13 @@ import { createOrganization } from "../actions/create-organization";
 
 type OrganizationCreateFormProps = {
   label: string;
+  placeholder: string;
 };
 
-const OrganizationCreateForm = ({ label }: OrganizationCreateFormProps) => {
+const OrganizationCreateForm = ({
+  label,
+  placeholder,
+}: OrganizationCreateFormProps) => {
   const [actionState, action] = useActionState(
     createOrganization,
     EMPTY_ACTION_STATE,
@@ -22,7 +26,7 @@ const OrganizationCreateForm = ({ label }: OrganizationCreateFormProps) => {
     <Form action={action} actionState={actionState}>
       <Input
         name="name"
-        placeholder="Name"
+        placeholder={placeholder}
         defaultValue={actionState.payload?.get("name") as string}
       ></Input>
 

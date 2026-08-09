@@ -12,6 +12,7 @@ type SubmitButtonProps = {
   variant?:
     "default" | "outline" | "secondary" | "ghost" | "destructive" | "link";
   size?: "default" | "sm" | "lg" | "icon";
+  className?: string;
 };
 
 export const SubmitButton = ({
@@ -19,12 +20,19 @@ export const SubmitButton = ({
   icon,
   variant,
   size,
+  className,
 }: SubmitButtonProps) => {
   const { pending } = useFormStatus();
   // const { pending } = { pending: true };
 
   return (
-    <Button disabled={pending} type="submit" variant={variant} size={size}>
+    <Button
+      disabled={pending}
+      type="submit"
+      variant={variant}
+      size={size}
+      className={className}
+    >
       {pending ? (
         <LucideLoaderCircle className="h-4 w-4 animate-spin" />
       ) : icon ? (

@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   Body,
   Button,
@@ -15,8 +15,8 @@ type EmailPasswordResetProps = {
   url: string;
 };
 
-const EmailPasswordReset = ({ toName, url }: EmailPasswordResetProps) => {
-  const t = useTranslations("EmailPasswordReset");
+const EmailPasswordReset = async ({ toName, url }: EmailPasswordResetProps) => {
+  const t = await getTranslations("EmailPasswordReset");
 
   return (
     <Html>

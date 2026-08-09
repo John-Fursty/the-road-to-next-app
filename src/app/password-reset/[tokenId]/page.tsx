@@ -18,7 +18,14 @@ const PasswordResetPage = async ({ params }: PasswordResetPageProps) => {
           title={t("Title")}
           description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<PasswordResetForm tokenId={tokenId} />}
+          content={
+            <PasswordResetForm
+              tokenId={tokenId}
+              passwordPlaceholder={t("Password")}
+              confirmPasswordPlaceholder={t("ConfirmPassword")}
+              label={t("ResetPasswordLabel")}
+            />
+          }
         />
       </div>
     </>

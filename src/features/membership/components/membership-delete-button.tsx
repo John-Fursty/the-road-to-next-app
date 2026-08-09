@@ -9,11 +9,21 @@ import { useRouter } from "next/navigation";
 type MembershipDeleteButtonProps = {
   userId: string;
   organizationId: string;
+  title: string;
+  description: string;
+  toastDeleting: string;
+  cancelButton: string;
+  submitButton: string;
 };
 
 const MembershipDeleteButton = ({
   userId,
   organizationId,
+  title,
+  description,
+  toastDeleting,
+  cancelButton,
+  submitButton,
 }: MembershipDeleteButtonProps) => {
   const router = useRouter();
 
@@ -31,6 +41,11 @@ const MembershipDeleteButton = ({
     onSuccess: () => {
       router.refresh();
     },
+    title,
+    description,
+    toastDeleting,
+    cancelButton,
+    submitButton,
   });
 
   return (

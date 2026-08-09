@@ -12,11 +12,12 @@ import {
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { isOwner } from "@/features/auth/utils/is-owner";
 import { prisma } from "@/lib/prisma";
-import { signInPath, ticketPath, ticketsPath } from "@/paths";
+import { ticketPath, ticketsPath } from "@/paths";
 import { toCent } from "@/utils/currency";
+import { getTranslations } from "next-intl/server";
 
 const upsertTicketScheme = z.object({
-  title: z.string().min(1).max(10),
+  title: z.string().min(1).max(30),
   content: z.string().min(1).max(1024),
   deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Is required"),
   bounty: z.coerce.number().positive(),
@@ -27,6 +28,9 @@ export const upsertTicket = async (
   _actionState: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+  const t2 = await getTranslations("Cookies");
+
   const { user, activeOrganization } = await getAuthOrRedirect();
 
   try {
@@ -38,7 +42,7 @@ export const upsertTicket = async (
       });
 
       if (!ticket || !isOwner(user, ticket)) {
-        return toActionState("ERROR", "Not authorized");
+        return toActionState("ERROR", t("ErrorNotAuthorized"));
       }
     }
 
@@ -69,9 +73,9 @@ export const upsertTicket = async (
   revalidatePath(ticketsPath());
 
   if (id) {
-    await setCookieByKey("toast", "Ticket updated");
+    await setCookieByKey("toast", t2("TicketCreated"));
     redirect(ticketPath(id));
   }
 
-  return toActionState("SUCCESS", "Ticket created");
+  return toActionState("SUCCESS", t("SuccessTicetCreated"));
 };

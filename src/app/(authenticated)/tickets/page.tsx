@@ -17,6 +17,7 @@ type TicketsPageProps = {
 
 const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
   const t = await getTranslations("Pages.Ticket.Create");
+  const t2 = await getTranslations("Components.Ticket");
   const { user } = await getAuth();
 
   return (
@@ -30,7 +31,16 @@ const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
         title={t("Title")}
         description={t("Description")}
         className="self-center w-full max-w-105"
-        content={<TicketUpsertForm />}
+        content={
+          <TicketUpsertForm
+            title={t2("Title")}
+            content={t2("Content")}
+            deadline={t2("Deadline")}
+            bounty={t2("Bounty")}
+            edit={t2("Edit")}
+            create={t2("Create")}
+          />
+        }
       />
 
       <Suspense fallback={<Spinner />}>

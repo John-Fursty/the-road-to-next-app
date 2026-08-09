@@ -1,3 +1,5 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 
 import {
@@ -16,37 +18,63 @@ import {
 } from "@/paths";
 import { NavItem } from "./types";
 
-export const useNavItems = (): NavItem[] => {
+export const useNavItems = (isAdmin: boolean): NavItem[] => {
   const t = useTranslations("Sidebar");
 
-  return [
-    {
-      title: t("FirstSection"),
-      icon: <LucideLibrary />,
-      href: homePath(),
-    },
-    {
-      title: t("SecondSection"),
-      icon: <LucideBookCopy />,
-      href: ticketsByOrganizationPath(),
-    },
-    {
-      title: t("ThirdSection"),
-      icon: <LucideBook />,
-      href: ticketsPath(),
-    },
-    {
-      separator: true,
-      title: t("FourthSection"),
-      icon: <LucideCircleUser />,
-      href: accountProfilePath(),
-    },
-    {
-      title: t("FifthSection"),
-      icon: <LucideUsers />,
-      href: organizationsPath(),
-    },
-  ];
+  if (isAdmin) {
+    return [
+      {
+        title: t("Admin.FirstSection"),
+        icon: <LucideLibrary />,
+        href: homePath(),
+      },
+      {
+        title: t("Admin.SecondSection"),
+        icon: <LucideBookCopy />,
+        href: ticketsByOrganizationPath(),
+      },
+      {
+        title: t("Admin.ThirdSection"),
+        icon: <LucideBook />,
+        href: ticketsPath(),
+      },
+      {
+        separator: true,
+        title: t("Admin.FourthSection"),
+        icon: <LucideCircleUser />,
+        href: accountProfilePath(),
+      },
+      {
+        title: t("Admin.FifthSection"),
+        icon: <LucideUsers />,
+        href: organizationsPath(),
+      },
+    ];
+  } else {
+    return [
+      {
+        title: t("Member.FirstSection"),
+        icon: <LucideLibrary />,
+        href: homePath(),
+      },
+      {
+        title: t("Member.SecondSection"),
+        icon: <LucideBookCopy />,
+        href: ticketsByOrganizationPath(),
+      },
+      {
+        separator: true,
+        title: t("Member.ThirdSection"),
+        icon: <LucideCircleUser />,
+        href: accountProfilePath(),
+      },
+      {
+        title: t("Member.FourthSection"),
+        icon: <LucideUsers />,
+        href: organizationsPath(),
+      },
+    ];
+  }
 };
 
 export const closedClassName =

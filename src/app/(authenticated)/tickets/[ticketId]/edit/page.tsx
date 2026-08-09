@@ -18,6 +18,7 @@ const ticketEditPage = async ({ params }: TicketEditPageProps) => {
   const ticket = await getTicket(resolvedParams.ticketId);
 
   const t = await getTranslations("Pages.Ticket.Edit");
+  const t2 = await getTranslations("Components.Ticket");
 
   const isTicketFound = !!ticket;
 
@@ -42,7 +43,17 @@ const ticketEditPage = async ({ params }: TicketEditPageProps) => {
           title={t("Title")}
           description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<TicketUpsertForm ticket={ticket} />}
+          content={
+            <TicketUpsertForm
+              ticket={ticket}
+              title={t2("Title")}
+              content={t2("Content")}
+              deadline={t2("Deadline")}
+              bounty={t2("Bounty")}
+              edit={t2("Edit")}
+              create={t2("Create")}
+            />
+          }
         />
       </div>
     </div>

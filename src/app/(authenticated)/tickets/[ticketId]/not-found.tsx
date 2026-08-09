@@ -5,7 +5,7 @@ import { ticketsPath } from "@/paths";
 import { useTranslations } from "next-intl";
 
 export default function NotFound() {
-  const t = useTranslations("Ticket.NotFound");
+  const t = useTranslations("Pages.Ticket.NotFound");
 
   return (
     <Placeholder

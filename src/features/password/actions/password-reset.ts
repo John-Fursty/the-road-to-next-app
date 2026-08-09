@@ -12,27 +12,30 @@ import { setCookieByKey } from "@/actions/cookies";
 import { hashToken } from "@/utils/crypto";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "../utils/hash-and-verify";
-
-const passwordResetScheme = z
-  .object({
-    password: z.string().min(6).max(191),
-    confirmPassword: z.string().min(6).max(191),
-  })
-  .superRefine(({ password, confirmPassword }, ctx) => {
-    if (password !== confirmPassword) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Passwords do not match",
-        path: ["confirmPassword"],
-      });
-    }
-  });
+import { getTranslations } from "next-intl/server";
 
 export const passwordReset = async (
   tokenId: string,
   _actionate: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+
+  const passwordResetScheme = z
+    .object({
+      password: z.string().min(6).max(191),
+      confirmPassword: z.string().min(6).max(191),
+    })
+    .superRefine(({ password, confirmPassword }, ctx) => {
+      if (password !== confirmPassword) {
+        ctx.addIssue({
+          code: "custom",
+          message: t("PasswordDoNotMatch"),
+          path: ["confirmPassword"],
+        });
+      }
+    });
+
   try {
     const { password } = passwordResetScheme.parse({
       password: formData.get("password"),
@@ -55,11 +58,7 @@ export const passwordReset = async (
       !passwordResetToken ||
       Date.now() > passwordResetToken.expiresAt.getTime()
     ) {
-      return toActionState(
-        "ERROR",
-        "Expires or invalid verification token",
-        formData,
-      );
+      return toActionState("ERROR", t("ErrorVerificationToken"), formData);
     }
 
     await prisma.session.deleteMany({
@@ -78,6 +77,6 @@ export const passwordReset = async (
     return fromErrorToAction(error, formData);
   }
 
-  await setCookieByKey("toast", "Successfully reset password");
+  await setCookieByKey("toast", t("SuccessResetPasword"));
   redirect(signInPath());
 };

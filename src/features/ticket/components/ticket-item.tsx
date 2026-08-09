@@ -15,9 +15,10 @@ import {
 } from "@/components/ui/card";
 import { TICKET_ICONS } from "@/features/constants";
 import { ticketEditPath, ticketPath } from "@/paths";
-import { toCurrencyFromCent } from "@/utils/currency";
 import { TicketMoreMenu } from "./ticket-more-menu";
 import { TicketWithMetadata } from "../types";
+import { useTranslations } from "next-intl";
+import { toCurrencyFromCent } from "@/utils/currency";
 
 type TicketItemProps = {
   ticket: TicketWithMetadata;
@@ -34,6 +35,9 @@ const TicketItem = ({
   referencedTickets,
   comments,
 }: TicketItemProps) => {
+  const t = useTranslations("Components.Ticket");
+  const t2 = useTranslations("ConfirmDialog");
+
   const detailButton = (
     <Button variant="outline" size="icon" asChild>
       <Link prefetch href={ticketPath(ticket.id)} className="text-sm underline">
@@ -60,6 +64,13 @@ const TicketItem = ({
           <LucideMoreVertical className="h-4 w-4" />
         </Button>
       }
+      deleteSpan={t("Delete")}
+      toastUpdating={t("ToastUpdating")}
+      title={t2("Title")}
+      description={t2("Description")}
+      toastDeleting={t2("SubmitButton")}
+      cancelButton={t2("CancelButton")}
+      submitButton={t2("ToastDeleting")}
     />
   ) : null;
   return (
@@ -89,7 +100,7 @@ const TicketItem = ({
           </CardContent>
           <CardFooter className="flex justify-between">
             <p className="text-sm text-muted-foreground">
-              {ticket.deadline} by {ticket.user.username}
+              {ticket.deadline} {t("AuthorBy")} {ticket.user.username}
             </p>
             <p className="text-sm text-muted-foreground">
               {toCurrencyFromCent(ticket.bounty)}

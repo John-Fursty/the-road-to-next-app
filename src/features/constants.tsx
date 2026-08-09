@@ -1,4 +1,5 @@
 import { LucideCircleCheck, LucideFileText, LucidePencil } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export const TICKET_ICONS = {
   OPEN: <LucideFileText />,
@@ -6,8 +7,17 @@ export const TICKET_ICONS = {
   DONE: <LucideCircleCheck />,
 };
 
-export const TICKET_STATUS_LABELS = {
-  OPEN: "Open",
-  IN_PROGRESS: "In progress",
-  DONE: "Done",
+export type TicketStatus = keyof typeof TICKET_ICONS;
+
+export const useTicketStatusLabels = () => {
+  const t = useTranslations("Pages.Ticket");
+
+  return (key: TicketStatus): string => {
+    const statusMap = {
+      OPEN: t("Open"),
+      IN_PROGRESS: t("InProgress"),
+      DONE: t("Done"),
+    };
+    return statusMap[key];
+  };
 };

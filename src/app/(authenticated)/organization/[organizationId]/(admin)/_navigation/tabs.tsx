@@ -13,12 +13,14 @@ type OrganizationBreadcrumbsProps = {
   firstTitle: string;
   secondTitle: string;
   thirdTitle: string;
+  organizationTitle: string;
 };
 
 const OrganizationBreadcrumbs = ({
   firstTitle,
   secondTitle,
   thirdTitle,
+  organizationTitle,
 }: OrganizationBreadcrumbsProps) => {
   const params = useParams<{ organizationId: string }>();
   const pathName = usePathname();
@@ -35,7 +37,7 @@ const OrganizationBreadcrumbs = ({
   return (
     <Breadcrumbs
       breadcrumbs={[
-        { title: "Organization", href: organizationsPath() },
+        { title: organizationTitle, href: organizationsPath() },
         {
           title: currentTitle,
           dropdown: [

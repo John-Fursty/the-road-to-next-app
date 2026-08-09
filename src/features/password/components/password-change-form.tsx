@@ -8,7 +8,15 @@ import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { passwordChange } from "../actions/password-change";
 
-const PasswordChangeForm = () => {
+type PasswordChangeFormProps = {
+  placeholder: string;
+  label: string;
+};
+
+const PasswordChangeForm = ({
+  placeholder,
+  label,
+}: PasswordChangeFormProps) => {
   const [actionState, action] = useActionState(
     passwordChange,
     EMPTY_ACTION_STATE,
@@ -19,12 +27,12 @@ const PasswordChangeForm = () => {
       <Input
         type="password"
         name="password"
-        placeholder="Password"
+        placeholder={placeholder}
         defaultValue={actionState.payload?.get("password") as string}
       />
       <FieldError actionState={actionState} name="password" />
 
-      <SubmitButton label="Send password" />
+      <SubmitButton label={label} />
     </Form>
   );
 };

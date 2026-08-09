@@ -28,6 +28,7 @@ type OrganizationListProps = {
 
 const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
   const t = await getTranslations("Components.Organization");
+  const t2 = await getTranslations("ConfirmDialog");
 
   const organizations = await getOrganizationsByUser();
 
@@ -64,7 +65,11 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
                   <SubmitButton
                     icon={<LucideArrowLeftRight />}
                     label={
-                      !hasActive ? "Activate" : isActive ? "Active" : "Switch"
+                      !hasActive
+                        ? t("ActivateLabel")
+                        : isActive
+                          ? t("ActivateLabel")
+                          : t("SwitchLabel")
                     }
                     variant={
                       !hasActive
@@ -73,6 +78,7 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
                           ? "default"
                           : "outline"
                     }
+                    className="w-32"
                   />
                 }
               />
@@ -96,11 +102,23 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
               <MembershipDeleteButton
                 organizationId={organization.id}
                 userId={organization.membershipByUser.userId}
+                title={t2("Title")}
+                description={t2("Description")}
+                toastDeleting={t2("SubmitButton")}
+                cancelButton={t2("CancelButton")}
+                submitButton={t2("ToastDeleting")}
               />
             );
 
             const deleteButton = (
-              <OrganizationDeleteButton organizationId={organization.id} />
+              <OrganizationDeleteButton
+                organizationId={organization.id}
+                title={t2("Title")}
+                description={t2("Description")}
+                toastDeleting={t2("SubmitButton")}
+                cancelButton={t2("CancelButton")}
+                submitButton={t2("ToastDeleting")}
+              />
             );
 
             const placeholer = (

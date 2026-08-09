@@ -25,7 +25,12 @@ const ProfilePage = () => {
           title={t("PasswordChangeTitle")}
           description={t("PasswordChangeDescription")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<PasswordChangeForm />}
+          content={
+            <PasswordChangeForm
+              placeholder={t("PasswordLabel")}
+              label={t("PasswordSendLabel")}
+            />
+          }
         />
       </div>
     </div>

@@ -29,10 +29,18 @@ const MembershipsPage = async ({ params }: MembershipsPageProps) => {
             firstTitle={t("FirstTitle")}
             secondTitle={t("SecondTitle")}
             thirdTitle={t("ThirdTitle")}
+            organizationTitle={t("Organization")}
           />
         }
         actions={
-          <InvitationCreateButton organizationId={organizationId} t={t3} />
+          <InvitationCreateButton
+            organizationId={organizationId}
+            buttonCreate={t3("ButtonCreate")}
+            description={t3("Description")}
+            email={t3("Email")}
+            cancelButton={t3("Cancel")}
+            submitButton={t3("ButtonSubmit")}
+          />
         }
       ></Heading>
 

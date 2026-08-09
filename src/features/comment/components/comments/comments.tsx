@@ -9,15 +9,29 @@ import { useEffect } from "react";
 import { usePaginatedComment } from "./use-paginated-comment";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CommentList } from "../comments-list";
-import { useTranslations } from "next-intl";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type CommentsProps = {
   ticketId: string;
   paginatedComments: PaginatedData<CommentWithMetadata>;
-  t: ReturnType<typeof useTranslations>;
+  Title: string;
+  Description: string;
+  Placeholder: string;
+  Label: string;
+  NoMoreComment: string;
+  canCreateComment: boolean;
 };
 
-const Comments = ({ ticketId, paginatedComments, t }: CommentsProps) => {
+const Comments = ({
+  ticketId,
+  paginatedComments,
+  Title,
+  Description,
+  Placeholder,
+  Label,
+  NoMoreComment,
+  canCreateComment,
+}: CommentsProps) => {
   const {
     comments,
     fetchNextPage,
@@ -38,18 +52,20 @@ const Comments = ({ ticketId, paginatedComments, t }: CommentsProps) => {
 
   return (
     <>
-      <CardCompact
-        title={t("Title")}
-        description={t("Description")}
-        content={
-          <CommentCreateForm
-            ticketId={ticketId}
-            onCreateComment={onCreateComment}
-            t={t}
-          />
-        }
-      />
-
+      {canCreateComment ? (
+        <CardCompact
+          title={Title}
+          description={Description}
+          content={
+            <CommentCreateForm
+              ticketId={ticketId}
+              onCreateComment={onCreateComment}
+              placeholder={Placeholder}
+              label={Label}
+            />
+          }
+        />
+      ) : null}
       <div className="flex flex-col gap-y-2 ml-8">
         <CommentList
           comments={comments}
@@ -70,10 +86,9 @@ const Comments = ({ ticketId, paginatedComments, t }: CommentsProps) => {
           </>
         )}
       </div>
-
       <div ref={ref}>
         {!hasNextPage && (
-          <p className="text-right text-xs italic">{t("NoMoreComment")}</p>
+          <p className="text-right text-xs italic">{NoMoreComment}</p>
         )}
       </div>
     </>

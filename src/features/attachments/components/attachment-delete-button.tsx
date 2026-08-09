@@ -9,10 +9,20 @@ import { useRouter } from "next/navigation";
 type AttachmentDeleteButtonProps = {
   id: string;
   onDeleteAttachment?: (id: string) => void;
+  title: string;
+  description: string;
+  toastDeleting: string;
+  cancelButton: string;
+  submitButton: string;
 };
 
 const AttachmentDeleteButton = ({
   id,
+  title,
+  description,
+  toastDeleting,
+  cancelButton,
+  submitButton,
   onDeleteAttachment,
 }: AttachmentDeleteButtonProps) => {
   const router = useRouter();
@@ -32,6 +42,11 @@ const AttachmentDeleteButton = ({
       onDeleteAttachment?.(id);
       router.refresh();
     },
+    title,
+    description,
+    toastDeleting,
+    cancelButton,
+    submitButton,
   });
 
   return (

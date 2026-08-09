@@ -11,7 +11,6 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 const SelectActiveOrganizationPage = async () => {
-  const t = await getTranslations("AccountDropdown");
   const t2 = await getTranslations("Pages.Organization");
 
   const organizations = await getOrganizationsByUser();
@@ -27,8 +26,8 @@ const SelectActiveOrganizationPage = async () => {
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading
-        title={t("Title")}
-        description={t("Description") || "Pick one organization to work with"}
+        title={t2("Title")}
+        description={t2("Description") || "Pick one organization to work with"}
         actions={
           <Button asChild>
             {/* TODO: fix vertical gap */}

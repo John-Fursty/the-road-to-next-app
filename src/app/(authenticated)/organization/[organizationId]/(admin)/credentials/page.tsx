@@ -32,7 +32,14 @@ const CredentiaslPage = async ({ params }: CredentiaslPageProps) => {
           />
         }
         actions={
-          <CredentialCreateButton organizationId={organizationId} t={t3} />
+          <CredentialCreateButton
+            organizationId={organizationId}
+            buttonCreate={t3("ButtonCreate")}
+            description={t3("Description")}
+            nameLabel={t3("NameLabel")}
+            cancelButton={t3("CancelLabel")}
+            createButton={t3("CreateButton")}
+          />
         }
       ></Heading>
 

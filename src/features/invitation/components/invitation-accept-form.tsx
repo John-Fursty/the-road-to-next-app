@@ -5,7 +5,6 @@ import { Form } from "@/components/form/form";
 import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { acceptInvitation } from "../actions/accept-invitation";
-import { useTranslations } from "next-intl";
 
 type InvitationAcceptFormProps = {
   tokenId: string;

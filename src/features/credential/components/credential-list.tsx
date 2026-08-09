@@ -18,6 +18,8 @@ type CredentialListProps = {
 
 const CredentialList = async ({ organizationId }: CredentialListProps) => {
   const t = await getTranslations("Components.Credential");
+  const t2 = await getTranslations("ConfirmDialog");
+
   const credentials = await getCredentials(organizationId);
 
   if (!credentials.length) {
@@ -41,6 +43,11 @@ const CredentialList = async ({ organizationId }: CredentialListProps) => {
             <CredentialDeleteButton
               organizationId={organizationId}
               id={credential.id}
+              title={t2("Title")}
+              description={t2("Description")}
+              toastDeleting={t2("SubmitButton")}
+              cancelButton={t2("CancelButton")}
+              submitButton={t2("ToastDeleting")}
             />
           );
 

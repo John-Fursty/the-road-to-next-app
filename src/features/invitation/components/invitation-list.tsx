@@ -18,6 +18,7 @@ type InvitationListProps = {
 
 const InvitationList = async ({ organizationId }: InvitationListProps) => {
   const t = await getTranslations("Components.Invitation");
+  const t2 = await getTranslations("ConfirmDialog");
 
   const invitations = await getInvitations(organizationId);
 
@@ -42,6 +43,11 @@ const InvitationList = async ({ organizationId }: InvitationListProps) => {
             <InvitationDeleteButton
               email={invitation.email}
               organizationId={invitation.organizationId}
+              title={t2("Title")}
+              description={t2("Description")}
+              toastDeleting={t2("SubmitButton")}
+              cancelButton={t2("CancelButton")}
+              submitButton={t2("ToastDeleting")}
             />
           );
 

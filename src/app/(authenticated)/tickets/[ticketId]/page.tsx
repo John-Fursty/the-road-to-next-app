@@ -9,16 +9,18 @@ import { Comments } from "@/features/comment/components/comments/comments";
 import { Attachments } from "@/features/attachments/components/attachments";
 import { ReferencedTickets } from "@/features/ticket/components/referenced-ticket";
 import { getTranslations } from "next-intl/server";
+import { isCommentToOrganization } from "@/features/ticket/actions/is-comment-to-organization";
 
 type TicketPageProps = {
   params: Promise<{ ticketId: string }>;
 };
 
 const TicketPage = async ({ params }: TicketPageProps) => {
-  const t = await getTranslations("AccountDropdown");
-  const t2 = await getTranslations("Components.Comments");
+  const t = await getTranslations("Components.Comments");
 
   const { ticketId } = await params;
+
+  const canCreateComment = await isCommentToOrganization(ticketId);
 
   const ticketPromise = getTicket(ticketId);
   const commentsPromise = getComments(ticketId);
@@ -36,7 +38,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
     <div className="flex-1 flex flex-col gap-y-8">
       <Breadcrumbs
         breadcrumbs={[
-          { title: "Tickets", href: homePath() },
+          { title: t("Tickets"), href: homePath() },
           { title: ticket.title },
         ]}
       />
@@ -59,7 +61,12 @@ const TicketPage = async ({ params }: TicketPageProps) => {
             <Comments
               ticketId={ticket.id}
               paginatedComments={paginatedComments}
-              t={t2}
+              Title={t("Title")}
+              Description={t("Description")}
+              Placeholder={t("Placeholder")}
+              Label={t("Label")}
+              NoMoreComment={t("NoMoreComment")}
+              canCreateComment={canCreateComment}
             />
           }
         />

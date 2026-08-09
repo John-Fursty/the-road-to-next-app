@@ -75,7 +75,7 @@ enum MembershipRole {
 
 model User {
   id String @id @default(cuid())
-  username String @unique
+  username String @unique 
   email String @unique
   emailVerified Boolean @default(false)
   passwordHash String
@@ -140,7 +140,6 @@ model Ticket {
   content String @db.VarChar(1024)
   status TicketStatus @default(OPEN)
   deadline String
-  bounty Int 
   userId             String 
   user               User @relation(fields: [userId], references: [id], onDelete: Cascade)
   organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)

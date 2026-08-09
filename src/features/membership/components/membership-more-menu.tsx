@@ -20,14 +20,20 @@ type MembershipMoreMenuProps = {
   userId: string;
   organizationId: string;
   membershipRole: MembershipRole;
-  t: ReturnType<typeof useTranslations>;
+  toastUpdating: string;
+  roles: string;
+  admin: string;
+  member: string;
 };
 
 const MembershipMoreMenu = ({
   userId,
   organizationId,
   membershipRole,
-  t,
+  toastUpdating,
+  roles,
+  admin,
+  member,
 }: MembershipMoreMenuProps) => {
   const handleUpdateMembershipRole = async (value: string) => {
     const promise = updateMembershipRole({
@@ -36,7 +42,7 @@ const MembershipMoreMenu = ({
       membershipRole: value as MembershipRole,
     });
     toast.promise(promise, {
-      loading: t("ToastUpdating"),
+      loading: toastUpdating,
     });
     const result = await promise;
     if (result.status === "ERROR") {
@@ -54,18 +60,14 @@ const MembershipMoreMenu = ({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>{t("Roles")}</DropdownMenuLabel>
+        <DropdownMenuLabel>{roles}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup
           value={membershipRole}
           onValueChange={handleUpdateMembershipRole}
         >
-          <DropdownMenuRadioItem value="ADMIN">
-            {t("Admin")}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="MEMBER">
-            {t("Member")}
-          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="ADMIN">{admin}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="MEMBER">{member}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

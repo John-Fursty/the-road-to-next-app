@@ -3,11 +3,350 @@
     "Label": "Мой аккаунт",
     "Profile": "Профиль",
     "Password": "Пароль",
+    "ConfirmPassword": "Подтвердите пароль",
     "SignOut": "Выйти",
     "SignUp": "Зарегистрироваться",
-    "SignIn": "Войти"
+    "SignIn": "Войти",
+    "ResetPasswordLabel": "Сбросить пароль"
   },
+
   "TicketBounty": {
-    "Logo": "Сайт учителя информатики Рыбачёнок Наталии Викторовны"
+    "Logo": "Сайт учителя информатики Рыбачёнок Натальи Викторовны"
+  },
+
+  "Pagination": {
+    "Next": "Следующая",
+    "Previous": "Предыдущая",
+    "Cancel": "Отмена"
+  },
+
+  "Sidebar": {
+    "Admin": {
+      "FirstSection": "Все материалы",
+      "SecondSection": "Материалы класса",
+      "ThirdSection": "Мои материалы",
+      "FourthSection": "Аккаунт",
+      "FifthSection": "Мои классы"
+    },
+    "Member": {
+      "FirstSection": "Все материалы",
+      "SecondSection": "Материалы класса",
+      "ThirdSection": "Аккаунт",
+      "FourthSection": "Класс"
+    }
+  },
+  "Profile": {
+    "PasswordTitle": "Пароль",
+    "PasswordDescription": "Обеспечьте безопасность своего аккаунта",
+    "PasswordChangeTitle": "Изменить пароль",
+    "PasswordChangeDescription": "Введите текущий пароль",
+    "ProfileLabel": "Профиль",
+    "PasswordLabel": "Пароль",
+    "PasswordSendLabel": "Отправить пароль",
+    "PasswordDescriptionHeading": "Вся информация вашего профиля",
+    "ProfileChangeTitle": "Изменить имя пользователя",
+    "ProfileChangeDescription": "Введите новое имя пользователя",
+    "ProfilePlaceholder": "имя пользователя",
+    "ProfileSendLabel": "Изменить имя пользователя"
+  },
+  "Credentials": {
+    "FirstTitle": "Участники",
+    "SecondTitle": "Приглашения",
+    "ThirdTitle": "Доступы",
+    "Organization": "Организация"
+  },
+
+  "Pages": {
+    "Organization": {
+      "Create": {
+        "Title": "Создать класс",
+        "Description": "Создать новый класс"
+      },
+      "Credentials": {
+        "Title": "Доступы",
+        "Description": "Управляйте API-ключами вашей организации"
+      },
+      "Invitations": {
+        "Title": "Приглашения",
+        "Description": "Управляйте приглашениями участников организации"
+      },
+      "Memberships": {
+        "Title": "Участники",
+        "Description": "Управляйте участниками вашей организации"
+      },
+
+      "LinkLabel": "Создать класс",
+      "Title": "Классы",
+      "Description": "Все ваши классы"
+    },
+
+    "Ticket": {
+      "Open": "Открыт",
+      "InProgress": "В процессе",
+      "Done": "Выполнен",
+      "Edit": {
+        "Title": "Редактировать материал",
+        "Description": "Редактировать текущий материал",
+        "BreadCrumbs": {
+          "FirstBreadCrumb": "Материалы",
+          "SecondBreadCrumb": "Редактирование"
+        }
+      },
+      "NotFound": {
+        "Label": "Материал не найден!",
+        "buttonLabel": "Перейти к материалам"
+      },
+      "Organization": {
+        "HeadingDescription": "Все материалы, относящиеся к нашей организации",
+        "CardTitle": "Создать материал",
+        "CardDescription": "Будет создан новый материал"
+      },
+      "Create": {
+        "HeadingTitle": "Мои материалы",
+        "HeadingDescription": "Все ваши материалы в одном месте",
+        "Title": "Создать материал",
+        "Description": "Будет создан новый материал"
+      }
+    },
+
+    "EmailInvitation": {
+      "Title": "Приглашение в класс",
+      "Description": "Примите приглашение для вступления в класс"
+    },
+
+    "EmailVerification": {
+      "Title": "Подтверждение email",
+      "Description": "Пожалуйста, подтвердите свой email для продолжения"
+    },
+
+    "PasswordForgot": {
+      "Title": "Забыли пароль",
+      "Description": "Введите адрес электронной почты для сброса пароля",
+      "Email": "Email",
+      "SendEmailLabel": "Отправить письмо"
+    },
+
+    "PasswordResetPage": {
+      "Title": "Новый пароль",
+      "Description": "Введите новый пароль для вашего аккаунта"
+    },
+
+    "SignIn": {
+      "Title": "Вход",
+      "Description": "Войдите в свой аккаунт",
+      "FirstLink": "Ещё нет аккаунта?",
+      "SecondLink": "Забыли пароль"
+    },
+
+    "SignUp": {
+      "Title": "Регистрация",
+      "Description": "Создайте аккаунт для начала работы",
+      "FirstLink": "Уже есть аккаунт? Войдите сейчас."
+    },
+
+    "Home": {
+      "Title": "Все материалы",
+      "Description": "Материалы от всех в одном месте"
+    }
+  },
+
+  "OnBoarding": {
+    "Title": "Создать организацию",
+    "Description": "Создайте организацию для начала работы",
+    "SelectActive": {
+      "Title": "Выберите организацию",
+      "Description": "Выберите класс для работы"
+    }
+  },
+
+  "Email": {
+    "errorToSend": "Не удалось отправить письмо с подтверждением",
+    "successToSend": "Письмо с подтверждением отправлено",
+    "errorVerified": "Недействительный или просроченный код",
+    "sucessVerified": "Email подтверждён",
+    "errorResend": "Вы можете повторно отправить письмо с подтверждением не чаще одного раза в минуту"
+  },
+
+  "auth": {
+    "errorInvalid": "Неверный email или пароль",
+    "emailResend": "Подтверждение email от 'Сайта учителя информатики Рыбачёнок Натальи Викторовны'",
+    "invitationResendFirst": "Приглашение в",
+    "invitationResendSecond": "от 'Сайта учителя информатики Рыбачёнок Натальи Викторовны'"
+  },
+
+  "Components": {
+    "SubmitForEmail": "Подтвердить email",
+    "SubmitForResendEmail": "Отправить повторно",
+    "Email": "Email",
+    "Password": "Пароль",
+    "Username": "Имя пользователя",
+    "ConfirmPassword": "Подтверждение пароля",
+    "SignIn": "Войти",
+    "SignUp": "Зарегистрироваться",
+    "Accept": "Принять",
+    "Created": "создано",
+    "Create": "Создать",
+    "Delete": "Удалить",
+    "Comments": {
+      "Title": "Создать комментарий",
+      "Description": "Будет создан новый комментарий",
+      "NoMoreComment": "Больше нет комментариев",
+      "Label": "Комментарий",
+      "Placeholder": "Что у вас на уме",
+      "Tickets": "Материалы"
+    },
+    "Credential": {
+      "ButtonCreate": "Создать ключ доступа",
+      "Description": "Создайте новый API-ключ для вашей организации",
+      "NameLabel": "Название",
+      "CancelLabel": "Отмена",
+      "CreateButton": "Создать",
+      "CreatedAt": "Создан",
+      "LastUsed": "Последнее использование",
+      "Placeholder": "Нет ключей доступа для этой организации"
+    },
+    "Invitation": {
+      "ButtonCreate": "Пригласить участника",
+      "Description": "Пригласите пользователя по email в вашу организацию",
+      "Email": "Email",
+      "Cancel": "Отмена",
+      "InvitedAt": "Приглашён",
+      "InvitedBy": "Кем приглашён",
+      "Placeholder": "Нет приглашений для этой организации",
+      "ButtonSubmit": "Пригласить"
+    },
+    "Memberships": {
+      "Username": "Имя пользователя",
+      "Email": "Email",
+      "JoinedAt": "Дата присоединения",
+      "VerifiedEmail": "Email подтверждён",
+      "Role": "Роль",
+      "CanDeleteTicket": "Может удалять материалы",
+      "Admin": "Администратор",
+      "Member": "Участник",
+      "Roles": "Роли",
+      "ToastUpdating": "Обновление роли..."
+    },
+    "Organization": {
+      "Organization": "Организация",
+      "Name": "Название",
+      "JoinedAt": "Дата присоединения",
+      "Members": "Участники",
+      "MyRole": "Моя роль",
+      "ActivateLabel": "Активировать",
+      "SwitchLabel": "Переключить"
+    },
+    "Ticket": {
+      "NoTicketFound": "Материалы не найдены",
+      "FirstSortLabel": "Сначала новые",
+      "SecondSortLabel": "Сначала старые",
+      "ThirdSortLabel": "По вознаграждению",
+      "FourthSortLabel": "По названию",
+      "Delete": "Удалить",
+      "ToastUpdating": "Обновление статуса...",
+      "Title": "Название",
+      "Content": "Содержание",
+      "Deadline": "Срок",
+      "Bounty": "Вознаграждение ($)",
+      "Edit": "Редактировать",
+      "Create": "Создать",
+      "AuthorBy": "от",
+      "SearchTickets": "Искать материалы..."
+    }
+  },
+
+  "EmailVerification": {
+    "FirstPartText": "Здравствуйте",
+    "SecondPartText": "пожалуйста, подтвердите ваш email-адрес, используя следующий код:"
+  },
+
+  "EmailInvitation": {
+    "FirstPartText": "Здравствуйте",
+    "SecondPartText": "пригласил(а) вас присоединиться к",
+    "ThirdPartText": "Нажмите на ссылку ниже, чтобы принять приглашение.",
+    "ButtonLabel": "Принять приглашение"
+  },
+
+  "EmailPasswordReset": {
+    "FirstPartText": "Здравствуйте",
+    "SecondPartText": "вы запросили сброс пароля. Нажмите на кнопку ниже, чтобы сбросить пароль.",
+    "ButtonLabel": "Сбросить пароль"
+  },
+
+  "SendEmailPasswordReset": {
+    "subject": "Сброс пароля от Сайта учителя информатики Рыбачёнок Натальи Викторовны"
+  },
+
+  "Cookies": {
+    "TicketDeleted": "Материал удалён",
+    "TicketCreated": "Материал создан"
+  },
+
+  "ActionState": {
+    "SuccessStatusUpdated": "Статус обновлён",
+    "SuccessUpload": "Вложение(я) загружено",
+    "SuccessDeleted": "Вложение удалено",
+    "SuccessTicetCreated": "Материал создан",
+    "ErrorNotOwner": "Вы не являетесь владельцем этого объекта",
+    "ErrorNotFound": "Объект не найден",
+    "ErrorNotAuthorized": "Не авторизован",
+    "ErrorCreateComment": "Комментарий не создан",
+    "SuccessCreateComment": "Комментарий создан",
+    "SuccessDeleteComment": "Комментарий удалён",
+    "ErrorDeleteComment": "Не авторизован",
+    "SuccessCredential": "Скопируйте секрет, мы не покажем его снова:",
+    "SuccessDeleteCredential": "Ключ доступа удалён",
+    "ErrorDeleteCredential": "Ключ доступа не найден",
+    "ErrorInvitationToken": "Токен приглашения отозван или недействителен",
+    "SuccessInvitation": "Приглашение принято",
+    "SuccessCreateInvitation": "Пользователь приглашён в организацию",
+    "ErrorCreateInvitation": "Пользователь уже является участником этого класса",
+    "SuccessDeleteInvitation": "Приглашение удалено",
+    "ErrorDeleteInvitation": "Приглашение не найдено",
+    "ErrorDeleteMembershipLastMember": "Вы не можете удалить последнего участника класса",
+    "ErrorDeleteMembershipNotFound": "Участник не найден",
+    "ErrorDeleteMembershipLastAdmin": "Вы не можете удалить последнего администратора класса",
+    "ErrorDeleteMembershipNotAdmin": "Вы можете удалять участников только в роли администратора",
+    "SuccessDeleteMembership": "Участник удалён",
+    "SuccessLeaveOrganization": "Вы покинули класс",
+    "SuccessChangePermission": "Разрешения обновлены",
+    "SuccessRolePermission": "Роль обновлена",
+    "ErrorDeleteOrganizationLast": "Вы не можете удалить последний класс",
+    "ErrorDeleteOrganizationNotMember": "Вы не являетесь участником этой организации",
+    "SuccessDeleteOrganization": "Организация удалена",
+    "SuccessSwitchOrganization": "Активная организация изменена",
+    "ErrorIncorrectEmail": "Неверный email",
+    "ErrorIncorrectPassword": "Неверный пароль",
+    "SuccessPasswordResetLink": "Проверьте вашу почту для получения ссылки для сброса",
+    "ErrorVerificationToken": "Просроченный или недействительный токен подтверждения",
+    "SuccessResetPasword": "Пароль успешно сброшен",
+    "PasswordDoNotMatch": "Пароли не совпадают",
+    "SuccessProfileChange": "Ваше имя было изменено"
+  },
+
+  "Attachments": {
+    "TitleUpload": "Загрузить файл(ы)",
+    "DescriptionUpload": "Прикрепите изображения или PDF",
+    "Title": "Вложения",
+    "Description": "Прикреплённые изображения или PDF",
+    "FirstSchemaError": "Максимальный размер файла",
+    "SecondSchemaError": "Тип файла не поддерживается",
+    "FileRequiredError": "Файл обязателен",
+    "IsRequired": "Обязательно"
+  },
+
+  "ConfirmDialog": {
+    "Title": "Вы абсолютно уверены?",
+    "Description": "Это действие невозможно отменить. Убедитесь, что вы понимаете последствия",
+    "SubmitButton": "Подтвердить",
+    "CancelButton": "Отмена",
+    "ToastDeleting": "Удаление..."
+  },
+
+  "FileInput": {
+    "ChooseFile": "Выберите файл",
+    "NoFileChosen": "Файл не выбран",
+    "Files": "файлов",
+    "FilesSelected": "файлов выбрано"
   }
 }

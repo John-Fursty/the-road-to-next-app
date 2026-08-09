@@ -12,7 +12,12 @@ const OnboardingPage = () => {
         title={t("Title")}
         description={t("Description")}
         className="w-full max-w-105 fade-in-from-top"
-        content={<OrganizationCreateForm label={t2("Create")} />}
+        content={
+          <OrganizationCreateForm
+            label={t2("Create")}
+            placeholder={t2("Organization.Name")}
+          />
+        }
       />
     </div>
   );

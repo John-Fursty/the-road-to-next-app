@@ -8,11 +8,21 @@ import { deleteComment } from "../actions/delete-comments";
 type ComponentDeleteFormProps = {
   commentId: string;
   onDeleteComment?: (id: string) => void;
+  title: string;
+  description: string;
+  toastDeleting: string;
+  cancelButton: string;
+  submitButton: string;
 };
 
 const CommentDeleteButton = ({
   commentId,
   onDeleteComment,
+  title,
+  description,
+  toastDeleting,
+  cancelButton,
+  submitButton,
 }: ComponentDeleteFormProps) => {
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteComment.bind(null, commentId),
@@ -28,6 +38,11 @@ const CommentDeleteButton = ({
       </Button>
     ),
     onSuccess: () => onDeleteComment?.(commentId),
+    title,
+    description,
+    toastDeleting,
+    cancelButton,
+    submitButton,
   });
 
   return (

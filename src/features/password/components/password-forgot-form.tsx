@@ -8,7 +8,15 @@ import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { passwordForgot } from "../actions/password-forgot";
 
-const PasswordForgotForm = () => {
+type PasswordForgotFormProps = {
+  placeholder: string;
+  label: string;
+};
+
+const PasswordForgotForm = ({
+  placeholder,
+  label,
+}: PasswordForgotFormProps) => {
   const [actionState, action] = useActionState(
     passwordForgot,
     EMPTY_ACTION_STATE,
@@ -18,12 +26,12 @@ const PasswordForgotForm = () => {
     <Form action={action} actionState={actionState}>
       <Input
         name="email"
-        placeholder="Email"
+        placeholder={placeholder}
         defaultValue={actionState.payload?.get("email") as string}
       />
       <FieldError actionState={actionState} name="email" />
 
-      <SubmitButton label="Send email" />
+      <SubmitButton label={label} />
     </Form>
   );
 };

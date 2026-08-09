@@ -7,8 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { Form } from "./form/form";
-import { SubmitButton } from "./form/submit-button";
 import { ActionState, EMPTY_ACTION_STATE } from "./form/utils/to-action-state";
 import {
   AlertDialog,
@@ -25,8 +23,11 @@ import { toast } from "sonner";
 import { useActioncFeedback } from "./form/hooks/use-action-feedback";
 
 type UseConfirmDialogProps = {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  toastDeleting: string;
+  cancelButton: string;
+  submitButton: string;
   action: () => Promise<ActionState>;
   trigger:
     | React.ReactElement<{ onClick?: () => void }>
@@ -35,8 +36,11 @@ type UseConfirmDialogProps = {
 };
 
 const useConfirmDialog = ({
-  title = "Are you absolutely sure?",
-  description = "This action cannot be undone. Make sure you understand the consequences",
+  title,
+  description,
+  toastDeleting,
+  cancelButton,
+  submitButton,
   action,
   trigger,
   onSuccess,
@@ -59,7 +63,7 @@ const useConfirmDialog = ({
 
   useEffect(() => {
     if (isPending) {
-      toastRef.current = toast.loading("Deleting...");
+      toastRef.current = toast.loading(toastDeleting);
     } else if (toastRef.current) {
       toast.dismiss(toastRef.current);
     }
@@ -90,10 +94,10 @@ const useConfirmDialog = ({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{cancelButton}</AlertDialogCancel>
           <AlertDialogAction asChild>
             <form action={formAction}>
-              <Button type="submit">Confirm</Button>
+              <Button type="submit">{submitButton}</Button>
             </form>
           </AlertDialogAction>
         </AlertDialogFooter>

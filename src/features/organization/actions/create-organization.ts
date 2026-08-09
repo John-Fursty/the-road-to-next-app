@@ -6,8 +6,9 @@ import {
   fromErrorToAction,
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
+import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
-import { membershipsPath, ticketsPath } from "@/paths";
+import { membershipsPath, signInPath, ticketsPath } from "@/paths";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import z from "zod";
@@ -23,10 +24,11 @@ export const createOrganization = async (
   const t = await getTranslations("Components");
   const t2 = await getTranslations("Components.Organization");
 
-  const { user } = await getAuthOrRedirect({
-    checkOrganization: false,
-    checkActiveOrganization: false,
-  });
+  const { user, activeOrganization } = await getAuthOrRedirect();
+
+  if (activeOrganization?.membershipByUser.membershipRole !== "ADMIN") {
+    redirect(signInPath());
+  }
 
   let organization = { id: "Prisma" };
 

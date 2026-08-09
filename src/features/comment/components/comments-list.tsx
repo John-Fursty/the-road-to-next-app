@@ -3,6 +3,7 @@ import { CommentDeleteButton } from "./comment-delete-button";
 import { CommentItem } from "./comment-item";
 import { AttachmentList } from "@/features/attachments/components/attachment-list";
 import { AttachmentDeleteButton } from "@/features/attachments/components/attachment-delete-button";
+import { useTranslations } from "next-intl";
 
 type CommentListProps = {
   comments: CommentWithMetadata[];
@@ -16,6 +17,9 @@ const CommentList = ({
   onDeleteComment,
   onDeleteAttachment,
 }: CommentListProps) => {
+  const t = useTranslations("ConfirmDialog");
+  const t2 = useTranslations("Attachments");
+
   return (
     <>
       {comments.map((comment) => {
@@ -24,6 +28,11 @@ const CommentList = ({
             key="1"
             commentId={comment.id}
             onDeleteComment={onDeleteComment}
+            title={t("Title")}
+            description={t("Description")}
+            toastDeleting={t("SubmitButton")}
+            cancelButton={t("CancelButton")}
+            submitButton={t("ToastDeleting")}
           />
         );
 
@@ -33,7 +42,7 @@ const CommentList = ({
 
         if (comment.attachments.length) {
           sections.push({
-            label: "Attachments",
+            label: t2("Title"),
             content: (
               <AttachmentList
                 attachments={comment.attachments}
@@ -44,6 +53,11 @@ const CommentList = ({
                           key="0"
                           id={attachmentId}
                           onDeleteAttachment={onDeleteAttachment}
+                          title={t("Title")}
+                          description={t("Description")}
+                          toastDeleting={t("SubmitButton")}
+                          cancelButton={t("CancelButton")}
+                          submitButton={t("ToastDeleting")}
                         />,
                       ]
                     : []),

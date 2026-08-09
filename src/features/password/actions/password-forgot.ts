@@ -8,8 +8,8 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { prisma } from "@/lib/prisma";
 import { generatePasswordResetLink } from "../utils/generate-password-reset";
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
 import { inngest } from "@/lib/inngest";
+import { getTranslations } from "next-intl/server";
 
 const passwordForgotScheme = z.object({
   email: z.email(),
@@ -19,6 +19,8 @@ export const passwordForgot = async (
   _actionate: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+
   try {
     const { email } = passwordForgotScheme.parse(Object.fromEntries(formData));
 
@@ -27,7 +29,7 @@ export const passwordForgot = async (
     });
 
     if (!user) {
-      return toActionState("SUCCESS", "Check your email for a reset link");
+      return toActionState("SUCCESS", t("SuccessPasswordResetLink"));
     }
 
     const passwordResetLink = await generatePasswordResetLink(user.id);
@@ -44,5 +46,5 @@ export const passwordForgot = async (
     return fromErrorToAction(error, formData);
   }
 
-  return toActionState("SUCCESS", "Check your email for a reset link");
+  return toActionState("SUCCESS", t("SuccessPasswordResetLink"));
 };

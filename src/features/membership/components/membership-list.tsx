@@ -20,6 +20,7 @@ type MembershipsListProps = {
 
 const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
   const t = await getTranslations("Components.Memberships");
+  const t2 = await getTranslations("ConfirmDialog");
 
   const memberships = await getMemberships(organizationId);
 
@@ -43,7 +44,10 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
               userId={membership.userId}
               organizationId={membership.organizationId}
               membershipRole={membership.membershipRole}
-              t={t}
+              toastUpdating={t("ToastUpdating")}
+              roles={t("Roles")}
+              admin={t("Admin")}
+              member={t("Member")}
             />
           );
 
@@ -51,6 +55,11 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
             <MembershipDeleteButton
               organizationId={membership.organizationId}
               userId={membership.userId}
+              title={t2("Title")}
+              description={t2("Description")}
+              toastDeleting={t2("SubmitButton")}
+              cancelButton={t2("CancelButton")}
+              submitButton={t2("ToastDeleting")}
             />
           );
 
@@ -75,7 +84,11 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
                   <LucideBan />
                 )}
               </TableCell>
-              <TableCell>{membership.membershipRole}</TableCell>
+              <TableCell>
+                {membership.membershipRole == "ADMIN"
+                  ? t("Admin")
+                  : t("Member")}
+              </TableCell>
               <TableCell>
                 <PermissionToggle
                   userId={membership.userId}

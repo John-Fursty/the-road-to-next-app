@@ -15,7 +15,12 @@ const PasswordForgotPage = () => {
             "Enter your email address to reset your password"
           }
           className="w-full max-w-105 fade-in-from-top"
-          content={<PasswordForgotForm />}
+          content={
+            <PasswordForgotForm
+              placeholder={t("Email")}
+              label={t("SendEmailLabel")}
+            />
+          }
         />
       </div>
     </>

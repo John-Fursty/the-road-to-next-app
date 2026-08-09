@@ -19,16 +19,23 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { createCredential } from "../actions/create-credential";
-import { useTranslations } from "next-intl";
 
 type CredentialCreateButtonProps = {
   organizationId: string;
-  t: ReturnType<typeof useTranslations>;
+  buttonCreate: string;
+  description: string;
+  nameLabel: string;
+  cancelButton: string;
+  createButton: string;
 };
 
 const CredentialCreateButton = ({
   organizationId,
-  t,
+  buttonCreate,
+  description,
+  nameLabel,
+  cancelButton,
+  createButton,
 }: CredentialCreateButtonProps) => {
   const [open, setOpen] = useState(false);
 
@@ -46,13 +53,13 @@ const CredentialCreateButton = ({
       <DialogTrigger asChild>
         <Button>
           <LucidePlus className="w-4 h-4" />
-          {t("ButtonCreate")}
+          {buttonCreate}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle> {t("ButtonCreate")}</DialogTitle>
-          <DialogDescription>{t("Description")} </DialogDescription>
+          <DialogTitle>{buttonCreate}</DialogTitle>
+          <DialogDescription>{description} </DialogDescription>
         </DialogHeader>
         <Form
           action={action}
@@ -64,7 +71,7 @@ const CredentialCreateButton = ({
             <div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="name" className="text-right">
-                  {t("NameLabel")}
+                  {nameLabel}
                 </Label>
                 <Input name="name" id="name" className="col-span-3" />
               </div>
@@ -81,9 +88,9 @@ const CredentialCreateButton = ({
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={handleClose}>
-              {t("CancelLabel")}
+              {cancelButton}
             </Button>
-            <SubmitButton label={t("CreateButton")} />
+            <SubmitButton label={createButton} />
           </DialogFooter>
         </Form>
       </DialogContent>

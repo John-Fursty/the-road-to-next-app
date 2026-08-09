@@ -15,7 +15,13 @@ const SignInPage = () => {
           title={t("Title")}
           description={t("Description")}
           className="w-full max-w-105 fade-in-from-top"
-          content={<SignInForm t={t2} />}
+          content={
+            <SignInForm
+              emailPlaceholder={t2("Email")}
+              passwordPlaceholder={t2("Password")}
+              signInLabel={t2("SignIn")}
+            />
+          }
           footer={
             <>
               <Link

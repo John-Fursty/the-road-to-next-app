@@ -3,9 +3,11 @@
     "Label": "My Account",
     "Profile": "Profile",
     "Password": "Password",
+    "ConfirmPassword": "Confirm password",
     "SignOut": "Sign Out",
     "SignUp": "Sign Up",
-    "SignIn": "Sign In"
+    "SignIn": "Sign In",
+    "ResetPasswordLabel": "Reset password"
   },
 
   "TicketBounty": {
@@ -19,11 +21,19 @@
   },
 
   "Sidebar": {
-    "FirstSection": "All material",
-    "SecondSection": "Our material",
-    "ThirdSection": "My material",
-    "FourthSection": "Account",
-    "FifthSection": "Classes"
+    "Admin": {
+      "FirstSection": "All material",
+      "SecondSection": "Material of class",
+      "ThirdSection": "My material",
+      "FourthSection": "Account",
+      "FifthSection": "My Classes"
+    },
+    "Member": {
+      "FirstSection": "All material",
+      "SecondSection": "Material of class",
+      "ThirdSection": "Account",
+      "FourthSection": "Class"
+    }
   },
   "Profile": {
     "PasswordTitle": "Password",
@@ -31,12 +41,19 @@
     "PasswordChangeTitle": "Change password",
     "PasswordChangeDescription": "Enter your current passwort",
     "ProfileLabel": "Profile",
-    "PasswordLabel": "Password"
+    "PasswordLabel": "Password",
+    "PasswordSendLabel": "Send password",
+    "PasswordDescriptionHeading": "All your profile information",
+    "ProfileChangeTitle": "Change your username",
+    "ProfileChangeDescription": "Enter your new username",
+    "ProfilePlaceholder": "username",
+    "ProfileSendLabel": "Change username"
   },
   "Credentials": {
     "FirstTitle": "Memberships",
     "SecondTitle": "Invitation",
-    "ThirdTitle": "Credentials"
+    "ThirdTitle": "Credentials",
+    "Organization": "Organization"
   },
 
   "Pages": {
@@ -64,6 +81,9 @@
     },
 
     "Ticket": {
+      "Open": "Open",
+      "InProgress": "In progress",
+      "Done": "Done",
       "Edit": {
         "Title": "Edit Ticket",
         "Description": "Edit an current ticket",
@@ -101,7 +121,9 @@
 
     "PasswordForgot": {
       "Title": "Forgot password",
-      "Description": "Enter your email address to reset your password"
+      "Description": "Enter your email address to reset your password",
+      "Email": "Email",
+      "SendEmailLabel": "Send email"
     },
 
     "PasswordResetPage": {
@@ -164,12 +186,14 @@
     "Accept": "Accept",
     "Created": "created",
     "Create": "Create",
+    "Delete": "Delete",
     "Comments": {
       "Title": "Create Comment",
       "Description": "A new comment will be created",
       "NoMoreComment": "No more comments",
       "Label": "Comment",
-      "Placeholder": "What's on your mind"
+      "Placeholder": "What's on your mind",
+      "Tickets": "Материалы"
     },
     "Credential": {
       "ButtonCreate": "Create Credential",
@@ -188,7 +212,8 @@
       "Cancel": "Cancel",
       "InvitedAt": "Invited At",
       "InvitedBy": "Invited By",
-      "Placeholder": "No invitations for this organization"
+      "Placeholder": "No invitations for this organization",
+      "ButtonSubmit": "Invite"
     },
     "Memberships": {
       "Username": "Username",
@@ -206,8 +231,27 @@
       "Organization": "Organization",
       "Name": "Name",
       "JoinedAt": "JoinedAt",
-      "Members:": "Members",
-      "MyRole": "My Role"
+      "Members": "Members",
+      "MyRole": "My Role",
+      "ActivateLabel": "Activate",
+      "SwitchLabel": "Switch"
+    },
+    "Ticket": {
+      "NoTicketFound": "No tickets found",
+      "FirstSortLabel": "Newest",
+      "SecondSortLabel": "Oldest",
+      "ThirdSortLabel": "Bounty",
+      "FourthSortLabel": "Title",
+      "Delete": "Delete",
+      "ToastUpdating": "Updating status...",
+      "Title": "Title",
+      "Content": "Content",
+      "Deadline": "Deadline",
+      "Bounty": "Bounty ($)",
+      "Edit": "Edit",
+      "Create": "Create",
+      "AuthorBy": "by",
+      "SearchTickets": "Search tickets..."
     }
   },
 
@@ -229,9 +273,20 @@
     "ButtonLabel": "Reset Password"
   },
 
+  "SendEmailPasswordReset": {
+    "subject": "Password Reset from The website of Informatics teacher Natalia Viktorovna Rybachonak"
+  },
+
+  "Cookies": {
+    "TicketDeleted": "Ticket deleted",
+    "TicketCreated": "Ticket created"
+  },
+
   "ActionState": {
+    "SuccessStatusUpdated": "Status updated",
     "SuccessUpload": "Attachment(s) uploaded",
     "SuccessDeleted": "Attachment deleted",
+    "SuccessTicetCreated": "Ticket created",
     "ErrorNotOwner": "Not the owner of this subject",
     "ErrorNotFound": "Subject not found",
     "ErrorNotAuthorized": "Not authorized",
@@ -259,7 +314,14 @@
     "ErrorDeleteOrganizationLast": "You cannot remove the last of an class",
     "ErrorDeleteOrganizationNotMember": "Not a member of this organization",
     "SuccessDeleteOrganization": "Organization deleted",
-    "SuccessSwitchOrganization": "Active organization has been switched"
+    "SuccessSwitchOrganization": "Active organization has been switched",
+    "ErrorIncorrectEmail": "Incorrect email",
+    "ErrorIncorrectPassword": "Incorrect password",
+    "SuccessPasswordResetLink": "Check your email for a reset link",
+    "ErrorVerificationToken": "Expires or invalid verification token",
+    "SuccessResetPasword": "Successfully reset password",
+    "PasswordDoNotMatch": "Passwords do not match",
+    "SuccessProfileChange": "Your username was changed"
   },
 
   "Attachments": {
@@ -271,5 +333,20 @@
     "SecondSchemaError": "File type is not supported",
     "FileRequiredError": "File is required",
     "IsRequired": "Is required"
+  },
+
+  "ConfirmDialog": {
+    "Title": "Are you absolutely sure",
+    "Description": "This action cannot be undone. Make sure you understand the consequences",
+    "SubmitButton": "Confirm",
+    "CancelButton": "Cancel",
+    "ToastDeleting": "Deleting..."
+  },
+
+  "FileInput": {
+    "ChooseFile": "Choose file",
+    "NoFileChosen": "No file chosen",
+    "Files": "files",
+    "FilesSelected": "files selected"
   }
 }

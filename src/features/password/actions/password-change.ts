@@ -9,9 +9,9 @@ import {
 import { generatePasswordResetLink } from "../utils/generate-password-reset";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { verifyPasswordHash } from "../utils/hash-and-verify";
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
 import { prisma } from "@/lib/prisma";
 import { inngest } from "@/lib/inngest";
+import { getTranslations } from "next-intl/server";
 
 const passwordChangeScheme = z.object({
   password: z.string().min(6).max(191),
@@ -21,6 +21,8 @@ export const passwordChange = async (
   _actionate: ActionState,
   formData: FormData,
 ) => {
+  const t = await getTranslations("ActionState");
+
   const auth = await getAuthOrRedirect();
 
   try {
@@ -35,7 +37,7 @@ export const passwordChange = async (
     if (!user) {
       // we should never reach this return statement
       // but it's just in case
-      return toActionState("ERROR", "Incorrect email", formData);
+      return toActionState("ERROR", t("ErrorIncorrectEmail"), formData);
     }
 
     const validPassword = await verifyPasswordHash(
@@ -44,7 +46,7 @@ export const passwordChange = async (
     );
 
     if (!validPassword) {
-      return toActionState("ERROR", "Incorrect password", formData);
+      return toActionState("ERROR", t("ErrorIncorrectPassword"), formData);
     }
 
     const passwordResetLink = await generatePasswordResetLink(auth.user.id);
@@ -59,5 +61,5 @@ export const passwordChange = async (
     return fromErrorToAction(error, formData);
   }
 
-  return toActionState("SUCCESS", "Check your email for a reset link");
+  return toActionState("SUCCESS", t("SuccessPasswordResetLink"));
 };

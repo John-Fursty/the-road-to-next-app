@@ -14,17 +14,21 @@ import { CommentWithMetadata } from "../types";
 import { Input } from "@/components/ui/input";
 import { ACCEPTED } from "@/features/attachments/constants";
 import { useTranslations } from "next-intl";
+import { Placeholder } from "@/components/placeholder";
+import { FileInput } from "@/components/file-input";
 
 type CommentCreateFormProps = {
   ticketId: string;
   onCreateComment?: (comment: CommentWithMetadata | undefined) => void;
-  t: ReturnType<typeof useTranslations>;
+  label: string;
+  placeholder: string;
 };
 
 const CommentCreateForm = ({
   ticketId,
   onCreateComment,
-  t,
+  label,
+  placeholder,
 }: CommentCreateFormProps) => {
   const [actionState, action] = useActionState(
     createComment.bind(null, ticketId),
@@ -39,19 +43,13 @@ const CommentCreateForm = ({
 
   return (
     <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
-      <Textarea name="content" placeholder={t("Placeholder")}></Textarea>
+      <Textarea name="content" placeholder={placeholder}></Textarea>
       <FieldError name="content" actionState={actionState} />
 
-      <Input
-        name="files"
-        id="files"
-        type="file"
-        multiple
-        accept={ACCEPTED.join(",")}
-      />
+      <FileInput name="files" id="files" multiple accept={ACCEPTED.join(",")} />
       <FieldError actionState={actionState} name="files"></FieldError>
 
-      <SubmitButton label={t("Label")} />
+      <SubmitButton label={label} />
     </Form>
   );
 };

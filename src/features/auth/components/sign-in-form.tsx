@@ -10,17 +10,23 @@ import { signIn } from "../actions/sign-in";
 import { useTranslations } from "next-intl";
 
 type SignInFormProps = {
-  t: ReturnType<typeof useTranslations>;
+  emailPlaceholder: string;
+  passwordPlaceholder: string;
+  signInLabel: string;
 };
 
-const SignInForm = ({ t }: SignInFormProps) => {
+const SignInForm = ({
+  emailPlaceholder,
+  passwordPlaceholder,
+  signInLabel,
+}: SignInFormProps) => {
   const [actionState, action] = useActionState(signIn, EMPTY_ACTION_STATE);
 
   return (
     <Form action={action} actionState={actionState}>
       <Input
         name="email"
-        placeholder={t("Email")}
+        placeholder={emailPlaceholder}
         defaultValue={actionState.payload?.get("email") as string}
       />
       <FieldError actionState={actionState} name="email" />
@@ -28,12 +34,12 @@ const SignInForm = ({ t }: SignInFormProps) => {
       <Input
         name="password"
         type="password"
-        placeholder={t("Password")}
+        placeholder={passwordPlaceholder}
         defaultValue={actionState.payload?.get("password") as string}
       />
       <FieldError actionState={actionState} name="password" />
 
-      <SubmitButton label={t("SignIn")} />
+      <SubmitButton label={signInLabel} />
     </Form>
   );
 };

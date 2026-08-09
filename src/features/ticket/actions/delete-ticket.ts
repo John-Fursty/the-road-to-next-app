@@ -12,8 +12,12 @@ import { isOwner } from "@/features/auth/utils/is-owner";
 import { prisma } from "@/lib/prisma";
 import { ticketsPath } from "@/paths";
 import { getTicketPermission } from "@/features/membership/queries/get-ticket-permission";
+import { getTranslations } from "next-intl/server";
 
 export const deleteTicket = async (id: string) => {
+  const t = await getTranslations("ActionState");
+  const t2 = await getTranslations("Cookies");
+
   const { user } = await getAuthOrRedirect();
 
   try {
@@ -24,13 +28,13 @@ export const deleteTicket = async (id: string) => {
     });
 
     if (!ticket || !isOwner(user, ticket)) {
-      return toActionState("ERROR", "Not authorized");
+      return toActionState("ERROR", t("ErrorNotAuthorized"));
     }
 
     const permission = await getTicketPermission(ticket.organizationId);
 
     if (!permission?.canDeleteTicket) {
-      return toActionState("ERROR", "Not authorized");
+      return toActionState("ERROR", t("ErrorNotAuthorized"));
     }
 
     await prisma.ticket.delete({
@@ -41,6 +45,6 @@ export const deleteTicket = async (id: string) => {
   }
 
   revalidatePath(ticketsPath());
-  await setCookieByKey("toast", "Ticket deleted");
+  await setCookieByKey("toast", t2("TicketDeleted"));
   redirect(ticketsPath());
 };

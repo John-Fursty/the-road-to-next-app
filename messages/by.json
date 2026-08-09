@@ -1,13 +1,353 @@
 {
   "AccountDropdown": {
-    "Label": "Мой акаунт",
+    "Label": "Мой уліковы запіс",
     "Profile": "Профіль",
     "Password": "Пароль",
+    "ConfirmPassword": "Пацвердзіце пароль",
     "SignOut": "Выйсці",
-    "SignUp": "Sign Up",
-    "SignIn": "Sign In"
+    "SignUp": "Зарэгістравацца",
+    "SignIn": "Увайсці",
+    "ResetPasswordLabel": "Скінуць пароль"
   },
+
   "TicketBounty": {
-    "Logo": "The website of Informatics teacher Natalia Viktorovna Rybachonak"
+    "Logo": "Сайт настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны"
+  },
+
+  "Pagination": {
+    "Next": "Наступная",
+    "Previous": "Папярэдняя",
+    "Cancel": "Адмена"
+  },
+
+  "Sidebar": {
+    "Admin": {
+      "FirstSection": "Усе матэрыялы",
+      "SecondSection": "Матэрыялы класа",
+      "ThirdSection": "Мае матэрыялы",
+      "FourthSection": "Уліковы запіс",
+      "FifthSection": "Мае класы"
+    },
+    "Member": {
+      "FirstSection": "Усе матэрыялы",
+      "SecondSection": "Матэрыялы класа",
+      "ThirdSection": "Уліковы запіс",
+      "FourthSection": "Клас"
+    }
+  },
+  "Profile": {
+    "PasswordTitle": "Пароль",
+    "PasswordDescription": "Забяспечце бяспеку свайго уліковага запісу",
+    "PasswordChangeTitle": "Змяніць пароль",
+    "PasswordChangeDescription": "Увядзіце бягучы пароль",
+    "ProfileLabel": "Профіль",
+    "PasswordLabel": "Пароль",
+    "PasswordSendLabel": "Даслаць пароль",
+    "PasswordDescriptionHeading": "Уся інфармацыя вашага профілю",
+    "ProfileChangeTitle": "Змяніць імя карыстальніка",
+    "ProfileChangeDescription": "Увядзіце новае імя карыстальніка",
+    "ProfilePlaceholder": "імя карыстальніка",
+    "ProfileSendLabel": "Змяніць імя карыстальніка"
+  },
+
+  "Credentials": {
+    "FirstTitle": "Удзельнікі",
+    "SecondTitle": "Запрашэнні",
+    "ThirdTitle": "Доступы",
+    "Organization": "Арганізацыя"
+  },
+
+  "Pages": {
+    "Organization": {
+      "Create": {
+        "Title": "Стварыць клас",
+        "Description": "Стварыць новы клас"
+      },
+      "Credentials": {
+        "Title": "Доступы",
+        "Description": "Кіруйце API-ключамі вашай арганізацыі"
+      },
+      "Invitations": {
+        "Title": "Запрашэнні",
+        "Description": "Кіруйце запрашэннямі ўдзельнікаў арганізацыі"
+      },
+      "Memberships": {
+        "Title": "Удзельнікі",
+        "Description": "Кіруйце ўдзельнікамі вашай арганізацыі"
+      },
+
+      "LinkLabel": "Стварыць клас",
+      "Title": "Класы",
+      "Description": "Усе вашы класы"
+    },
+
+    "Ticket": {
+      "Open": "Адкрыты",
+      "InProgress": "У працэсе",
+      "Done": "Выкананы",
+      "Edit": {
+        "Title": "Рэдагаваць матэрыял",
+        "Description": "Рэдагаваць бягучы матэрыял",
+        "BreadCrumbs": {
+          "FirstBreadCrumb": "Матэрыялы",
+          "SecondBreadCrumb": "Рэдагаванне"
+        }
+      },
+      "NotFound": {
+        "Label": "Матэрыял не знойдзены!",
+        "buttonLabel": "Перайсці да матэрыялаў"
+      },
+      "Organization": {
+        "HeadingDescription": "Усе матэрыялы, якія адносяцца да нашай арганізацыі",
+        "CardTitle": "Стварыць матэрыял",
+        "CardDescription": "Будзе створаны новы матэрыял"
+      },
+      "Create": {
+        "HeadingTitle": "Мае матэрыялы",
+        "HeadingDescription": "Усе вашы матэрыялы ў адным месцы",
+        "Title": "Стварыць матэрыял",
+        "Description": "Будзе створаны новы матэрыял"
+      }
+    },
+
+    "EmailInvitation": {
+      "Title": "Запрашэнне ў клас",
+      "Description": "Прыміце запрашэнне для ўступлення ў клас"
+    },
+
+    "EmailVerification": {
+      "Title": "Пацверджанне email",
+      "Description": "Калі ласка, пацвердзіце свой email для працягу"
+    },
+
+    "PasswordForgot": {
+      "Title": "Забылі пароль",
+      "Description": "Увядзіце адрас электроннай пошты для скіду пароля",
+      "Email": "Email",
+      "SendEmailLabel": "Даслаць ліст"
+    },
+
+    "PasswordResetPage": {
+      "Title": "Новы пароль",
+      "Description": "Увядзіце новы пароль для вашага уліковага запісу"
+    },
+
+    "SignIn": {
+      "Title": "Уваход",
+      "Description": "Увайдзіце ў свой уліковы запіс",
+      "FirstLink": "Яшчэ няма улікова запісу?",
+      "SecondLink": "Забылі пароль"
+    },
+
+    "SignUp": {
+      "Title": "Рэгістрацыя",
+      "Description": "Стварыце уліковы запіс для пачатку працы",
+      "FirstLink": "Ужо ёсць уліковы запіс? Увайдзіце зараз."
+    },
+
+    "Home": {
+      "Title": "Усе матэрыялы",
+      "Description": "Матэрыялы ад усіх у адным месцы"
+    }
+  },
+
+  "OnBoarding": {
+    "Title": "Стварыць арганізацыю",
+    "Description": "Стварыце арганізацыю для пачатку працы",
+    "SelectActive": {
+      "Title": "Абярыце арганізацыю",
+      "Description": "Абярыце клас для працы"
+    }
+  },
+
+  "Email": {
+    "errorToSend": "Не ўдалося даслаць ліст з пацверджаннем",
+    "successToSend": "Ліст з пацверджаннем дасланы",
+    "errorVerified": "Несапраўдны або пратэрмінаваны код",
+    "sucessVerified": "Email пацверджаны",
+    "errorResend": "Вы можаце паўторна даслаць ліст з пацверджаннем не часцей за адзін раз у хвіліну"
+  },
+
+  "auth": {
+    "errorInvalid": "Няправільны email або пароль",
+    "emailResend": "Пацверджанне email ад 'Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны'",
+    "invitationResendFirst": "Запрашэнне ў",
+    "invitationResendSecond": "ад 'Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны'"
+  },
+
+  "Components": {
+    "SubmitForEmail": "Пацвердзіць email",
+    "SubmitForResendEmail": "Даслаць паўторна",
+    "Email": "Email",
+    "Password": "Пароль",
+    "Username": "Імя карыстальніка",
+    "ConfirmPassword": "Пацверджанне пароля",
+    "SignIn": "Увайсці",
+    "SignUp": "Зарэгістравацца",
+    "Accept": "Прыняць",
+    "Created": "створана",
+    "Create": "Стварыць",
+    "Delete": "Выдаліць",
+    "Comments": {
+      "Title": "Стварыць каментар",
+      "Description": "Будзе створаны новы каментар",
+      "NoMoreComment": "Больш няма каментароў",
+      "Label": "Каментар",
+      "Placeholder": "Што ў вас на думцы",
+      "Tickets": "Матерыалы"
+    },
+    "Credential": {
+      "ButtonCreate": "Стварыць ключ доступу",
+      "Description": "Стварыце новы API-ключ для вашай арганізацыі",
+      "NameLabel": "Назва",
+      "CancelLabel": "Адмена",
+      "CreateButton": "Стварыць",
+      "CreatedAt": "Створаны",
+      "LastUsed": "Апошняе выкарыстанне",
+      "Placeholder": "Няма ключоў доступу для гэтай арганізацыі"
+    },
+    "Invitation": {
+      "ButtonCreate": "Запрасіць удзельніка",
+      "Description": "Запрасіце карыстальніка па email у вашу арганізацыю",
+      "Email": "Email",
+      "Cancel": "Адмена",
+      "InvitedAt": "Запрошаны",
+      "InvitedBy": "Кім запрошаны",
+      "Placeholder": "Няма запрашэнняў для гэтай арганізацыі",
+      "ButtonSubmit": "Запрасіць"
+    },
+    "Memberships": {
+      "Username": "Імя карыстальніка",
+      "Email": "Email",
+      "JoinedAt": "Дата далучэння",
+      "VerifiedEmail": "Email пацверджаны",
+      "Role": "Роля",
+      "CanDeleteTicket": "Можа выдаляць матэрыялы",
+      "Admin": "Адміністратар",
+      "Member": "Удзельнік",
+      "Roles": "Ролі",
+      "ToastUpdating": "Абнаўленне ролі..."
+    },
+    "Organization": {
+      "Organization": "Арганізацыя",
+      "Name": "Назва",
+      "JoinedAt": "Дата далучэння",
+      "Members": "Удзельнікі",
+      "MyRole": "Мая роля",
+      "ActivateLabel": "Актываваць",
+      "SwitchLabel": "Змяніць"
+    },
+    "Ticket": {
+      "NoTicketFound": "Матэрыялы не знойдзены",
+      "FirstSortLabel": "Спачатку новыя",
+      "SecondSortLabel": "Спачатку старыя",
+      "ThirdSortLabel": "Па ўзнагароджанні",
+      "FourthSortLabel": "Па назве",
+      "Delete": "Выдаліць",
+      "ToastUpdating": "Абнаўленне статусу...",
+      "Title": "Назва",
+      "Content": "Змест",
+      "Deadline": "Тэрмін",
+      "Bounty": "Узнагароджанне ($)",
+      "Edit": "Рэдагаваць",
+      "Create": "Стварыць",
+      "AuthorBy": "ад",
+      "SearchTickets": "Шукаць матэрыялы..."
+    }
+  },
+
+  "EmailVerification": {
+    "FirstPartText": "Вітаем",
+    "SecondPartText": "калі ласка, пацвердзіце ваш email-адрас, выкарыстоўваючы наступны код:"
+  },
+
+  "EmailInvitation": {
+    "FirstPartText": "Вітаем",
+    "SecondPartText": "запрасіў(ла) вас далучыцца да",
+    "ThirdPartText": "Націсніце на спасылку ніжэй, каб прыняць запрашэнне.",
+    "ButtonLabel": "Прыняць запрашэнне"
+  },
+
+  "EmailPasswordReset": {
+    "FirstPartText": "Вітаем",
+    "SecondPartText": "вы запыталі скід пароля. Націсніце на кнопку ніжэй, каб скінуць пароль.",
+    "ButtonLabel": "Скінуць пароль"
+  },
+
+  "SendEmailPasswordReset": {
+    "subject": "Скід пароля ад Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны"
+  },
+
+  "Cookies": {
+    "TicketDeleted": "Матэрыял выдалены",
+    "TicketCreated": "Матэрыял створаны"
+  },
+
+  "ActionState": {
+    "SuccessStatusUpdated": "Статус абноўлены",
+    "SuccessUpload": "Укладанне(і) загружана",
+    "SuccessDeleted": "Укладанне выдалена",
+    "SuccessTicetCreated": "Матэрыял створаны",
+    "ErrorNotOwner": "Вы не з'яўляецеся ўладальнікам гэтага аб'екта",
+    "ErrorNotFound": "Аб'ект не знойдзены",
+    "ErrorNotAuthorized": "Не аўтарызаваны",
+    "ErrorCreateComment": "Каментар не створаны",
+    "SuccessCreateComment": "Каментар створаны",
+    "SuccessDeleteComment": "Каментар выдалены",
+    "ErrorDeleteComment": "Не аўтарызаваны",
+    "SuccessCredential": "Скапіруйце сакрэт, мы не пакажам яго зноў:",
+    "SuccessDeleteCredential": "Ключ доступу выдалены",
+    "ErrorDeleteCredential": "Ключ доступу не знойдзены",
+    "ErrorInvitationToken": "Токен запрашэння адкліканы або несапраўдны",
+    "SuccessInvitation": "Запрашэнне прынята",
+    "SuccessCreateInvitation": "Карыстальнік запрошаны ў арганізацыю",
+    "ErrorCreateInvitation": "Карыстальнік ужо з'яўляецца ўдзельнікам гэтага класа",
+    "SuccessDeleteInvitation": "Запрашэнне выдалена",
+    "ErrorDeleteInvitation": "Запрашэнне не знойдзена",
+    "ErrorDeleteMembershipLastMember": "Вы не можаце выдаліць апошняга ўдзельніка класа",
+    "ErrorDeleteMembershipNotFound": "Удзельнік не знойдзены",
+    "ErrorDeleteMembershipLastAdmin": "Вы не можаце выдаліць апошняга адміністратара класа",
+    "ErrorDeleteMembershipNotAdmin": "Вы можаце выдаляць удзельнікаў толькі ў ролі адміністратара",
+    "SuccessDeleteMembership": "Удзельнік выдалены",
+    "SuccessLeaveOrganization": "Вы пакінулі клас",
+    "SuccessChangePermission": "Дазволы абноўлены",
+    "SuccessRolePermission": "Роля абноўлена",
+    "ErrorDeleteOrganizationLast": "Вы не можаце выдаліць апошні клас",
+    "ErrorDeleteOrganizationNotMember": "Вы не з'яўляецеся ўдзельнікам гэтай арганізацыі",
+    "SuccessDeleteOrganization": "Арганізацыя выдалена",
+    "SuccessSwitchOrganization": "Актыўная арганізацыя зменена",
+    "ErrorIncorrectEmail": "Няправільны email",
+    "ErrorIncorrectPassword": "Няправільны пароль",
+    "SuccessPasswordResetLink": "Праверце вашу пошту для атрымання спасылкі для скіду",
+    "ErrorVerificationToken": "Пратэрмінаваны або несапраўдны токен пацверджання",
+    "SuccessResetPasword": "Пароль паспяхова скінуты",
+    "PasswordDoNotMatch": "Паролі не супадаюць",
+    "SuccessProfileChange": "Ваша імя карыстальна было зменена"
+  },
+
+  "Attachments": {
+    "TitleUpload": "Загрузіць файл(ы)",
+    "DescriptionUpload": "Прымацуйце выявы або PDF",
+    "Title": "Укладанні",
+    "Description": "Прымацаваныя выявы або PDF",
+    "FirstSchemaError": "Максімальны памер файла",
+    "SecondSchemaError": "Тып файла не падтрымліваецца",
+    "FileRequiredError": "Файл абавязковы",
+    "IsRequired": "Абавязкова"
+  },
+
+  "ConfirmDialog": {
+    "Title": "Вы абсалютна ўпэўнены?",
+    "Description": "Гэта дзеянне немагчыма адмяніць. Пераканайцеся, што вы разумееце наступствы",
+    "SubmitButton": "Пацвердзіць",
+    "CancelButton": "Адмена",
+    "ToastDeleting": "Выдаленне..."
+  },
+
+  "FileInput": {
+    "ChooseFile": "Абраць файл",
+    "NoFileChosen": "Файл не абраны",
+    "Files": "файлаў",
+    "FilesSelected": "файлаў абрана"
   }
 }
