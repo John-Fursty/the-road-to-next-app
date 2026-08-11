@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   Body,
   Container,
@@ -14,8 +14,11 @@ type EmailPasswVerificationProps = {
   code: string;
 };
 
-const EmailVerification = ({ toName, code }: EmailPasswVerificationProps) => {
-  const t = useTranslations("EmailVerification");
+const EmailVerification = async ({
+  toName,
+  code,
+}: EmailPasswVerificationProps) => {
+  const t = await getTranslations("EmailVerification");
 
   return (
     <Html>

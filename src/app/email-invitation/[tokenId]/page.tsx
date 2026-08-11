@@ -11,7 +11,7 @@ type EmailInvitationPageProps = {
 const EmailInvitationPage = async ({ params }: EmailInvitationPageProps) => {
   const { tokenId } = await params;
 
-  const t = await getTranslations("Pages.EmailInvitation");
+  const t = await getTranslations("EmailInvitation");
   const t2 = await getTranslations("Components");
 
   return (

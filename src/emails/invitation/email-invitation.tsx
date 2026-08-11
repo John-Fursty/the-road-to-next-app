@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   Body,
   Container,
@@ -16,12 +16,12 @@ type EmailInvitationProps = {
   url: string;
 };
 
-const EmailInvitation = ({
+const EmailInvitation = async ({
   fromUser,
   fromOrganization,
   url,
 }: EmailInvitationProps) => {
-  const t = useTranslations("EmailInvitation");
+  const t = await getTranslations("EmailInvitation");
 
   return (
     <Html>

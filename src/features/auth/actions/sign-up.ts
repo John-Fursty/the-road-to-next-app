@@ -11,8 +11,8 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { ticketsPath } from "@/paths";
-import { MembershipRole, Prisma } from "@/generated/prisma/client";
+import { emailVerificationPath } from "@/paths";
+import { Prisma } from "@/generated/prisma/client";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 import { inngest } from "@/lib/inngest";
 
@@ -135,5 +135,5 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
     return fromErrorToAction(error, formData);
   }
 
-  redirect(ticketsPath());
+  redirect(emailVerificationPath());
 };

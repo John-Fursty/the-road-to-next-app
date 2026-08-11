@@ -5,7 +5,7 @@ import { getAuth } from "@/features/auth/queries/get-auth";
 const SideBar = async () => {
   const auth = await getAuth();
 
-  if (auth.user) {
+  if (auth.user && auth.user.emailVerified) {
     const auth2 = await getAuthOrRedirect();
 
     const isAdmin =
