@@ -1,12 +1,14 @@
-import { RedirectToast } from "@/features/ticket/components/redirect-toast"
+import { RedirectToast } from "@/features/ticket/components/redirect-toast";
 
 type RootTemplateProps = {
-    children: React.ReactNode
-}
+  children: React.ReactNode;
+};
 
 export default function RootTemplate({ children }: RootTemplateProps) {
-  return <>
-        <>{children}</>
-        <RedirectToast />
+  return (
+    <>
+      <>{children}</>
+      <RedirectToast />
     </>
+  );
 }

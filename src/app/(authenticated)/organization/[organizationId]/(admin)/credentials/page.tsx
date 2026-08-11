@@ -29,6 +29,7 @@ const CredentiaslPage = async ({ params }: CredentiaslPageProps) => {
             firstTitle={t("FirstTitle")}
             secondTitle={t("SecondTitle")}
             thirdTitle={t("ThirdTitle")}
+            organizationTitle={t("Organization")}
           />
         }
         actions={

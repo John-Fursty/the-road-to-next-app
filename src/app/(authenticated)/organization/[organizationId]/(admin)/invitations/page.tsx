@@ -29,6 +29,7 @@ const InvitationsPage = async ({ params }: InvitationsPageProps) => {
             firstTitle={t("FirstTitle")}
             secondTitle={t("SecondTitle")}
             thirdTitle={t("ThirdTitle")}
+            organizationTitle={t("Organization")}
           />
         }
         actions={

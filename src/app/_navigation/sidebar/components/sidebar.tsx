@@ -1,14 +1,18 @@
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { SidebarClient } from "./sidebar-client";
-import { useNavItems } from "../constants";
+import { getAuth } from "@/features/auth/queries/get-auth";
 
 const SideBar = async () => {
-  const auth = await getAuthOrRedirect();
+  const auth = await getAuth();
 
-  const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+  if (auth.user) {
+    const auth2 = await getAuthOrRedirect();
 
-  return <SidebarClient isAdmin={isAdmin} />;
+    const isAdmin =
+      auth2.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+
+    return <SidebarClient isAdmin={isAdmin} />;
+  }
 };
 
 export { SideBar };
