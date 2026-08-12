@@ -1,5 +1,5 @@
-import { Header } from "@/app/_navigation/header";
 import { useTranslations } from "next-intl";
+import { Header } from "@/app/_navigation/header";
 
 export default function HeaderWrapper() {
   const t = useTranslations("AccountDropdown");

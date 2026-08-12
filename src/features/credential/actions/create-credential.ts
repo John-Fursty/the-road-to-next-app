@@ -1,5 +1,8 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import z from "zod";
 import {
   ActionState,
   fromErrorToAction,
@@ -7,10 +10,7 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { credentialsPath } from "@/paths";
-import { revalidatePath } from "next/cache";
-import z from "zod";
 import { generateCredentialLink } from "../utils/generate-credential";
-import { getTranslations } from "next-intl/server";
 
 export const createCredential = async (
   organizationId: string,

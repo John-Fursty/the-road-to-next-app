@@ -1,14 +1,14 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import {
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
-import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
 import { sendEmailVerification } from "../emails/send-email-verification";
-import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
+import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
 import { canResendVerificationEmail } from "../utils/can-resend-verification-email";
-import { getTranslations } from "next-intl/server";
+import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 
 export const emailVerificationResend = async () => {
   const t = await getTranslations("Email");

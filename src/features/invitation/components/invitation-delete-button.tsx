@@ -1,10 +1,10 @@
 "use client";
 
+import { LucideLoaderCircle, LucideTrash } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
-import { LucideLoaderCircle, LucideTrash } from "lucide-react";
 import { deleteInvitation } from "../actions/delete-invitation";
-import { useRouter } from "next/navigation";
 
 type InvitationDeleteButtonProps = {
   email: string;

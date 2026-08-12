@@ -1,5 +1,6 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import {
   fromErrorToAction,
   toActionState,
@@ -10,11 +11,12 @@ import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import * as attachmentData from "../data";
 import * as attachmentSubjectDTO from "../dto/attachment-subject-dto";
-import { getTranslations } from "next-intl/server";
 
 export const deleteAttachment = async (id: string) => {
   const t = await getTranslations("ActionState");
-  const { user } = await getAuthOrRedirect();
+  const { user, activeOrganization } = await getAuthOrRedirect();
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   const attachment = await attachmentData.getAttachment(id);
 
@@ -32,7 +34,7 @@ export const deleteAttachment = async (id: string) => {
     return toActionState("ERROR", t("ErrorNotFound"));
   }
 
-  if (!isOwner(user, subject)) {
+  if (!isOwner(user, subject, isAdmin)) {
     return toActionState("ERROR", t("ErrorNotAuthorized"));
   }
 

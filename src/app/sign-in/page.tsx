@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { CardCompact } from "@/components/card-compact";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import { passwordForgotPath, signUpPath } from "@/paths";
-import { useTranslations } from "next-intl";
 
 const SignInPage = () => {
   const t = useTranslations("Pages.SignIn");

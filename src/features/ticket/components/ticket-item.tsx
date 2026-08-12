@@ -5,6 +5,7 @@ import {
   LucideSquareArrowOutUpRight,
 } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -15,10 +16,9 @@ import {
 } from "@/components/ui/card";
 import { TICKET_ICONS } from "@/features/constants";
 import { ticketEditPath, ticketPath } from "@/paths";
-import { TicketMoreMenu } from "./ticket-more-menu";
 import { TicketWithMetadata } from "../types";
-import { useTranslations } from "next-intl";
-import { toCurrencyFromCent } from "@/utils/currency";
+import { TicketMoreMenu } from "./ticket-more-menu";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketItemProps = {
   ticket: TicketWithMetadata;
@@ -28,7 +28,7 @@ type TicketItemProps = {
   comments?: React.ReactNode;
 };
 
-const TicketItem = ({
+const TicketItem = async ({
   ticket,
   isDetail,
   attachments,
@@ -37,6 +37,9 @@ const TicketItem = ({
 }: TicketItemProps) => {
   const t = useTranslations("Components.Ticket");
   const t2 = useTranslations("ConfirmDialog");
+  const { activeOrganization } = await getAuthOrRedirect();
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   const detailButton = (
     <Button variant="outline" size="icon" asChild>
@@ -46,7 +49,7 @@ const TicketItem = ({
     </Button>
   );
 
-  const editButton = ticket.isOwner ? (
+  const editButton = isAdmin ? (
     <form>
       <Button variant="outline" size="icon">
         <Link prefetch href={ticketEditPath(ticket.id)}>
@@ -56,7 +59,7 @@ const TicketItem = ({
     </form>
   ) : null;
 
-  const moreMenu = ticket.isOwner ? (
+  const moreMenu = isAdmin ? (
     <TicketMoreMenu
       ticket={ticket}
       trigger={

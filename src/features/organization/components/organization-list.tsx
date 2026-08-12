@@ -1,5 +1,13 @@
 import { format } from "date-fns";
-import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
+import {
+  LucideArrowLeftRight,
+  LucideArrowUpRightFromSquare,
+  LucidePen,
+} from "lucide-react";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { SubmitButton } from "@/components/form/submit-button";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -8,19 +16,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  LucideArrowLeftRight,
-  LucideArrowUpRightFromSquare,
-  LucidePen,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { OrganizationSwitchButton } from "./organization-switch-button";
-import { SubmitButton } from "@/components/form/submit-button";
-import { OrganizationDeleteButton } from "./organization-delete-button";
-import Link from "next/link";
-import { membershipsPath } from "@/paths";
 import { MembershipDeleteButton } from "@/features/membership/components/membership-delete-button";
-import { getTranslations } from "next-intl/server";
+import { membershipsPath } from "@/paths";
+import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
+import { OrganizationDeleteButton } from "./organization-delete-button";
+import { OrganizationSwitchButton } from "./organization-switch-button";
 
 type OrganizationListProps = {
   limitedAccess?: boolean;

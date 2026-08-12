@@ -1,7 +1,7 @@
-import { inngest } from "@/lib/inngest";
-import { prisma } from "@/lib/prisma";
 import { eventType } from "inngest";
 import { z } from "zod";
+import { inngest } from "@/lib/inngest";
+import { prisma } from "@/lib/prisma";
 import { sendEmailInvitation } from "../emails/send-email-invitation";
 
 const userPlaced = eventType("app/invitation.created", {

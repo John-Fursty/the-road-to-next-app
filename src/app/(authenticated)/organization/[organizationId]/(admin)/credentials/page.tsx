@@ -1,10 +1,10 @@
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Heading } from "@/components/heading";
-import { OrganizationBreadcrumbs } from "../_navigation/tabs";
 import { CredentialCreateButton } from "@/features/credential/components/credential-create-button";
 import { CredentialList } from "@/features/credential/components/credential-list";
 import { Spinner } from "@/features/ticket/components/spinner";
-import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { OrganizationBreadcrumbs } from "../_navigation/tabs";
 
 type CredentiaslPageProps = {
   params: Promise<{

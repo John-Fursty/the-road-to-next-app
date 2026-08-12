@@ -1,8 +1,8 @@
+import { revalidatePath } from "next/cache";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 import { prisma } from "@/lib/prisma";
 import { ticketsPath } from "@/paths";
 import { hashToken } from "@/utils/crypto";
-import { revalidatePath } from "next/cache";
 
 export async function GET(
   _request: Request,

@@ -1,5 +1,8 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import z from "zod";
 import {
   ActionState,
   fromErrorToAction,
@@ -7,13 +10,10 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { isOwner } from "@/features/auth/utils/is-owner";
-import { ticketPath } from "@/paths";
-import { revalidatePath } from "next/cache";
-import z from "zod";
 import { AttachmentEntity } from "@/generated/prisma/client";
-import * as attachmentService from "../service";
+import { ticketPath } from "@/paths";
 import { filesSchema } from "../schema/files";
-import { getTranslations } from "next-intl/server";
+import * as attachmentService from "../service";
 
 type CreateAttachmentArgs = {
   entityId: string;

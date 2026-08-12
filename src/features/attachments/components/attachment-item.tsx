@@ -1,7 +1,7 @@
-import { Attachment } from "@/generated/prisma/client";
-import { attachmentDownoloadPath } from "@/paths";
 import { LucideArrowUpRightFromSquare } from "lucide-react";
 import Link from "next/link";
+import { Attachment } from "@/generated/prisma/client";
+import { attachmentDownoloadPath } from "@/paths";
 
 type AttachmentItemProps = {
   attachment: Attachment;

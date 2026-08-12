@@ -3,12 +3,12 @@
 import { useQueryState, useQueryStates } from "nuqs";
 import { useEffect, useRef } from "react";
 import { Pagination } from "@/components/pagination/pagination";
+import { PaginatedData } from "@/types/paginations";
 import {
   paginationOptions,
   paginationParser,
   searchParser,
 } from "../search-params";
-import { PaginatedData } from "@/types/paginations";
 import { TicketWithMetadata } from "../types";
 
 type TicketPaginationProps = {

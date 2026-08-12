@@ -6,8 +6,8 @@ import { FieldError } from "@/components/form/form-error";
 import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
-import { profileChange } from "../actions/profile-change";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
+import { profileChange } from "../actions/profile-change";
 
 type ProfileChangeFormProps = {
   placeholder: string;

@@ -1,10 +1,10 @@
-import { s3 } from "@/lib/aws";
-import { inngest } from "@/lib/inngest";
+import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { eventType } from "inngest";
 import { z } from "zod";
-import { generateS3Key } from "../utils/generate-s3-key";
-import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { AttachmentEntity } from "@/generated/prisma/enums";
+import { s3 } from "@/lib/aws";
+import { inngest } from "@/lib/inngest";
+import { generateS3Key } from "../utils/generate-s3-key";
 
 const userPlaced = eventType("app/attachment.deleted", {
   schema: z.object({

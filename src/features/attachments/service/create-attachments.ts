@@ -1,10 +1,10 @@
-import { s3 } from "@/lib/aws";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { generateS3Key } from "../utils/generate-s3-key";
-import { AttachmentSubject } from "../types";
 import { AttachmentEntity } from "@/generated/prisma/enums";
+import { s3 } from "@/lib/aws";
 import * as attachmentData from "../data";
 import * as attachmentSujectDTO from "../dto/attachment-subject-dto";
+import { AttachmentSubject } from "../types";
+import { generateS3Key } from "../utils/generate-s3-key";
 
 type createAttachmentsArgs = {
   subject: attachmentSujectDTO.Type;

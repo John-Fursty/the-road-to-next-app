@@ -1,6 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import { CardCompact } from "@/components/card-compact";
 import { InvitationAcceptForm } from "@/features/invitation/components/invitation-accept-form";
-import { getTranslations } from "next-intl/server";
 
 type EmailInvitationPageProps = {
   params: Promise<{

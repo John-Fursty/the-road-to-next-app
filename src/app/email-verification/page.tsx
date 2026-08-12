@@ -1,7 +1,7 @@
+import { useTranslations } from "next-intl";
 import { CardCompact } from "@/components/card-compact";
 import { EmailVerificationForm } from "@/features/auth/components/email-verification-form";
 import { EmailVerificationResendForm } from "@/features/auth/components/email-verification-resend-form";
-import { useTranslations } from "next-intl";
 
 const EmailVerificationPage = () => {
   const t = useTranslations("Pages.EmailVerification");

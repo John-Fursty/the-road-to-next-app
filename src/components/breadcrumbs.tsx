@@ -10,10 +10,10 @@ import {
   BreadcrumbSeparator,
 } from "./ui/breadcrumb";
 import {
-  DropdownMenuTrigger,
+  DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenu,
+  DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 
 type BreadcrumbsProps = {

@@ -5,8 +5,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { signInPath, signUpPath } from "@/paths";
 import { getActivePath } from "@/utils/get-active-path";
-import { SidebarItem } from "./sidebar-item";
 import { useNavItems } from "../constants";
+import { SidebarItem } from "./sidebar-item";
 
 interface SidebarClientProps {
   isAdmin: boolean;

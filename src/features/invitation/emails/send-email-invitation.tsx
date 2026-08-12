@@ -1,6 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import EmailInvitation from "@/emails/invitation/email-invitation";
 import { resend } from "@/lib/resend";
-import { getTranslations } from "next-intl/server";
 
 export const sendEmailInvitation = async (
   username: string,

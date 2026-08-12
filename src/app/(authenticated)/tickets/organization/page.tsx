@@ -1,14 +1,14 @@
+import { getTranslations } from "next-intl/server";
 import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
 import { getAuth } from "@/features/auth/queries/get-auth";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
-import { getTranslations } from "next-intl/server";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 export const dynamic = "force-dynamic";
 

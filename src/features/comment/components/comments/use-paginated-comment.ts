@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { PaginatedData } from "@/types/paginations";
 import { getComments } from "../../queries/get-comments";
 import { CommentWithMetadata } from "../../types";
-import { PaginatedData } from "@/types/paginations";
 
 export const usePaginatedComment = (
   ticketId: string,

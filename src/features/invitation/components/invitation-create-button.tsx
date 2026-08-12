@@ -1,9 +1,12 @@
 "use client";
 
+import { LucidePlus } from "lucide-react";
 import { useActionState, useState } from "react";
 import { Form } from "@/components/form/form";
 import { FieldError } from "@/components/form/form-error";
+import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,11 +16,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { LucidePlus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SubmitButton } from "@/components/form/submit-button";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { createInvitation } from "../actions/create-invitation";
 
 type InvitationCreateButtonProps = {

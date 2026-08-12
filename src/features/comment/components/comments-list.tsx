@@ -1,21 +1,23 @@
+import { useTranslations } from "next-intl";
+import { AttachmentDeleteButton } from "@/features/attachments/components/attachment-delete-button";
+import { AttachmentList } from "@/features/attachments/components/attachment-list";
 import { CommentWithMetadata } from "../types";
 import { CommentDeleteButton } from "./comment-delete-button";
 import { CommentItem } from "./comment-item";
-import { AttachmentList } from "@/features/attachments/components/attachment-list";
-import { AttachmentDeleteButton } from "@/features/attachments/components/attachment-delete-button";
-import { useTranslations } from "next-intl";
 
 type CommentListProps = {
   comments: CommentWithMetadata[];
   onDeleteComment: (id: string) => Promise<void>;
   onCreateAttachment?: () => void;
   onDeleteAttachment?: (id: string) => void;
+  isAdmin: boolean;
 };
 
 const CommentList = ({
   comments,
   onDeleteComment,
   onDeleteAttachment,
+  isAdmin,
 }: CommentListProps) => {
   const t = useTranslations("ConfirmDialog");
   const t2 = useTranslations("Attachments");
@@ -36,7 +38,9 @@ const CommentList = ({
           />
         );
 
-        const buttons = [...(comment.isOwner ? [commentDeleteButton] : [])];
+        const buttons = [
+          ...(comment.isOwner || isAdmin ? [commentDeleteButton] : []),
+        ];
 
         const sections = [];
 
@@ -47,7 +51,7 @@ const CommentList = ({
               <AttachmentList
                 attachments={comment.attachments}
                 buttons={(attachmentId) => [
-                  ...(comment.isOwner
+                  ...(comment.isOwner || isAdmin
                     ? [
                         <AttachmentDeleteButton
                           key="0"

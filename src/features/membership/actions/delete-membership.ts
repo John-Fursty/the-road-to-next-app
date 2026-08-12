@@ -1,13 +1,13 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { toActionState } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { prisma } from "@/lib/prisma";
-import { getMemberships } from "../queries/get-memberships";
-import { getTranslations } from "next-intl/server";
 import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
+import { prisma } from "@/lib/prisma";
 import { signInPath } from "@/paths";
-import { redirect } from "next/navigation";
+import { getMemberships } from "../queries/get-memberships";
 
 export const deleteMembership = async ({
   userId,

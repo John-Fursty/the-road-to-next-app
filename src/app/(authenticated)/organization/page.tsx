@@ -1,13 +1,13 @@
+import { LucidePlus } from "lucide-react";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Heading } from "@/components/heading";
 import { Button } from "@/components/ui/button";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { OrganizationList } from "@/features/organization/components/organization-list";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { organizationCreatePath } from "@/paths";
-import { LucidePlus } from "lucide-react";
-import { getTranslations } from "next-intl/server";
-import Link from "next/link";
-import { Suspense } from "react";
 
 const OrganizationPage = async () => {
   const t = await getTranslations("Pages.Organization");

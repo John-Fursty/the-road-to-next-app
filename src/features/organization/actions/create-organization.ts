@@ -1,5 +1,8 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import z from "zod";
 import { setCookieByKey } from "@/actions/cookies";
 import {
   ActionState,
@@ -8,9 +11,6 @@ import {
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
 import { membershipsPath, signInPath, ticketsPath } from "@/paths";
-import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
-import z from "zod";
 
 const createOrganizationSchema = z.object({
   name: z.string().min(1).max(191),

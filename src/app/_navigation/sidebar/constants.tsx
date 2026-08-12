@@ -1,7 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-
 import {
   LucideBook,
   LucideBookCopy,
@@ -9,6 +7,7 @@ import {
   LucideLibrary,
   LucideUsers,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   accountProfilePath,
   homePath,

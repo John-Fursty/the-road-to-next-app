@@ -1,15 +1,14 @@
 "use client";
 
+import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import { CardCompact } from "@/components/card-compact";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PaginatedData } from "@/types/paginations";
 import { CommentWithMetadata } from "../../types";
 import { CommentCreateForm } from ".././comment-create-form";
-import { PaginatedData } from "@/types/paginations";
-import { useEffect } from "react";
-import { usePaginatedComment } from "./use-paginated-comment";
-import { Skeleton } from "@/components/ui/skeleton";
 import { CommentList } from "../comments-list";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
+import { usePaginatedComment } from "./use-paginated-comment";
 
 type CommentsProps = {
   ticketId: string;
@@ -20,6 +19,7 @@ type CommentsProps = {
   Label: string;
   NoMoreComment: string;
   canCreateComment: boolean;
+  isAdmin: boolean;
 };
 
 const Comments = ({
@@ -31,6 +31,7 @@ const Comments = ({
   Label,
   NoMoreComment,
   canCreateComment,
+  isAdmin,
 }: CommentsProps) => {
   const {
     comments,
@@ -71,6 +72,7 @@ const Comments = ({
           comments={comments}
           onDeleteComment={onDeleteComment}
           onDeleteAttachment={onDeleteAttachment}
+          isAdmin={isAdmin}
         />
 
         {isFetchingNextPage && (

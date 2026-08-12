@@ -1,6 +1,6 @@
+import { useTranslations } from "next-intl";
 import { CardCompact } from "@/components/card-compact";
 import { OrganizationCreateForm } from "@/features/organization/components/organization-create-form";
-import { useTranslations } from "next-intl";
 
 const OnboardingPage = () => {
   const t = useTranslations("OnBoarding");

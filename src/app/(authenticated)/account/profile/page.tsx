@@ -1,8 +1,8 @@
-import { Heading } from "@/components/heading";
-import { AccountTabs } from "../_navigation/tabs";
 import { useTranslations } from "next-intl";
 import { CardCompact } from "@/components/card-compact";
+import { Heading } from "@/components/heading";
 import { ProfileChangeForm } from "@/features/profile/components/profile-change-form";
+import { AccountTabs } from "../_navigation/tabs";
 
 const ProfilePage = () => {
   const t = useTranslations("Profile");

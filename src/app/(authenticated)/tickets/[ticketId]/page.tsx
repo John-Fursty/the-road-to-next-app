@@ -1,15 +1,16 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Separator } from "@/components/ui/separator";
+import { Attachments } from "@/features/attachments/components/attachments";
+import { Comments } from "@/features/comment/components/comments/comments";
 import { getComments } from "@/features/comment/queries/get-comments";
+import { isCommentToOrganization } from "@/features/ticket/actions/is-comment-to-organization";
+import { ReferencedTickets } from "@/features/ticket/components/referenced-ticket";
 import { TicketItem } from "@/features/ticket/components/ticket-item";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 import { homePath } from "@/paths";
-import { Comments } from "@/features/comment/components/comments/comments";
-import { Attachments } from "@/features/attachments/components/attachments";
-import { ReferencedTickets } from "@/features/ticket/components/referenced-ticket";
-import { getTranslations } from "next-intl/server";
-import { isCommentToOrganization } from "@/features/ticket/actions/is-comment-to-organization";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketPageProps = {
   params: Promise<{ ticketId: string }>;
@@ -17,6 +18,10 @@ type TicketPageProps = {
 
 const TicketPage = async ({ params }: TicketPageProps) => {
   const t = await getTranslations("Components.Comments");
+
+  const auth = await getAuthOrRedirect();
+  const isAdmin =
+    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   const { ticketId } = await params;
 
@@ -53,7 +58,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
             <Attachments
               entityId={ticket.id}
               entity="TICKET"
-              isOwner={ticket.isOwner}
+              isOwner={ticket.isOwner || isAdmin}
             />
           }
           referencedTickets={<ReferencedTickets ticketId={ticket.id} />}
@@ -67,6 +72,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
               Label={t("Label")}
               NoMoreComment={t("NoMoreComment")}
               canCreateComment={canCreateComment}
+              isAdmin={isAdmin}
             />
           }
         />

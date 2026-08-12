@@ -1,10 +1,10 @@
-import { CardCompact } from "@/components/card-compact";
-import { AttachmentCreateForm } from "./attachment-create-form";
-import { getAttachments } from "../queries/get-attachments";
-import { AttachmentList } from "./attachment-list";
-import { AttachmentDeleteButton } from "./attachment-delete-button";
-import { AttachmentEntity } from "@/generated/prisma/enums";
 import { getTranslations } from "next-intl/server";
+import { CardCompact } from "@/components/card-compact";
+import { AttachmentEntity } from "@/generated/prisma/enums";
+import { getAttachments } from "../queries/get-attachments";
+import { AttachmentCreateForm } from "./attachment-create-form";
+import { AttachmentDeleteButton } from "./attachment-delete-button";
+import { AttachmentList } from "./attachment-list";
 
 type AttachmentsProps = {
   entityId: string;

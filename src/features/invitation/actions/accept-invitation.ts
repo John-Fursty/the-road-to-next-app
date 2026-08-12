@@ -1,5 +1,7 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { setCookieByKey } from "@/actions/cookies";
 import {
   fromErrorToAction,
@@ -14,8 +16,6 @@ import {
   ticketsPath,
 } from "@/paths";
 import { hashToken } from "@/utils/crypto";
-import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 export const acceptInvitation = async (tokenId: string) => {
   const t = await getTranslations("ActionState");

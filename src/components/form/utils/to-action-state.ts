@@ -1,5 +1,5 @@
-import { CommentWithMetadata } from "@/features/comment/types";
 import z, { ZodError } from "zod";
+import { CommentWithMetadata } from "@/features/comment/types";
 
 export type ActionState<T = any> = {
   status?: "SUCCESS" | "ERROR";

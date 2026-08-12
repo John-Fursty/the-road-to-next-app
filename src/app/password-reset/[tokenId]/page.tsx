@@ -1,6 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import { CardCompact } from "@/components/card-compact";
 import { PasswordResetForm } from "@/features/password/components/password-reset-form";
-import { getTranslations } from "next-intl/server";
 
 type PasswordResetPageProps = {
   params: Promise<{

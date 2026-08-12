@@ -3,20 +3,20 @@
 import { hash } from "@node-rs/argon2";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import z from "zod";
+import { deleteCookieByKey, getCookieByKey } from "@/actions/cookies";
 import {
   ActionState,
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
+import { Prisma } from "@/generated/prisma/client";
+import { inngest } from "@/lib/inngest";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
 import { emailVerificationPath } from "@/paths";
-import { Prisma } from "@/generated/prisma/client";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
-import { inngest } from "@/lib/inngest";
-import { deleteCookieByKey, getCookieByKey } from "@/actions/cookies";
-import { getTranslations } from "next-intl/server";
 
 const signUpScheme = z
   .object({

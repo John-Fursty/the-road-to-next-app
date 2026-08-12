@@ -1,13 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import {
   Body,
+  Button,
   Container,
   Head,
   Html,
   Section,
   Tailwind,
   Text,
-  Button,
 } from "react-email";
 
 type EmailInvitationProps = {

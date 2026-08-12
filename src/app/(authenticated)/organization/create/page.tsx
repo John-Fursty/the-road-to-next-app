@@ -1,9 +1,9 @@
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { CardCompact } from "@/components/card-compact";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { OrganizationCreateForm } from "@/features/organization/components/organization-create-form";
 import { signInPath } from "@/paths";
-import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 
 const OrganizationCreatePage = async () => {
   const t = await getTranslations("Pages.Organization.Create");

@@ -1,10 +1,10 @@
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Heading } from "@/components/heading";
+import { InvitationCreateButton } from "@/features/invitation/components/invitation-create-button";
 import { MembershipsList } from "@/features/membership/components/membership-list";
 import { Spinner } from "@/features/ticket/components/spinner";
-import { Suspense } from "react";
 import { OrganizationBreadcrumbs } from "../_navigation/tabs";
-import { InvitationCreateButton } from "@/features/invitation/components/invitation-create-button";
-import { getTranslations } from "next-intl/server";
 
 type MembershipsPageProps = {
   params: Promise<{

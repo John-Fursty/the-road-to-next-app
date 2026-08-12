@@ -2,7 +2,9 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import z from "zod";
+import { setCookieByKey } from "@/actions/cookies";
 import {
   ActionState,
   fromErrorToAction,
@@ -13,9 +15,7 @@ import { prisma } from "@/lib/prisma";
 import { ticketsPath } from "@/paths";
 import { generateRandomToken } from "@/utils/crypto";
 import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
-import { setCookieByKey } from "@/actions/cookies";
 import { validateEmailVerificationCode } from "../utils/validate-email-verification-code";
-import { getTranslations } from "next-intl/server";
 
 const emailVerificationSchema = z.object({
   code: z.string().length(8),

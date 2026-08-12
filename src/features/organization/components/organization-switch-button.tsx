@@ -1,8 +1,8 @@
 "use client";
 
+import { useActionState } from "react";
 import { Form } from "@/components/form/form";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
-import { useActionState } from "react";
 import { switchOrganization } from "../actions/switch-organization";
 
 type OrganizationSwitchButtonProps = {

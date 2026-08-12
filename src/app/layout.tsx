@@ -9,16 +9,16 @@ import {
   Playfair_Display,
   Public_Sans,
 } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Header } from "@/app/_navigation/header";
 import { SideBar } from "@/app/_navigation/sidebar/components/sidebar";
+import { getLocale } from "@/components/language/get-locale";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { ReactQueryProvider } from "./_providers/react-query/react-query-provider";
 import HeaderWrapper from "@/features/layout/components/header-wrapper";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "@/components/language/get-locale";
-import { getMessages } from "next-intl/server";
+import { ReactQueryProvider } from "./_providers/react-query/react-query-provider";
 
 const geistHeading = Geist({ subsets: ["latin"], variable: "--font-heading" });
 

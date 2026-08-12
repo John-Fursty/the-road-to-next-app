@@ -1,7 +1,7 @@
-import { getBaseUrl } from "@/utils/url";
 import Linkify from "linkify-react";
 import { IntermediateRepresentation } from "linkifyjs";
 import Link from "next/link";
+import { getBaseUrl } from "@/utils/url";
 
 const renderLink = ({ attributes, content }: IntermediateRepresentation) => {
   const { href, ...props } = attributes;

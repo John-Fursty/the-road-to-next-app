@@ -2,12 +2,12 @@
 
 import { LucideKanban } from "lucide-react";
 import Link from "next/link";
+import { LocaleSwitcher } from "@/components/language/language-switcher";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { homePath, signInPath, signUpPath, ticketsPath } from "@/paths";
 import { ThemeSwitcher } from "../../components/theme/theme-switcher";
 import { Button } from "../../components/ui/button";
 import { AccountDropdown } from "./account-dropdown";
-import { LocaleSwitcher } from "@/components/language/language-switcher";
 
 type HeaderProps = {
   accountDropdownLabels?: {

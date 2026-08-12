@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { setCookieByKey } from "@/actions/cookies";
 import {
@@ -13,8 +14,6 @@ import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner";
 import { prisma } from "@/lib/prisma";
 import { ticketPath, ticketsPath } from "@/paths";
-import { toCent } from "@/utils/currency";
-import { getTranslations } from "next-intl/server";
 
 const upsertTicketScheme = z.object({
   title: z.string().min(1).max(30),
@@ -31,8 +30,14 @@ export const upsertTicket = async (
   const t2 = await getTranslations("Cookies");
 
   const { user, activeOrganization } = await getAuthOrRedirect();
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   try {
+    if (!isAdmin) {
+      return toActionState("ERROR", t("ErrorNotAuthorized"));
+    }
+
     if (id) {
       const ticket = await prisma.ticket.findUnique({
         where: {
@@ -40,7 +45,7 @@ export const upsertTicket = async (
         },
       });
 
-      if (!ticket || !isOwner(user, ticket)) {
+      if (!ticket || !isOwner(user, ticket, isAdmin)) {
         return toActionState("ERROR", t("ErrorNotAuthorized"));
       }
     }

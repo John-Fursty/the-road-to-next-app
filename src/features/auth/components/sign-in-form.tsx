@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { Form } from "@/components/form/form";
 import { FieldError } from "@/components/form/form-error";
@@ -7,7 +8,6 @@ import { SubmitButton } from "@/components/form/submit-button";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { signIn } from "../actions/sign-in";
-import { useTranslations } from "next-intl";
 
 type SignInFormProps = {
   emailPlaceholder: string;

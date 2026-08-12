@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import {
   fromErrorToAction,
   toActionState,
@@ -7,9 +9,7 @@ import {
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
 import { organizationsPath } from "@/paths";
-import { revalidatePath } from "next/cache";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
-import { getTranslations } from "next-intl/server";
 
 export const switchOrganization = async (organizationId: string) => {
   const t = await getTranslations("ActionState");

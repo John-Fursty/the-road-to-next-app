@@ -1,6 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import EmailPasswordReset from "@/emails/password/email-password-reset";
 import { resend } from "@/lib/resend";
-import { getTranslations } from "next-intl/server";
 
 export const sendEmailPasswordReset = async (
   username: string,

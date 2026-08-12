@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
 import {
   emailVerificationPath,
   onboardingPath,
@@ -6,7 +7,6 @@ import {
   signInPath,
 } from "@/paths";
 import { getAuth } from "./get-auth";
-import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
 
 type getAuthOrRedirectProps = {
   checkEmailVerified?: boolean;

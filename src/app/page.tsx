@@ -1,10 +1,10 @@
+import { useTranslations } from "next-intl";
 import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { Heading } from "@/components/heading";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { searchParamsCache } from "@/features/ticket/search-params";
-import { useTranslations } from "next-intl";
 
 type HomePageProps = {
   searchParams: SearchParams;

@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { LucideUserCog } from "lucide-react";
-import { MembershipRole } from "@/generated/prisma/client";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { MembershipRole } from "@/generated/prisma/client";
 import { updateMembershipRole } from "../actions/update-membership-role";
-import { useTranslations } from "next-intl";
 
 type MembershipMoreMenuProps = {
   userId: string;

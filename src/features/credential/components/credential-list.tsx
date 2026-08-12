@@ -1,4 +1,6 @@
 import { format } from "date-fns";
+import { getTranslations } from "next-intl/server";
+import { Placeholder } from "@/components/placeholder";
 import {
   Table,
   TableBody,
@@ -8,9 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getCredentials } from "../queries/get-credentials";
-import { Placeholder } from "@/components/placeholder";
 import { CredentialDeleteButton } from "./credential-delete-button";
-import { getTranslations } from "next-intl/server";
 
 type CredentialListProps = {
   organizationId: string;

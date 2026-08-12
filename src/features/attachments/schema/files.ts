@@ -1,5 +1,5 @@
 import z from "zod";
-import { MAX_SIZE, ACCEPTED } from "../constants";
+import { ACCEPTED,MAX_SIZE } from "../constants";
 import { sizeInMb } from "../utils/size";
 
 export const filesSchema = (t: (key: string) => string) => {

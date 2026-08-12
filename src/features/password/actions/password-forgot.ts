@@ -1,15 +1,15 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import z from "zod";
 import {
   ActionState,
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
+import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import { generatePasswordResetLink } from "../utils/generate-password-reset";
-import { inngest } from "@/lib/inngest";
-import { getTranslations } from "next-intl/server";
 
 const passwordForgotScheme = z.object({
   email: z.email(),

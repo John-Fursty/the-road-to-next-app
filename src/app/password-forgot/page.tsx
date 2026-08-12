@@ -1,6 +1,6 @@
+import { useTranslations } from "next-intl";
 import { CardCompact } from "@/components/card-compact";
 import { PasswordForgotForm } from "@/features/password/components/password-forgot-form";
-import { useTranslations } from "next-intl";
 
 const PasswordForgotPage = () => {
   const t = useTranslations("Pages.PasswordForgot");

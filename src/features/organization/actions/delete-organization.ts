@@ -1,13 +1,13 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import {
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
+import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
-import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
-import { getTranslations } from "next-intl/server";
 
 export const deleteOrganization = async (organizationId: string) => {
   const t = await getTranslations("ActionState");

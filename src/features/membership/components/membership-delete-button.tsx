@@ -1,13 +1,13 @@
 "use client";
 
-import { useConfirmDialog } from "@/components/confirm-dialog";
-import { Button } from "@/components/ui/button";
 import { LucideLoaderCircle, LucideLogOut } from "lucide-react";
-import { deleteMembership } from "../actions/delete-membership";
 import { redirect, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { checkMembershipCount } from "../actions/check-membership-count";
+import { useConfirmDialog } from "@/components/confirm-dialog";
+import { Button } from "@/components/ui/button";
 import { signInPath } from "@/paths";
+import { checkMembershipCount } from "../actions/check-membership-count";
+import { deleteMembership } from "../actions/delete-membership";
 
 type MembershipDeleteButtonProps = {
   userId: string;

@@ -1,7 +1,7 @@
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { SidebarClient } from "./sidebar-client";
 import { getAuth } from "@/features/auth/queries/get-auth";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
+import { SidebarClient } from "./sidebar-client";
 
 const SideBar = async () => {
   const auth = await getAuth();

@@ -1,11 +1,11 @@
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { NextRequest } from "next/server";
-import { s3 } from "@/lib/aws";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { generateS3Key } from "@/features/attachments/utils/generate-s3-key";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { NextRequest } from "next/server";
 import * as attachmentData from "@/features/attachments/data";
 import * as attachmentSubjectDTO from "@/features/attachments/dto/attachment-subject-dto";
+import { generateS3Key } from "@/features/attachments/utils/generate-s3-key";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
+import { s3 } from "@/lib/aws";
 
 export async function GET(
   request: NextRequest,

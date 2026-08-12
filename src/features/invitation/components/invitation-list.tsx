@@ -1,4 +1,6 @@
 import { format } from "date-fns";
+import { getTranslations } from "next-intl/server";
+import { Placeholder } from "@/components/placeholder";
 import {
   Table,
   TableBody,
@@ -8,9 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getInvitations } from "../queries/get-invitations";
-import { Placeholder } from "@/components/placeholder";
 import { InvitationDeleteButton } from "./invitation-delete-button";
-import { getTranslations } from "next-intl/server";
 
 type InvitationListProps = {
   organizationId: string;

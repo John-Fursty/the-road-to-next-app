@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
@@ -7,7 +8,6 @@ import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
-import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 

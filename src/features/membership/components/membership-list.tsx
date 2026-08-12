@@ -1,3 +1,6 @@
+import { format } from "date-fns";
+import { LucideBan, LucideCheck } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import {
   Table,
   TableBody,
@@ -6,13 +9,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { LucideBan, LucideCheck } from "lucide-react";
 import { getMemberships } from "../queries/get-memberships";
-import { format } from "date-fns";
 import { MembershipDeleteButton } from "./membership-delete-button";
 import { MembershipMoreMenu } from "./membership-more-menu";
 import { PermissionToggle } from "./permission-toggle";
-import { getTranslations } from "next-intl/server";
 
 type MembershipsListProps = {
   organizationId: string;

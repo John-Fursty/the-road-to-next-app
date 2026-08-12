@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CardCompact } from "@/components/card-compact";
 import { Separator } from "@/components/ui/separator";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 import { homePath, ticketPath } from "@/paths";
-import { getTranslations } from "next-intl/server";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketEditPageProps = {
   params: {
@@ -14,6 +15,10 @@ type TicketEditPageProps = {
 };
 
 const ticketEditPage = async ({ params }: TicketEditPageProps) => {
+  const auth = await getAuthOrRedirect();
+  const isAdmin =
+    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+
   const resolvedParams = await params;
   const ticket = await getTicket(resolvedParams.ticketId);
 
@@ -22,8 +27,12 @@ const ticketEditPage = async ({ params }: TicketEditPageProps) => {
 
   const isTicketFound = !!ticket;
 
-  if (!isTicketFound || !ticket.isOwner) {
-    notFound();
+  if (!isAdmin || !isTicketFound) {
+    if (!isTicketFound || !ticket.isOwner) {
+      {
+        notFound();
+      }
+    }
   }
 
   return (

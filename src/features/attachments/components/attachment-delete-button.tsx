@@ -1,10 +1,10 @@
 "use client";
 
+import { LucideLoaderCircle, LucideTrash } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
-import { LucideLoaderCircle, LucideTrash } from "lucide-react";
 import { deleteAttachment } from "../actions/delete-attachment";
-import { useRouter } from "next/navigation";
 
 type AttachmentDeleteButtonProps = {
   id: string;

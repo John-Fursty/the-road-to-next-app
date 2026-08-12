@@ -2,17 +2,17 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import z from "zod";
 import {
   ActionState,
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
+import { verifyPasswordHash } from "@/features/password/utils/hash-and-verify";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
 import { emailVerificationPath, ticketsPath } from "@/paths";
-import { verifyPasswordHash } from "@/features/password/utils/hash-and-verify";
-import { getTranslations } from "next-intl/server";
 
 const signInScheme = z.object({
   email: z.email(),

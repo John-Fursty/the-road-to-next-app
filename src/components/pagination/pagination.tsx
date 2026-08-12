@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+import { useTransition } from "react";
 import { PaginatedData } from "@/types/paginations";
 import { Button } from "../ui/button";
 import {
@@ -7,9 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import { useTransition } from "react";
 import { PAGE_SIZES } from "./constants";
-import { useTranslations } from "next-intl";
 
 type PageAndSize = {
   page: number;

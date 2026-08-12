@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { Placeholder } from "@/components/placeholder";
 import { getTickets } from "@/features/ticket/queries/get-tickets";
 import { ParseSearchParams } from "../search-params";
@@ -5,7 +6,6 @@ import { TicketItem } from "./ticket-item";
 import { TicketPagination } from "./ticket-pagination";
 import { TicketSearchInput } from "./ticket-search-input";
 import { TicketSortSelect } from "./ticket-sort-select";
-import { getTranslations } from "next-intl/server";
 
 type TicketListProps = {
   userId?: string;

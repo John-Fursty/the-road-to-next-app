@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { signInPath } from "@/paths";
 import { getMembership } from "./get-membership";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 export const getAdminOrRedirect = async (organizationId: string) => {
   const auth = await getAuthOrRedirect();

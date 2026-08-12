@@ -1,12 +1,12 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
-import { getAdminOrRedirect } from "../queries/get-admin-or-redirect";
 import { revalidatePath } from "next/cache";
-import { membershipsPath } from "@/paths";
-import { toActionState } from "@/components/form/utils/to-action-state";
-import { PermissionKey } from "../types";
 import { getTranslations } from "next-intl/server";
+import { toActionState } from "@/components/form/utils/to-action-state";
+import { prisma } from "@/lib/prisma";
+import { membershipsPath } from "@/paths";
+import { getAdminOrRedirect } from "../queries/get-admin-or-redirect";
+import { PermissionKey } from "../types";
 
 export const togglePermission = async ({
   userId,

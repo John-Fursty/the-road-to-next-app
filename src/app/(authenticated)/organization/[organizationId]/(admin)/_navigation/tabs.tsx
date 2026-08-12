@@ -1,5 +1,6 @@
 "use client";
 
+import { useParams, usePathname } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import {
   credentialsPath,
@@ -7,7 +8,6 @@ import {
   membershipsPath,
   organizationsPath,
 } from "@/paths";
-import { useParams, usePathname } from "next/navigation";
 
 type OrganizationBreadcrumbsProps = {
   firstTitle: string;

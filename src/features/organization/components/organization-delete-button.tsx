@@ -1,10 +1,10 @@
 "use client";
 
-import { useConfirmDialog } from "@/components/confirm-dialog";
-import { deleteOrganization } from "../actions/delete-organization";
 import { LucideLoaderCircle, LucideTrash } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { useConfirmDialog } from "@/components/confirm-dialog";
+import { Button } from "@/components/ui/button";
+import { deleteOrganization } from "../actions/delete-organization";
 
 type OrganizationDeleteButtonProps = {
   organizationId: string;

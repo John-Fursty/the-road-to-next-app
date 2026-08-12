@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { LucideGlobe } from "lucide-react";
-import { setCookieByKey } from "@/actions/cookies";
-import { Locale } from "./constants";
-import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import { setCookieByKey } from "@/actions/cookies";
+import { Button } from "../ui/button";
+import { Locale } from "./constants";
 
 const LocaleSwitcher = () => {
   const router = useRouter();

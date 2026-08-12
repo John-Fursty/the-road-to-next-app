@@ -1,13 +1,13 @@
 "use server";
 
-import { MembershipRole } from "@/generated/prisma/enums";
-import { getAdminOrRedirect } from "../queries/get-admin-or-redirect";
-import { toActionState } from "@/components/form/utils/to-action-state";
-import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { membershipsPath } from "@/paths";
-import { getMemberships } from "../queries/get-memberships";
 import { getTranslations } from "next-intl/server";
+import { toActionState } from "@/components/form/utils/to-action-state";
+import { MembershipRole } from "@/generated/prisma/enums";
+import { prisma } from "@/lib/prisma";
+import { membershipsPath } from "@/paths";
+import { getAdminOrRedirect } from "../queries/get-admin-or-redirect";
+import { getMemberships } from "../queries/get-memberships";
 
 export const updateMembershipRole = async ({
   userId,

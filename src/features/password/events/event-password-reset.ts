@@ -1,9 +1,9 @@
-import { inngest } from "@/lib/inngest";
-import { generatePasswordResetLink } from "../utils/generate-password-reset";
-import { prisma } from "@/lib/prisma";
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
 import { eventType } from "inngest";
 import { z } from "zod";
+import { inngest } from "@/lib/inngest";
+import { prisma } from "@/lib/prisma";
+import { sendEmailPasswordReset } from "../emails/send-email-password-reset";
+import { generatePasswordResetLink } from "../utils/generate-password-reset";
 
 const userPlaced = eventType("app/password.password-reset", {
   schema: z.object({

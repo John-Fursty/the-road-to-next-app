@@ -1,10 +1,10 @@
-import { prisma } from "@/lib/prisma";
-import { ParseSearchParams } from "../search-params";
+import { PAGE_SIZES } from "@/components/pagination/constants";
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { isOwner } from "@/features/auth/utils/is-owner";
-import { getActiveOrganization } from "@/features/organization/queries/get-active-organization";
 import { getTicketPermission } from "@/features/membership/queries/get-ticket-permission";
-import { PAGE_SIZES } from "@/components/pagination/constants";
+import { getActiveOrganization } from "@/features/organization/queries/get-active-organization";
+import { prisma } from "@/lib/prisma";
+import { ParseSearchParams } from "../search-params";
 
 export const getTickets = async (
   userId: string | undefined,
@@ -15,6 +15,7 @@ export const getTickets = async (
 
   const { user } = await getAuth();
   const activeOrganization = await getActiveOrganization();
+
   if (!PAGE_SIZES.includes(resolvedSearchParams.size)) {
     throw new Error("Invalid page size");
   }

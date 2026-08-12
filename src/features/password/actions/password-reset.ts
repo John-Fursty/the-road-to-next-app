@@ -1,18 +1,18 @@
 "use server";
 
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import z from "zod";
+import { setCookieByKey } from "@/actions/cookies";
 import {
   ActionState,
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
-import { signInPath } from "@/paths";
-import { redirect } from "next/navigation";
-import { setCookieByKey } from "@/actions/cookies";
-import { hashToken } from "@/utils/crypto";
 import { prisma } from "@/lib/prisma";
+import { signInPath } from "@/paths";
+import { hashToken } from "@/utils/crypto";
 import { hashPassword } from "../utils/hash-and-verify";
-import { getTranslations } from "next-intl/server";
 
 export const passwordReset = async (
   tokenId: string,

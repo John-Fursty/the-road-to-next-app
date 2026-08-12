@@ -1,17 +1,17 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import z from "zod";
 import {
   ActionState,
   fromErrorToAction,
   toActionState,
 } from "@/components/form/utils/to-action-state";
-import { generatePasswordResetLink } from "../utils/generate-password-reset";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { verifyPasswordHash } from "../utils/hash-and-verify";
-import { prisma } from "@/lib/prisma";
 import { inngest } from "@/lib/inngest";
-import { getTranslations } from "next-intl/server";
+import { prisma } from "@/lib/prisma";
+import { generatePasswordResetLink } from "../utils/generate-password-reset";
+import { verifyPasswordHash } from "../utils/hash-and-verify";
 
 const passwordChangeScheme = z.object({
   password: z.string().min(6).max(191),

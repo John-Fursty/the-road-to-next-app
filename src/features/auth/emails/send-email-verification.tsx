@@ -1,6 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import EmailVerification from "@/emails/auth/email-verification";
 import { resend } from "@/lib/resend";
-import { getTranslations } from "next-intl/server";
 
 export const sendEmailVerification = async (
   username: string,

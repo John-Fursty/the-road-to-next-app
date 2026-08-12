@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import {
   fromErrorToAction,
   toActionState,
@@ -10,12 +11,13 @@ import { isOwner } from "@/features/auth/utils/is-owner";
 import { TicketStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 import { ticketsPath } from "@/paths";
-import { getTranslations } from "next-intl/server";
 
 const updateTicketStatus = async (id: string, status: TicketStatus) => {
   const t = await getTranslations("ActionState");
 
-  const { user } = await getAuthOrRedirect();
+  const { user, activeOrganization } = await getAuthOrRedirect();
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   try {
     const ticket = await prisma.ticket.findUnique({
@@ -24,7 +26,7 @@ const updateTicketStatus = async (id: string, status: TicketStatus) => {
       },
     });
 
-    if (!ticket || !isOwner(user, ticket)) {
+    if (!ticket || !isOwner(user, ticket, isAdmin)) {
       return toActionState("ERROR", t("ErrorNotAuthorized"));
     }
 

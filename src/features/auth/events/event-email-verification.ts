@@ -1,7 +1,7 @@
-import { inngest } from "@/lib/inngest";
-import { prisma } from "@/lib/prisma";
 import { eventType } from "inngest";
 import { z } from "zod";
+import { inngest } from "@/lib/inngest";
+import { prisma } from "@/lib/prisma";
 import { sendEmailVerification } from "../emails/send-email-verification";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 

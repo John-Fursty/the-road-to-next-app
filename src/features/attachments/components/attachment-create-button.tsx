@@ -1,6 +1,10 @@
 "use client";
 
+import { PaperclipIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { SubmitButton } from "@/components/form/submit-button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -10,12 +14,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { PaperclipIcon } from "lucide-react";
-import { SubmitButton } from "@/components/form/submit-button";
 import { AttachmentEntity } from "@/generated/prisma/enums";
 import { AttachmentCreateForm } from "./attachment-create-form";
-import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
 
 type AttachmentCreateButtonProps = {
   entityId: string;
