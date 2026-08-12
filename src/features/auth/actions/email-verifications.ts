@@ -12,8 +12,7 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { ticketsPath } from "@/paths";
-import { generateRandomToken } from "@/utils/crypto";
+import { ticketsByOrganizationPath } from "@/paths";
 import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
 import { validateEmailVerificationCode } from "../utils/validate-email-verification-code";
 
@@ -72,5 +71,5 @@ export const emailVerification = async (
   }
 
   await setCookieByKey("toast", t("sucessVerified"));
-  redirect(ticketsPath());
+  redirect(ticketsByOrganizationPath());
 };

@@ -12,7 +12,7 @@ import {
 import { verifyPasswordHash } from "@/features/password/utils/hash-and-verify";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { emailVerificationPath, ticketsPath } from "@/paths";
+import { emailVerificationPath, ticketsByOrganizationPath } from "@/paths";
 
 const signInScheme = z.object({
   email: z.email(),
@@ -57,7 +57,7 @@ export const signIn = async (_actionate: ActionState, formData: FormData) => {
   }
 
   if (user.emailVerified) {
-    redirect(ticketsPath());
+    redirect(ticketsByOrganizationPath());
   } else {
     redirect(emailVerificationPath());
   }

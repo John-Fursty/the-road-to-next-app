@@ -8,6 +8,9 @@ import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
+import { ticketsByOrganizationPath } from "@/paths";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +21,15 @@ type TicketsPageProps = {
 const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
   const t = await getTranslations("Pages.Ticket.Create");
   const t2 = await getTranslations("Components.Ticket");
-  const { user } = await getAuth();
+
+  const { user, activeOrganization } = await getAuthOrRedirect();
+
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+
+  if (!isAdmin) {
+    redirect(ticketsByOrganizationPath());
+  }
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">

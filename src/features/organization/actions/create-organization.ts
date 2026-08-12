@@ -10,7 +10,11 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
-import { membershipsPath, signInPath, ticketsPath } from "@/paths";
+import {
+  membershipsPath,
+  signInPath,
+  ticketsByOrganizationPath,
+} from "@/paths";
 
 const createOrganizationSchema = z.object({
   name: z.string().min(1).max(191),
@@ -70,5 +74,5 @@ export const createOrganization = async (
     "toast",
     `<a href=${membershipsPath(organization?.id)}>${t2("Organization")}</a> ${t("Created")}`,
   );
-  redirect(ticketsPath());
+  redirect(ticketsByOrganizationPath());
 };

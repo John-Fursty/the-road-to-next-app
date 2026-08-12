@@ -12,7 +12,7 @@ import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner";
 import { getTicketPermission } from "@/features/membership/queries/get-ticket-permission";
 import { prisma } from "@/lib/prisma";
-import { ticketsPath } from "@/paths";
+import { ticketsByOrganizationPath, ticketsPath } from "@/paths";
 
 export const deleteTicket = async (id: string) => {
   const t = await getTranslations("ActionState");
@@ -48,5 +48,5 @@ export const deleteTicket = async (id: string) => {
 
   revalidatePath(ticketsPath());
   await setCookieByKey("toast", t2("TicketDeleted"));
-  redirect(ticketsPath());
+  redirect(ticketsByOrganizationPath());
 };

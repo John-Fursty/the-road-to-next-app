@@ -8,13 +8,7 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state";
 import { prisma } from "@/lib/prisma";
-import {
-  organizationsPath,
-  signInPath,
-  signUpPath,
-  ticketPath,
-  ticketsPath,
-} from "@/paths";
+import { signUpPath, ticketsByOrganizationPath } from "@/paths";
 import { hashToken } from "@/utils/crypto";
 
 export const acceptInvitation = async (tokenId: string) => {
@@ -61,7 +55,7 @@ export const acceptInvitation = async (tokenId: string) => {
 
       await setCookieByKey("toast", t("SuccessInvitation"), "SHORT");
 
-      redirect(ticketsPath());
+      redirect(ticketsByOrganizationPath());
       // redirect(organizationsPath());
     } else {
       await prisma.invitation.update({
