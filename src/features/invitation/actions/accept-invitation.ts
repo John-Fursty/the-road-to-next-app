@@ -6,7 +6,13 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state";
 import { prisma } from "@/lib/prisma";
-import { signInPath } from "@/paths";
+import {
+  organizationsPath,
+  signInPath,
+  signUpPath,
+  ticketPath,
+  ticketsPath,
+} from "@/paths";
 import { hashToken } from "@/utils/crypto";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
@@ -19,6 +25,7 @@ export const acceptInvitation = async (tokenId: string) => {
     const invitation = await prisma.invitation.findUnique({
       where: {
         tokenHash,
+        status: "PENDING",
       },
     });
 
@@ -29,6 +36,9 @@ export const acceptInvitation = async (tokenId: string) => {
     const user = await prisma.user.findUnique({
       where: {
         email: invitation.email,
+      },
+      include: {
+        memberships: true,
       },
     });
 
@@ -48,6 +58,11 @@ export const acceptInvitation = async (tokenId: string) => {
           },
         }),
       ]);
+
+      await setCookieByKey("toast", t("SuccessInvitation"), "SHORT");
+
+      redirect(ticketsPath());
+      // redirect(organizationsPath());
     } else {
       await prisma.invitation.update({
         where: {
@@ -57,11 +72,16 @@ export const acceptInvitation = async (tokenId: string) => {
           status: "ACCEPTED_WITHOUT_ACCOUNT",
         },
       });
+      await setCookieByKey("toast", t("SuccessInvitation"), "SHORT");
+      await setCookieByKey("invitation_email", invitation.email, "SHORT");
+
+      redirect(signUpPath());
     }
   } catch (error) {
+    if (error instanceof Error && error.message === "NEXT_REDIRECT") {
+      throw error;
+    }
+
     return fromErrorToAction(error);
   }
-
-  await setCookieByKey("toast", t("SuccessInvitation"));
-  redirect(signInPath());
 };

@@ -10,7 +10,7 @@ export const sendEmailPasswordReset = async (
   const t = await getTranslations("SendEmailPasswordReset");
 
   return await resend.emails.send({
-    from: "no-reply@app.road-to-nest-app.com",
+    from: "no-reply@app.rybachonak-informatics.by",
     to: email,
     subject: t("subject"),
     react: <EmailPasswordReset toName={username} url={passwordResetLink} />,

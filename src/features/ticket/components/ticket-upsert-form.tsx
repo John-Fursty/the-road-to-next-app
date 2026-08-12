@@ -20,7 +20,6 @@ type TicketUpsertFormProps = {
   ticket?: Ticket;
   title: string;
   content: string;
-  bounty: string;
   edit: string;
   deadline: string;
   create: string;
@@ -31,7 +30,6 @@ export const TicketUpsertForm = ({
   title,
   content,
   deadline,
-  bounty,
   edit,
   create,
 }: TicketUpsertFormProps) => {
@@ -83,22 +81,6 @@ export const TicketUpsertForm = ({
             imperativeHandleRef={dataPickerImperativeHandleRef}
           />
           <FieldError actionState={actionState} name="deadline" />
-        </div>
-
-        <div className="w-1/2 flex flex-col gap-y-1">
-          <Label htmlFor="bounty">{bounty}</Label>
-          <Input
-            type="number"
-            name="bounty"
-            id="bounty"
-            min="0"
-            step=".01"
-            defaultValue={
-              (actionState.payload?.get("bounty") as string) ??
-              (ticket?.bounty ? fromCent(ticket?.bounty) : "")
-            }
-          />
-          <FieldError actionState={actionState} name="bounty" />
         </div>
       </div>
 

@@ -5,6 +5,9 @@ import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { prisma } from "@/lib/prisma";
 import { getMemberships } from "../queries/get-memberships";
 import { getTranslations } from "next-intl/server";
+import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
+import { signInPath } from "@/paths";
+import { redirect } from "next/navigation";
 
 export const deleteMembership = async ({
   userId,
@@ -16,6 +19,11 @@ export const deleteMembership = async ({
   const t = await getTranslations("ActionState");
 
   const { user } = await getAuthOrRedirect();
+
+  const organizations = await getOrganizationsByUser();
+
+  const membershipsCount = organizations.length;
+
   const memberships = await getMemberships(organizationId);
 
   // Check if it's the last membership
@@ -60,6 +68,16 @@ export const deleteMembership = async ({
 
   if (!isAdmin && !isMyself) {
     return toActionState("ERROR", t("ErrorDeleteMembershipNotAdmin"));
+  }
+
+  if (membershipsCount == 1) {
+    await prisma.user.delete({
+      where: {
+        id: user.id,
+      },
+    });
+
+    redirect(signInPath());
   }
 
   // Okay: Everything checked ...

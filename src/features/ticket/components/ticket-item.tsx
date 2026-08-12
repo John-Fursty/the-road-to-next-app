@@ -102,9 +102,6 @@ const TicketItem = ({
             <p className="text-sm text-muted-foreground">
               {ticket.deadline} {t("AuthorBy")} {ticket.user.username}
             </p>
-            <p className="text-sm text-muted-foreground">
-              {toCurrencyFromCent(ticket.bounty)}
-            </p>
           </CardFooter>
         </Card>
 

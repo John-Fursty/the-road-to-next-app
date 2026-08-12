@@ -11,7 +11,7 @@ export const sendEmailInvitation = async (
   const t = await getTranslations("auth");
 
   return await resend.emails.send({
-    from: "no-reply@app.road-to-nest-app.com",
+    from: "no-reply@app.rybachonak-informatics.by",
     to: email,
     subject: `${t("invitationResendFirst")} ${organizationName} ${t("invitationResendSecond")}`,
     react: (

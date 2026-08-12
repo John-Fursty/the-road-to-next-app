@@ -66,9 +66,9 @@ const TicketMoreMenu = ({
     const result = await promise;
 
     if (result.status === "SUCCESS") {
-      toast.error(result.message);
-    } else if (result.status === "ERROR") {
       toast.success(result.message);
+    } else if (result.status === "ERROR") {
+      toast.error(result.message);
     }
   };
 

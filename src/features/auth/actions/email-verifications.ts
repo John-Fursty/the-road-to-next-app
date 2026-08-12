@@ -56,9 +56,9 @@ export const emailVerification = async (
       data: { emailVerified: true },
     });
 
-    const sessionToken = generateRandomToken();
-    // const session = await lucia.createSession(sessionToken, user.id);
-    const sessionCookie = lucia.createSessionCookie(sessionToken);
+    const session = await lucia.createSession(user.id, {});
+
+    const sessionCookie = lucia.createSessionCookie(session.id);
 
     const cookieStore = await cookies();
 

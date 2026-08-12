@@ -60,6 +60,10 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
               toastDeleting={t2("SubmitButton")}
               cancelButton={t2("CancelButton")}
               submitButton={t2("ToastDeleting")}
+              titleForce={t2("TitleForce")}
+              descriptionForce={t2("DescriptionForce")}
+              toastDeletingForce={t2("SubmitButtonForce")}
+              submitButtonForce={t2("ToastDeletingForce")}
             />
           );
 

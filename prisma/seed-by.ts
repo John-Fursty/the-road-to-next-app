@@ -28,21 +28,18 @@ const tickets = [
     content: "Гэта першы матэрыял з базы даных",
     status: "DONE" as const,
     deadline: "2026-05-07",
-    bounty: 20,
   },
   {
     title: "Матэрыял 2",
     content: "Гэта другі матэрыял з базы даных",
     status: "OPEN" as const,
     deadline: "2026-05-07",
-    bounty: 20,
   },
   {
     title: "Матэрыял 3",
     content: "Гэта трэці матэрыял з базы даных",
     status: "IN_PROGRESS" as const,
     deadline: "2026-05-07",
-    bounty: 20,
   },
 ];
 
@@ -88,7 +85,7 @@ const seed = async () => {
       {
         userId: dbUsers[1].id,
         organizationId: dbOrganization.id,
-        isActive: false,
+        isActive: true,
         membershipRole: "MEMBER",
       },
     ],

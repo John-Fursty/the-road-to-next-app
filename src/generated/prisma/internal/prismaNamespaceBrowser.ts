@@ -187,7 +187,6 @@ export const TicketScalarFieldEnum = {
   content: 'content',
   status: 'status',
   deadline: 'deadline',
-  bounty: 'bounty',
   userId: 'userId',
   organizationId: 'organizationId'
 } as const

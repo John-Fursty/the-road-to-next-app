@@ -4,7 +4,10 @@ import { useConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { LucideLoaderCircle, LucideLogOut } from "lucide-react";
 import { deleteMembership } from "../actions/delete-membership";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { checkMembershipCount } from "../actions/check-membership-count";
+import { signInPath } from "@/paths";
 
 type MembershipDeleteButtonProps = {
   userId: string;
@@ -14,6 +17,10 @@ type MembershipDeleteButtonProps = {
   toastDeleting: string;
   cancelButton: string;
   submitButton: string;
+  titleForce: string;
+  descriptionForce: string;
+  toastDeletingForce: string;
+  submitButtonForce: string;
 };
 
 const MembershipDeleteButton = ({
@@ -24,8 +31,23 @@ const MembershipDeleteButton = ({
   toastDeleting,
   cancelButton,
   submitButton,
+  titleForce,
+  descriptionForce,
+  toastDeletingForce,
+  submitButtonForce,
 }: MembershipDeleteButtonProps) => {
   const router = useRouter();
+  const [membershipCount, setMembershipCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    const getCount = async () => {
+      const count = await checkMembershipCount();
+      setMembershipCount(count);
+    };
+    getCount();
+  }, []);
+
+  const isLastMembership = membershipCount === 1;
 
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteMembership.bind(null, { userId, organizationId }),
@@ -40,12 +62,16 @@ const MembershipDeleteButton = ({
     ),
     onSuccess: () => {
       router.refresh();
+
+      if (isLastMembership) {
+        redirect(signInPath());
+      }
     },
-    title,
-    description,
-    toastDeleting,
+    title: isLastMembership ? titleForce : title,
+    description: isLastMembership ? descriptionForce : description,
+    toastDeleting: isLastMembership ? toastDeletingForce : title,
     cancelButton,
-    submitButton,
+    submitButton: isLastMembership ? submitButtonForce : title,
   });
 
   return (

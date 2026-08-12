@@ -20,18 +20,8 @@ export type TicketModel = runtime.Types.Result.DefaultSelection<Prisma.$TicketPa
 
 export type AggregateTicket = {
   _count: TicketCountAggregateOutputType | null
-  _avg: TicketAvgAggregateOutputType | null
-  _sum: TicketSumAggregateOutputType | null
   _min: TicketMinAggregateOutputType | null
   _max: TicketMaxAggregateOutputType | null
-}
-
-export type TicketAvgAggregateOutputType = {
-  bounty: number | null
-}
-
-export type TicketSumAggregateOutputType = {
-  bounty: number | null
 }
 
 export type TicketMinAggregateOutputType = {
@@ -42,7 +32,6 @@ export type TicketMinAggregateOutputType = {
   content: string | null
   status: $Enums.TicketStatus | null
   deadline: string | null
-  bounty: number | null
   userId: string | null
   organizationId: string | null
 }
@@ -55,7 +44,6 @@ export type TicketMaxAggregateOutputType = {
   content: string | null
   status: $Enums.TicketStatus | null
   deadline: string | null
-  bounty: number | null
   userId: string | null
   organizationId: string | null
 }
@@ -68,20 +56,11 @@ export type TicketCountAggregateOutputType = {
   content: number
   status: number
   deadline: number
-  bounty: number
   userId: number
   organizationId: number
   _all: number
 }
 
-
-export type TicketAvgAggregateInputType = {
-  bounty?: true
-}
-
-export type TicketSumAggregateInputType = {
-  bounty?: true
-}
 
 export type TicketMinAggregateInputType = {
   id?: true
@@ -91,7 +70,6 @@ export type TicketMinAggregateInputType = {
   content?: true
   status?: true
   deadline?: true
-  bounty?: true
   userId?: true
   organizationId?: true
 }
@@ -104,7 +82,6 @@ export type TicketMaxAggregateInputType = {
   content?: true
   status?: true
   deadline?: true
-  bounty?: true
   userId?: true
   organizationId?: true
 }
@@ -117,7 +94,6 @@ export type TicketCountAggregateInputType = {
   content?: true
   status?: true
   deadline?: true
-  bounty?: true
   userId?: true
   organizationId?: true
   _all?: true
@@ -161,18 +137,6 @@ export type TicketAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: TicketAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: TicketSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: TicketMinAggregateInputType
@@ -203,8 +167,6 @@ export type TicketGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: TicketCountAggregateInputType | true
-  _avg?: TicketAvgAggregateInputType
-  _sum?: TicketSumAggregateInputType
   _min?: TicketMinAggregateInputType
   _max?: TicketMaxAggregateInputType
 }
@@ -217,12 +179,9 @@ export type TicketGroupByOutputType = {
   content: string
   status: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   _count: TicketCountAggregateOutputType | null
-  _avg: TicketAvgAggregateOutputType | null
-  _sum: TicketSumAggregateOutputType | null
   _min: TicketMinAggregateOutputType | null
   _max: TicketMaxAggregateOutputType | null
 }
@@ -253,7 +212,6 @@ export type TicketWhereInput = {
   content?: Prisma.StringFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
   deadline?: Prisma.StringFilter<"Ticket"> | string
-  bounty?: Prisma.IntFilter<"Ticket"> | number
   userId?: Prisma.StringFilter<"Ticket"> | string
   organizationId?: Prisma.StringFilter<"Ticket"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -272,7 +230,6 @@ export type TicketOrderByWithRelationInput = {
   content?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
-  bounty?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -294,7 +251,6 @@ export type TicketWhereUniqueInput = Prisma.AtLeast<{
   content?: Prisma.StringFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
   deadline?: Prisma.StringFilter<"Ticket"> | string
-  bounty?: Prisma.IntFilter<"Ticket"> | number
   userId?: Prisma.StringFilter<"Ticket"> | string
   organizationId?: Prisma.StringFilter<"Ticket"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -313,14 +269,11 @@ export type TicketOrderByWithAggregationInput = {
   content?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
-  bounty?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   _count?: Prisma.TicketCountOrderByAggregateInput
-  _avg?: Prisma.TicketAvgOrderByAggregateInput
   _max?: Prisma.TicketMaxOrderByAggregateInput
   _min?: Prisma.TicketMinOrderByAggregateInput
-  _sum?: Prisma.TicketSumOrderByAggregateInput
 }
 
 export type TicketScalarWhereWithAggregatesInput = {
@@ -334,7 +287,6 @@ export type TicketScalarWhereWithAggregatesInput = {
   content?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusWithAggregatesFilter<"Ticket"> | $Enums.TicketStatus
   deadline?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
-  bounty?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
   userId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
 }
@@ -347,7 +299,6 @@ export type TicketCreateInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
@@ -364,7 +315,6 @@ export type TicketUncheckedCreateInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
@@ -381,7 +331,6 @@ export type TicketUpdateInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
@@ -398,7 +347,6 @@ export type TicketUncheckedUpdateInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
@@ -415,7 +363,6 @@ export type TicketCreateManyInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
 }
@@ -428,7 +375,6 @@ export type TicketUpdateManyMutationInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TicketUncheckedUpdateManyInput = {
@@ -439,7 +385,6 @@ export type TicketUncheckedUpdateManyInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -467,13 +412,8 @@ export type TicketCountOrderByAggregateInput = {
   content?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
-  bounty?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-}
-
-export type TicketAvgOrderByAggregateInput = {
-  bounty?: Prisma.SortOrder
 }
 
 export type TicketMaxOrderByAggregateInput = {
@@ -484,7 +424,6 @@ export type TicketMaxOrderByAggregateInput = {
   content?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
-  bounty?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
 }
@@ -497,13 +436,8 @@ export type TicketMinOrderByAggregateInput = {
   content?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
-  bounty?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-}
-
-export type TicketSumOrderByAggregateInput = {
-  bounty?: Prisma.SortOrder
 }
 
 export type TicketNullableScalarRelationFilter = {
@@ -637,14 +571,6 @@ export type EnumTicketStatusFieldUpdateOperationsInput = {
   set?: $Enums.TicketStatus
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type TicketUpdateManyWithoutReferencingTicketsNestedInput = {
   create?: Prisma.XOR<Prisma.TicketCreateWithoutReferencingTicketsInput, Prisma.TicketUncheckedCreateWithoutReferencingTicketsInput> | Prisma.TicketCreateWithoutReferencingTicketsInput[] | Prisma.TicketUncheckedCreateWithoutReferencingTicketsInput[]
   connectOrCreate?: Prisma.TicketCreateOrConnectWithoutReferencingTicketsInput | Prisma.TicketCreateOrConnectWithoutReferencingTicketsInput[]
@@ -721,7 +647,6 @@ export type TicketCreateWithoutOrganizationInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutTicketInput
@@ -737,7 +662,6 @@ export type TicketUncheckedCreateWithoutOrganizationInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutTicketInput
@@ -782,7 +706,6 @@ export type TicketScalarWhereInput = {
   content?: Prisma.StringFilter<"Ticket"> | string
   status?: Prisma.EnumTicketStatusFilter<"Ticket"> | $Enums.TicketStatus
   deadline?: Prisma.StringFilter<"Ticket"> | string
-  bounty?: Prisma.IntFilter<"Ticket"> | number
   userId?: Prisma.StringFilter<"Ticket"> | string
   organizationId?: Prisma.StringFilter<"Ticket"> | string
 }
@@ -795,7 +718,6 @@ export type TicketCreateWithoutUserInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutTicketInput
@@ -811,7 +733,6 @@ export type TicketUncheckedCreateWithoutUserInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   organizationId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutTicketInput
@@ -853,7 +774,6 @@ export type TicketCreateWithoutCommentsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutTicketInput
@@ -869,7 +789,6 @@ export type TicketUncheckedCreateWithoutCommentsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutTicketInput
@@ -901,7 +820,6 @@ export type TicketUpdateWithoutCommentsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutTicketNestedInput
@@ -917,7 +835,6 @@ export type TicketUncheckedUpdateWithoutCommentsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutTicketNestedInput
@@ -933,7 +850,6 @@ export type TicketCreateWithoutReferencingTicketsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
@@ -949,7 +865,6 @@ export type TicketUncheckedCreateWithoutReferencingTicketsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
@@ -970,7 +885,6 @@ export type TicketCreateWithoutReferencedTicketsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
@@ -986,7 +900,6 @@ export type TicketUncheckedCreateWithoutReferencedTicketsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
@@ -1039,7 +952,6 @@ export type TicketCreateWithoutAttachmentsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   user: Prisma.UserCreateNestedOneWithoutTicketsInput
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   comments?: Prisma.CommentCreateNestedManyWithoutTicketInput
@@ -1055,7 +967,6 @@ export type TicketUncheckedCreateWithoutAttachmentsInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
   organizationId: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutTicketInput
@@ -1087,7 +998,6 @@ export type TicketUpdateWithoutAttachmentsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
@@ -1103,7 +1013,6 @@ export type TicketUncheckedUpdateWithoutAttachmentsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
@@ -1119,7 +1028,6 @@ export type TicketCreateManyOrganizationInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   userId: string
 }
 
@@ -1131,7 +1039,6 @@ export type TicketUpdateWithoutOrganizationInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutTicketNestedInput
@@ -1147,7 +1054,6 @@ export type TicketUncheckedUpdateWithoutOrganizationInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutTicketNestedInput
@@ -1163,7 +1069,6 @@ export type TicketUncheckedUpdateManyWithoutOrganizationInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1175,7 +1080,6 @@ export type TicketCreateManyUserInput = {
   content: string
   status?: $Enums.TicketStatus
   deadline: string
-  bounty: number
   organizationId: string
 }
 
@@ -1187,7 +1091,6 @@ export type TicketUpdateWithoutUserInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutTicketNestedInput
@@ -1203,7 +1106,6 @@ export type TicketUncheckedUpdateWithoutUserInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutTicketNestedInput
@@ -1219,7 +1121,6 @@ export type TicketUncheckedUpdateManyWithoutUserInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1231,7 +1132,6 @@ export type TicketUpdateWithoutReferencingTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
@@ -1247,7 +1147,6 @@ export type TicketUncheckedUpdateWithoutReferencingTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
@@ -1263,7 +1162,6 @@ export type TicketUncheckedUpdateManyWithoutReferencingTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -1276,7 +1174,6 @@ export type TicketUpdateWithoutReferencedTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutTicketsNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutTicketNestedInput
@@ -1292,7 +1189,6 @@ export type TicketUncheckedUpdateWithoutReferencedTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutTicketNestedInput
@@ -1308,7 +1204,6 @@ export type TicketUncheckedUpdateManyWithoutReferencedTicketsInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
   deadline?: Prisma.StringFieldUpdateOperationsInput | string
-  bounty?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -1379,7 +1274,6 @@ export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   content?: boolean
   status?: boolean
   deadline?: boolean
-  bounty?: boolean
   userId?: boolean
   organizationId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1399,7 +1293,6 @@ export type TicketSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   content?: boolean
   status?: boolean
   deadline?: boolean
-  bounty?: boolean
   userId?: boolean
   organizationId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1414,7 +1307,6 @@ export type TicketSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   content?: boolean
   status?: boolean
   deadline?: boolean
-  bounty?: boolean
   userId?: boolean
   organizationId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1429,12 +1321,11 @@ export type TicketSelectScalar = {
   content?: boolean
   status?: boolean
   deadline?: boolean
-  bounty?: boolean
   userId?: boolean
   organizationId?: boolean
 }
 
-export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "title" | "content" | "status" | "deadline" | "bounty" | "userId" | "organizationId", ExtArgs["result"]["ticket"]>
+export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "title" | "content" | "status" | "deadline" | "userId" | "organizationId", ExtArgs["result"]["ticket"]>
 export type TicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1471,7 +1362,6 @@ export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     content: string
     status: $Enums.TicketStatus
     deadline: string
-    bounty: number
     userId: string
     organizationId: string
   }, ExtArgs["result"]["ticket"]>
@@ -1910,7 +1800,6 @@ export interface TicketFieldRefs {
   readonly content: Prisma.FieldRef<"Ticket", 'String'>
   readonly status: Prisma.FieldRef<"Ticket", 'TicketStatus'>
   readonly deadline: Prisma.FieldRef<"Ticket", 'String'>
-  readonly bounty: Prisma.FieldRef<"Ticket", 'Int'>
   readonly userId: Prisma.FieldRef<"Ticket", 'String'>
   readonly organizationId: Prisma.FieldRef<"Ticket", 'String'>
 }

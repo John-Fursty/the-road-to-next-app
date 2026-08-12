@@ -22,12 +22,11 @@ export const profileChange = async (
   const t = await getTranslations("ActionState");
 
   const auth = await getAuthOrRedirect();
-  const organizationId =
-    auth.activeOrganization?.membershipByUser.organizationId;
 
-  if (organizationId) {
-    await getAdminOrRedirect(organizationId);
-  } else {
+  const isAdmin =
+    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+
+  if (!isAdmin) {
     return toActionState("ERROR", t("ErrorNotAuthorized"));
   }
 

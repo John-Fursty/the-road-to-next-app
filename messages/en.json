@@ -247,7 +247,6 @@
       "Title": "Title",
       "Content": "Content",
       "Deadline": "Deadline",
-      "Bounty": "Bounty ($)",
       "Edit": "Edit",
       "Create": "Create",
       "AuthorBy": "by",
@@ -264,7 +263,9 @@
     "FirstPartText": "Hello there",
     "SecondPartText": "invited you to join",
     "ThirdPartText": "Click the link below to accept the invitation.",
-    "ButtonLabel": "Accept Invitation"
+    "ButtonLabel": "Accept Invitation",
+    "Title": "Invitation to Class",
+    "Description:": "Accept the invitation to join the class"
   },
 
   "EmailPasswordReset": {
@@ -321,7 +322,8 @@
     "ErrorVerificationToken": "Expires or invalid verification token",
     "SuccessResetPasword": "Successfully reset password",
     "PasswordDoNotMatch": "Passwords do not match",
-    "SuccessProfileChange": "Your username was changed"
+    "SuccessProfileChange": "Your username was changed",
+    "ErrorNotInvitation": "You must have a valid invitation to sign up"
   },
 
   "Attachments": {
@@ -340,7 +342,11 @@
     "Description": "This action cannot be undone. Make sure you understand the consequences",
     "SubmitButton": "Confirm",
     "CancelButton": "Cancel",
-    "ToastDeleting": "Deleting..."
+    "ToastDeleting": "Deleting...",
+    "TitleForce": "⚠️ Delete Account",
+    "DescriptionForce": "This is your last organization. Leaving will permanently delete your account and all associated data. This action cannot be undone. Are you sure you want to proceed?",
+    "ToastDeletingForce": "Deleting account...",
+    "SubmitButtonForce": "Yes, Delete My Account"
   },
 
   "FileInput": {

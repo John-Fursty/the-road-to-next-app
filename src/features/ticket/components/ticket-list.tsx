@@ -43,11 +43,6 @@ const TicketList = async ({
               label: t("SecondSortLabel"),
             },
             {
-              sortKey: "bounty",
-              sortValue: "desc",
-              label: t("ThirdSortLabel"),
-            },
-            {
               sortKey: "title",
               sortValue: "desc",
               label: t("FourthSortLabel"),

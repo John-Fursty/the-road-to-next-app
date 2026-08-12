@@ -6,7 +6,6 @@ import {
   fromErrorToAction,
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
 import { membershipsPath, signInPath, ticketsPath } from "@/paths";
 import { getTranslations } from "next-intl/server";

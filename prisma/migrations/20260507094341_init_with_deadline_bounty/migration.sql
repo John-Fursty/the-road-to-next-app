@@ -10,7 +10,7 @@ CREATE TABLE "Ticket" (
     "content" VARCHAR(1024) NOT NULL,
     "status" "TicketStatus" NOT NULL DEFAULT 'OPEN',
     "deadline" TEXT NOT NULL,
-    "bounty" INTEGER NOT NULL,
+    -- "bounty" INTEGER NOT NULL,
 
     CONSTRAINT "Ticket_pkey" PRIMARY KEY ("id")
 );

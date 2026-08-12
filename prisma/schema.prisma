@@ -136,7 +136,6 @@ model Ticket {
   id String @id @default(cuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  bounty Int
   title String
   content String @db.VarChar(1024)
   status TicketStatus @default(OPEN)

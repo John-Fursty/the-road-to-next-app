@@ -12,17 +12,13 @@ import { Suspense } from "react";
 
 const SelectActiveOrganizationPage = async () => {
   const t2 = await getTranslations("Pages.Organization");
-
   const organizations = await getOrganizationsByUser();
-
   const hasActive = organizations.some((organization) => {
     return organization.membershipByUser.isActive;
   });
-
   if (hasActive) {
     redirect(organizationsPath());
   }
-
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading
@@ -38,7 +34,6 @@ const SelectActiveOrganizationPage = async () => {
           </Button>
         }
       ></Heading>
-
       <Suspense fallback={<Spinner />}>
         <OrganizationList limitedAccess />
       </Suspense>

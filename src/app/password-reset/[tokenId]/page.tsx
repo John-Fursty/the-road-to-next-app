@@ -10,13 +10,14 @@ type PasswordResetPageProps = {
 const PasswordResetPage = async ({ params }: PasswordResetPageProps) => {
   const { tokenId } = await params;
   const t = await getTranslations("AccountDropdown");
+  const t2 = await getTranslations("Pages.PasswordResetPage");
 
   return (
     <>
       <div className="flex flex-col justify-center items-center flex-1">
         <CardCompact
-          title={t("Title")}
-          description={t("Description")}
+          title={t2("Title")}
+          description={t2("Description")}
           className="w-full max-w-105 fade-in-from-top"
           content={
             <PasswordResetForm

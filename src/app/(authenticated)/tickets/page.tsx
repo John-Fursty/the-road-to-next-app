@@ -36,7 +36,6 @@ const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
             title={t2("Title")}
             content={t2("Content")}
             deadline={t2("Deadline")}
-            bounty={t2("Bounty")}
             edit={t2("Edit")}
             create={t2("Create")}
           />

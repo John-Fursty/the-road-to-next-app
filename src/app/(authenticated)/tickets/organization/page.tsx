@@ -8,6 +8,7 @@ import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
 import { getTranslations } from "next-intl/server";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,9 @@ type TicketByOrganizationPageProps = {
 const TicketByOrganizationPage = async ({
   searchParams,
 }: TicketByOrganizationPageProps) => {
-  await getAuth();
+  const auth = await getAuthOrRedirect();
+  const isAdmin =
+    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
 
   const t = await getTranslations("Sidebar");
   const t2 = await getTranslations("Pages.Ticket.Organization");
@@ -31,21 +34,22 @@ const TicketByOrganizationPage = async ({
         description={t2("HeadingDescription")}
       />
 
-      <CardCompact
-        title={t2("CardTitle")}
-        description={t2("CardDescription")}
-        className="self-center w-full max-w-105"
-        content={
-          <TicketUpsertForm
-            title={t3("Title")}
-            content={t3("Content")}
-            deadline={t3("Deadline")}
-            bounty={t3("Bounty")}
-            edit={t3("Edit")}
-            create={t3("Create")}
-          />
-        }
-      />
+      {isAdmin ? (
+        <CardCompact
+          title={t2("CardTitle")}
+          description={t2("CardDescription")}
+          className="self-center w-full max-w-105"
+          content={
+            <TicketUpsertForm
+              title={t3("Title")}
+              content={t3("Content")}
+              deadline={t3("Deadline")}
+              edit={t3("Edit")}
+              create={t3("Create")}
+            />
+          }
+        />
+      ) : null}
 
       <Suspense fallback={<Spinner />}>
         <TicketList

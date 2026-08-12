@@ -10,7 +10,7 @@ import {
 } from "@/components/form/utils/to-action-state";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { ticketsPath } from "@/paths";
+import { emailVerificationPath, ticketsPath } from "@/paths";
 import { verifyPasswordHash } from "@/features/password/utils/hash-and-verify";
 import { getTranslations } from "next-intl/server";
 
@@ -20,14 +20,16 @@ const signInScheme = z.object({
 });
 
 export const signIn = async (_actionate: ActionState, formData: FormData) => {
-  const t = await getTranslations("Email");
+  const t = await getTranslations("auth");
+
+  let user;
 
   try {
     const { email, password } = signInScheme.parse(
       Object.fromEntries(formData),
     );
 
-    const user = await prisma.user.findUnique({
+    user = await prisma.user.findUnique({
       where: { email },
     });
 
@@ -54,5 +56,9 @@ export const signIn = async (_actionate: ActionState, formData: FormData) => {
     return fromErrorToAction(error, formData);
   }
 
-  redirect(ticketsPath());
+  if (user.emailVerified) {
+    redirect(ticketsPath());
+  } else {
+    redirect(emailVerificationPath());
+  }
 };

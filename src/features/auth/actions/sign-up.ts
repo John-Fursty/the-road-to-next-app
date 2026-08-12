@@ -15,6 +15,8 @@ import { emailVerificationPath } from "@/paths";
 import { Prisma } from "@/generated/prisma/client";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 import { inngest } from "@/lib/inngest";
+import { deleteCookieByKey, getCookieByKey } from "@/actions/cookies";
+import { getTranslations } from "next-intl/server";
 
 const signUpScheme = z
   .object({
@@ -44,10 +46,18 @@ const signUpScheme = z
   });
 
 export const signUp = async (_actionate: ActionState, formData: FormData) => {
+  const t = await getTranslations("ActionState");
+
   try {
+    const invitationEmail = await getCookieByKey("invitation_email");
+
     const { username, email, password } = signUpScheme.parse(
       Object.fromEntries(formData),
     );
+
+    if (!invitationEmail || invitationEmail !== email) {
+      return toActionState("ERROR", t("ErrorNotInvitation"));
+    }
 
     // console.log(username, email, password);
 
@@ -67,24 +77,61 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
       },
     });
 
-    console.log(invitations);
+    if (invitations.length < 2) {
+      await prisma.$transaction([
+        prisma.invitation.deleteMany({
+          where: {
+            email,
+          },
+        }),
 
-    await prisma.$transaction([
-      prisma.invitation.deleteMany({
+        prisma.membership.createMany({
+          data: invitations.map((invitation) => ({
+            organizationId: invitation.organizationId,
+            userId: user.id,
+            membershipRole: "MEMBER",
+            isActive: true,
+          })),
+        }),
+      ]);
+    } else {
+      await prisma.$transaction([
+        prisma.invitation.deleteMany({
+          where: {
+            email,
+          },
+        }),
+
+        prisma.membership.createMany({
+          data: invitations.map((invitation) => ({
+            organizationId: invitation.organizationId,
+            userId: user.id,
+            membershipRole: "MEMBER",
+            isActive: false,
+          })),
+        }),
+      ]);
+
+      const firstMembership = await prisma.membership.findFirst({
         where: {
-          email,
-        },
-      }),
-
-      prisma.membership.createMany({
-        data: invitations.map((invitation) => ({
-          organizationId: invitation.organizationId,
           userId: user.id,
-          membershipRole: "MEMBER",
-          isActive: false,
-        })),
-      }),
-    ]);
+        },
+      });
+
+      if (firstMembership) {
+        await prisma.membership.update({
+          where: {
+            membershipId: {
+              userId: firstMembership.userId,
+              organizationId: firstMembership.organizationId,
+            },
+          },
+          data: {
+            isActive: true,
+          },
+        });
+      }
+    }
 
     const verificationCode = await generateEmailVerificationCode(
       user.id,
@@ -120,6 +167,8 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
       sessionCookie.value,
       sessionCookie.attributes,
     );
+
+    await deleteCookieByKey("invitation_email");
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
