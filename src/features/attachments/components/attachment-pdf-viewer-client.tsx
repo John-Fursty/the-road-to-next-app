@@ -32,6 +32,7 @@ export const PDFViewerClient = ({
   const [pageNumber, setPageNumber] = useState(1);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [isClient, setIsClient] = useState(false);
+  const [pageWidth, setPageWidth] = useState<number>(800); // Default width
 
   useEffect(() => {
     setIsClient(true);
@@ -60,7 +61,21 @@ export const PDFViewerClient = ({
     };
   }, [url]);
 
-  // Memoize the file prop to prevent unnecessary re-renders
+  useEffect(() => {
+    const updateWidth = () => {
+      const container = document.querySelector(".pdf-container");
+      if (container) {
+        const containerWidth = container.clientWidth;
+        const newWidth = Math.min(Math.max(containerWidth - 40, 300), 800);
+        setPageWidth(newWidth);
+      }
+    };
+
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
+
   const file = useMemo(() => fileUrl, [fileUrl]);
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
@@ -73,22 +88,26 @@ export const PDFViewerClient = ({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="border rounded-lg overflow-auto max-h-100 w-full bg-gray-50 p-4">
-        <Document
-          file={file}
-          onLoadSuccess={onDocumentLoadSuccess}
-          loading={<Spinner size="medium" />}
-          error={
-            <div className="text-center p-12 text-red-500">{FailLoadPdf}</div>
-          }
-        >
-          <Page
-            pageNumber={pageNumber}
-            className="mx-auto shadow-lg"
-            width={500}
-            loading={<Spinner size="small" />}
-          />
-        </Document>
+      <div className="pdf-container border rounded-lg overflow-auto h-150 w-full bg-gray-50 flex items-center justify-center">
+        <div className="flex items-center justify-center w-full h-full">
+          <Document
+            file={file}
+            onLoadSuccess={onDocumentLoadSuccess}
+            loading={<Spinner size="medium" />}
+            error={
+              <div className="text-center p-12 text-red-500">{FailLoadPdf}</div>
+            }
+          >
+            <Page
+              pageNumber={pageNumber}
+              className="shadow-lg"
+              width={pageWidth}
+              loading={<Spinner size="small" />}
+              renderTextLayer={true}
+              renderAnnotationLayer={true}
+            />
+          </Document>
+        </div>
       </div>
 
       {numPages && numPages > 1 && (
@@ -100,7 +119,6 @@ export const PDFViewerClient = ({
             onClick={() => setPageNumber((p) => p - 1)}
           >
             <ChevronLeft className="w-4 h-4" />
-            {/* {Previous} */}
           </Button>
           <span className="text-sm">
             {PageFirst} {pageNumber} {PageSecond} {numPages}
@@ -112,7 +130,6 @@ export const PDFViewerClient = ({
             onClick={() => setPageNumber((p) => p + 1)}
           >
             <ChevronRight className="w-4 h-4" />
-            {/* {Next} */}
           </Button>
         </div>
       )}
