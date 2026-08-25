@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -32,7 +32,8 @@ export const PDFViewerClient = ({
   const [pageNumber, setPageNumber] = useState(1);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const [pageWidth, setPageWidth] = useState<number>(800); // Default width
+  const [pageWidth, setPageWidth] = useState(800);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -63,10 +64,10 @@ export const PDFViewerClient = ({
 
   useEffect(() => {
     const updateWidth = () => {
-      const container = document.querySelector(".pdf-container");
-      if (container) {
-        const containerWidth = container.clientWidth;
-        const newWidth = Math.min(Math.max(containerWidth - 40, 300), 800);
+      if (containerRef.current) {
+        const containerWidth = containerRef.current.clientWidth;
+        // Пакідаем больш месца для padding
+        const newWidth = Math.min(Math.max(containerWidth - 60, 300), 800);
         setPageWidth(newWidth);
       }
     };
@@ -88,8 +89,12 @@ export const PDFViewerClient = ({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="pdf-container border rounded-lg overflow-auto h-150 w-full bg-gray-50 flex items-center justify-center">
-        <div className="flex items-center justify-center w-full h-full">
+      <div
+        ref={containerRef}
+        className="border rounded-lg overflow-auto h-[600px] w-full bg-gray-50"
+      >
+        {/* Дадаем padding зверху і знізу для прадухілення абрэзкі */}
+        <div className="flex items-center justify-center min-h-full py-8 px-4">
           <Document
             file={file}
             onLoadSuccess={onDocumentLoadSuccess}
