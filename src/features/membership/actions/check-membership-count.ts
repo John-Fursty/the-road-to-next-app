@@ -1,14 +1,11 @@
 "use server";
 
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { prisma } from "@/lib/prisma";
 
-export const checkMembershipCount = async () => {
-  const { user } = await getAuthOrRedirect();
-
+export const checkMembershipCount = async (userId: string) => {
   const count = await prisma.membership.count({
     where: {
-      userId: user.id,
+      userId,
     },
   });
 

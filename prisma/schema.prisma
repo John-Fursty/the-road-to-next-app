@@ -71,6 +71,7 @@ model Membership {
 enum MembershipRole {
   MEMBER
   ADMIN
+  HEADADMIN
 }
 
 model User {
@@ -162,6 +163,7 @@ model Attachment {
   ticketId String?
   comment Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
   commentId String?
+  fileType String?
 
   @@index([ticketId])
   @@index([commentId])

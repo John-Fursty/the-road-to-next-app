@@ -5,7 +5,7 @@ import {
   LucideSquareArrowOutUpRight,
 } from "lucide-react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -14,11 +14,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { TICKET_ICONS } from "@/features/constants";
 import { ticketEditPath, ticketPath } from "@/paths";
 import { TicketWithMetadata } from "../types";
 import { TicketMoreMenu } from "./ticket-more-menu";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketItemProps = {
   ticket: TicketWithMetadata;
@@ -35,11 +35,12 @@ const TicketItem = async ({
   referencedTickets,
   comments,
 }: TicketItemProps) => {
-  const t = useTranslations("Components.Ticket");
-  const t2 = useTranslations("ConfirmDialog");
+  const t = await getTranslations("Components.Ticket");
+  const t2 = await getTranslations("ConfirmDialog");
   const { activeOrganization } = await getAuthOrRedirect();
   const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const detailButton = (
     <Button variant="outline" size="icon" asChild>

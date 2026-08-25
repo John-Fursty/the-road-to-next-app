@@ -11,7 +11,7 @@
   },
 
   "TicketBounty": {
-    "Logo": "Сайт настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны"
+    "Logo": "Сайт настаўніцы інфарматыкі Рыбачонак Наталлі Віктараўны"
   },
 
   "Pagination": {
@@ -35,9 +35,10 @@
       "FourthSection": "Клас"
     }
   },
+
   "Profile": {
     "PasswordTitle": "Пароль",
-    "PasswordDescription": "Забяспечце бяспеку свайго уліковага запісу",
+    "PasswordDescription": "Забяспечце бяспеку свайго ўліковага запісу",
     "PasswordChangeTitle": "Змяніць пароль",
     "PasswordChangeDescription": "Увядзіце бягучы пароль",
     "ProfileLabel": "Профіль",
@@ -54,7 +55,7 @@
     "FirstTitle": "Удзельнікі",
     "SecondTitle": "Запрашэнні",
     "ThirdTitle": "Доступы",
-    "Organization": "Арганізацыя"
+    "Organization": "Клас"
   },
 
   "Pages": {
@@ -65,15 +66,15 @@
       },
       "Credentials": {
         "Title": "Доступы",
-        "Description": "Кіруйце API-ключамі вашай арганізацыі"
+        "Description": "Кіруйце ключамі доступу вашага класа"
       },
       "Invitations": {
         "Title": "Запрашэнні",
-        "Description": "Кіруйце запрашэннямі ўдзельнікаў арганізацыі"
+        "Description": "Кіруйце запрашэннямі ўдзельнікаў класа"
       },
       "Memberships": {
         "Title": "Удзельнікі",
-        "Description": "Кіруйце ўдзельнікамі вашай арганізацыі"
+        "Description": "Кіруйце ўдзельнікамі вашага класа"
       },
 
       "LinkLabel": "Стварыць клас",
@@ -98,7 +99,7 @@
         "buttonLabel": "Перайсці да матэрыялаў"
       },
       "Organization": {
-        "HeadingDescription": "Усе матэрыялы, якія адносяцца да нашай арганізацыі",
+        "HeadingDescription": "Усе матэрыялы, якія адносяцца да нашага класа",
         "CardTitle": "Стварыць матэрыял",
         "CardDescription": "Будзе створаны новы матэрыял"
       },
@@ -108,6 +109,11 @@
         "Title": "Стварыць матэрыял",
         "Description": "Будзе створаны новы матэрыял"
       }
+    },
+
+    "ReferencedTickets": {
+      "Title": "Звязаныя матэрыялы",
+      "Description": "Матэрыялы, на якія спасылаюцца ў каментарах"
     },
 
     "EmailInvitation": {
@@ -129,19 +135,19 @@
 
     "PasswordResetPage": {
       "Title": "Новы пароль",
-      "Description": "Увядзіце новы пароль для вашага уліковага запісу"
+      "Description": "Увядзіце новы пароль для вашага ўліковага запісу"
     },
 
     "SignIn": {
       "Title": "Уваход",
       "Description": "Увайдзіце ў свой уліковы запіс",
-      "FirstLink": "Яшчэ няма улікова запісу?",
+      "FirstLink": "Яшчэ няма ўліковага запісу?",
       "SecondLink": "Забылі пароль"
     },
 
     "SignUp": {
       "Title": "Рэгістрацыя",
-      "Description": "Стварыце уліковы запіс для пачатку працы",
+      "Description": "Стварыце ўліковы запіс для пачатку працы",
       "FirstLink": "Ужо ёсць уліковы запіс? Увайдзіце зараз."
     },
 
@@ -152,10 +158,10 @@
   },
 
   "OnBoarding": {
-    "Title": "Стварыць арганізацыю",
-    "Description": "Стварыце арганізацыю для пачатку працы",
+    "Title": "Стварыць клас",
+    "Description": "Стварыце клас для пачатку працы",
     "SelectActive": {
-      "Title": "Абярыце арганізацыю",
+      "Title": "Абярыце клас",
       "Description": "Абярыце клас для працы"
     }
   },
@@ -170,9 +176,9 @@
 
   "auth": {
     "errorInvalid": "Няправільны email або пароль",
-    "emailResend": "Пацверджанне email ад 'Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны'",
+    "emailResend": "Пацверджанне email ад 'Сайта настаўніцы інфарматыкі Рыбачонак Наталлі Віктараўны'",
     "invitationResendFirst": "Запрашэнне ў",
-    "invitationResendSecond": "ад 'Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны'"
+    "invitationResendSecond": "ад 'Сайта настаўніцы інфарматыкі Рыбачонак Наталлі Віктараўны'"
   },
 
   "Components": {
@@ -194,26 +200,26 @@
       "NoMoreComment": "Больш няма каментароў",
       "Label": "Каментар",
       "Placeholder": "Што ў вас на думцы",
-      "Tickets": "Матерыалы"
+      "Tickets": "Матэрыялы"
     },
     "Credential": {
       "ButtonCreate": "Стварыць ключ доступу",
-      "Description": "Стварыце новы API-ключ для вашай арганізацыі",
+      "Description": "Стварыце новы ключ доступу для вашага класа",
       "NameLabel": "Назва",
       "CancelLabel": "Адмена",
       "CreateButton": "Стварыць",
       "CreatedAt": "Створаны",
       "LastUsed": "Апошняе выкарыстанне",
-      "Placeholder": "Няма ключоў доступу для гэтай арганізацыі"
+      "Placeholder": "Няма ключоў доступу для гэтага класа"
     },
     "Invitation": {
       "ButtonCreate": "Запрасіць удзельніка",
-      "Description": "Запрасіце карыстальніка па email у вашу арганізацыю",
+      "Description": "Запрасіце карыстальніка па email у ваш клас",
       "Email": "Email",
       "Cancel": "Адмена",
       "InvitedAt": "Запрошаны",
       "InvitedBy": "Кім запрошаны",
-      "Placeholder": "Няма запрашэнняў для гэтай арганізацыі",
+      "Placeholder": "Няма запрашэнняў для гэтага класа",
       "ButtonSubmit": "Запрасіць"
     },
     "Memberships": {
@@ -224,24 +230,25 @@
       "Role": "Роля",
       "CanDeleteTicket": "Можа выдаляць матэрыялы",
       "Admin": "Адміністратар",
+      "HeadAdmin": "Галоўны адміністратар",
       "Member": "Удзельнік",
       "Roles": "Ролі",
       "ToastUpdating": "Абнаўленне ролі..."
     },
     "Organization": {
-      "Organization": "Арганізацыя",
+      "Organization": "Клас",
       "Name": "Назва",
       "JoinedAt": "Дата далучэння",
       "Members": "Удзельнікі",
       "MyRole": "Мая роля",
       "ActivateLabel": "Актываваць",
-      "SwitchLabel": "Змяніць"
+      "SwitchLabel": "Пераключыць"
     },
     "Ticket": {
       "NoTicketFound": "Матэрыялы не знойдзены",
       "FirstSortLabel": "Спачатку новыя",
       "SecondSortLabel": "Спачатку старыя",
-      "ThirdSortLabel": "Па ўзнагароджанні",
+      "ThirdSortLabel": "Па ўзнагародзе",
       "FourthSortLabel": "Па назве",
       "Delete": "Выдаліць",
       "ToastUpdating": "Абнаўленне статусу...",
@@ -276,7 +283,7 @@
   },
 
   "SendEmailPasswordReset": {
-    "subject": "Скід пароля ад Сайта настаўніка інфарматыкі Рыбачонак Наталлі Віктараўны"
+    "subject": "Скід пароля ад Сайта настаўніцы інфарматыкі Рыбачонак Наталлі Віктараўны"
   },
 
   "Cookies": {
@@ -301,7 +308,7 @@
     "ErrorDeleteCredential": "Ключ доступу не знойдзены",
     "ErrorInvitationToken": "Токен запрашэння адкліканы або несапраўдны",
     "SuccessInvitation": "Запрашэнне прынята",
-    "SuccessCreateInvitation": "Карыстальнік запрошаны ў арганізацыю",
+    "SuccessCreateInvitation": "Карыстальнік запрошаны ў клас",
     "ErrorCreateInvitation": "Карыстальнік ужо з'яўляецца ўдзельнікам гэтага класа",
     "SuccessDeleteInvitation": "Запрашэнне выдалена",
     "ErrorDeleteInvitation": "Запрашэнне не знойдзена",
@@ -314,17 +321,18 @@
     "SuccessChangePermission": "Дазволы абноўлены",
     "SuccessRolePermission": "Роля абноўлена",
     "ErrorDeleteOrganizationLast": "Вы не можаце выдаліць апошні клас",
-    "ErrorDeleteOrganizationNotMember": "Вы не з'яўляецеся ўдзельнікам гэтай арганізацыі",
-    "SuccessDeleteOrganization": "Арганізацыя выдалена",
-    "SuccessSwitchOrganization": "Актыўная арганізацыя зменена",
+    "ErrorDeleteOrganizationNotMember": "Вы не з'яўляецеся ўдзельнікам гэтага класа",
+    "SuccessDeleteOrganization": "Клас выдалены",
+    "SuccessSwitchOrganization": "Актыўны клас зменены",
     "ErrorIncorrectEmail": "Няправільны email",
     "ErrorIncorrectPassword": "Няправільны пароль",
     "SuccessPasswordResetLink": "Праверце вашу пошту для атрымання спасылкі для скіду",
     "ErrorVerificationToken": "Пратэрмінаваны або несапраўдны токен пацверджання",
     "SuccessResetPasword": "Пароль паспяхова скінуты",
     "PasswordDoNotMatch": "Паролі не супадаюць",
-    "SuccessProfileChange": "Ваша імя карыстальна было зменена",
-    "ErrorNotInvitation": "Для рэгістрацыі неабходна сапраўднае запрашэнне"
+    "SuccessProfileChange": "Ваша імя карыстальніка было зменена",
+    "ErrorNotInvitation": "Для рэгістрацыі неабходна сапраўднае запрашэнне",
+    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можаце змяніць сваю ролю, калі вы HeadAdmin. Вы можаце толькі пакінуць клас або выдаліць клас."
   },
 
   "Attachments": {
@@ -335,7 +343,17 @@
     "FirstSchemaError": "Максімальны памер файла",
     "SecondSchemaError": "Тып файла не падтрымліваецца",
     "FileRequiredError": "Файл абавязковы",
-    "IsRequired": "Абавязкова"
+    "IsRequired": "Абавязкова",
+    "ErrorLoadingPDF": "Памылка загрузкі PDF:",
+    "FailLoadPdf": "Не ўдалося загрузіць PDF. Паспрабуйце спампаваць файл замест прагляду.",
+    "Previous": "Папярэдняя",
+    "Next": "Наступная",
+    "PageFirst": "Старонка",
+    "PageSecond": "з"
+  },
+
+  "Error": {
+    "Label": "Нешта пайшло не так"
   },
 
   "ConfirmDialog": {
@@ -344,10 +362,10 @@
     "SubmitButton": "Пацвердзіць",
     "CancelButton": "Адмена",
     "ToastDeleting": "Выдаленне...",
-    "TitleForce": "⚠️ Выдаліць акаўнт",
-    "DescriptionForce": "Гэта ваша апошняя арганізацыя. Выхад прывядзе да беспаваротнага выдалення вашага акаўнта і ўсіх звязаных даных. Гэта дзеянне немагчыма адмяніць. Вы ўпэўнены, што жадаеце працягнуць?",
-    "ToastDeletingForce": "Выдаленне акаўнта...",
-    "SubmitButtonForce": "Так, выдаліць мой акаўнт"
+    "TitleForce": "⚠️ Выдаліць уліковы запіс",
+    "DescriptionForce": "Гэта апошні клас карыстальніка, таму гэта прывядзе да выдалення ўліковага запісу. Гэта дзеянне немагчыма адмяніць. Вы ўпэўнены, што жадаеце працягнуць?",
+    "ToastDeletingForce": "Выдаленне ўліковага запісу...",
+    "SubmitButtonForce": "Так, выдаліць мой уліковы запіс"
   },
 
   "FileInput": {

@@ -3,7 +3,6 @@ import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
-import { getAuth } from "@/features/auth/queries/get-auth";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
@@ -21,7 +20,8 @@ const TicketByOrganizationPage = async ({
 }: TicketByOrganizationPageProps) => {
   const auth = await getAuthOrRedirect();
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const t = await getTranslations("Sidebar");
   const t2 = await getTranslations("Pages.Ticket.Organization");

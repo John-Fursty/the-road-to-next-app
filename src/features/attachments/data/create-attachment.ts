@@ -5,12 +5,14 @@ type CreateAttachmentArgs = {
   name: string;
   entity: AttachmentEntity;
   entityId: string;
+  fileType?: string;
 };
 
 export const createAttachment = async ({
   name,
   entity,
   entityId,
+  fileType,
 }: CreateAttachmentArgs) => {
   return await prisma.attachment.create({
     data: {
@@ -18,6 +20,7 @@ export const createAttachment = async ({
       ...(entity === "TICKET" ? { ticketId: entityId } : {}),
       ...(entity === "COMMENT" ? { commentId: entityId } : {}),
       entity,
+      fileType,
     },
   });
 };

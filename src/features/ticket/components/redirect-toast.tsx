@@ -13,13 +13,14 @@ const RedirectToast = () => {
       const message = await getCookieByKey("toast");
 
       if (message) {
-        (toast.success(
+        toast.success(
           <div
             className="[&_a]:underline"
             dangerouslySetInnerHTML={{ __html: message }}
           />,
-        ),
-          deleteCookieByKey("toast"));
+        );
+
+        deleteCookieByKey("toast");
       }
     };
 

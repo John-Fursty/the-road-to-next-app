@@ -17,7 +17,8 @@ export const deleteComment = async (commentId: string) => {
 
   const { user, activeOrganization } = await getAuthOrRedirect();
   const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const comment = await prisma.comment.findUnique({
     where: {
@@ -38,7 +39,7 @@ export const deleteComment = async (commentId: string) => {
 
     await ticketService.disconnectReferencedTicketViaComment(comment);
   } catch (error) {
-    return fromErrorToAction("ERROR");
+    return fromErrorToAction(error);
   }
 
   revalidatePath(ticketPath(comment.ticketId));

@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
-import { useActioncFeedback } from "./form/hooks/use-action-feedback";
+import { useActionFeedback } from "./form/hooks/use-action-feedback";
 import { ActionState, EMPTY_ACTION_STATE } from "./form/utils/to-action-state";
 import {
   AlertDialog,
@@ -43,7 +43,6 @@ const useConfirmDialog = ({
   submitButton,
   action,
   trigger,
-  onSuccess,
 }: UseConfirmDialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -73,16 +72,18 @@ const useConfirmDialog = ({
         toast.dismiss(toastRef.current);
       }
     };
-  }, [isPending]);
+  }, [isPending, toastDeleting]); // Added toastDeleting
 
-  useActioncFeedback(actionState, {
+  useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
-      actionState.message && toast.success(actionState.message);
-
-      onSuccess?.(actionState);
+      if (actionState.message) {
+        toast.success(actionState.message);
+      }
     },
     onError: ({ actionState }) => {
-      actionState.message && toast.error(actionState.message);
+      if (actionState.message) {
+        toast.error(actionState.message);
+      }
     },
   });
 

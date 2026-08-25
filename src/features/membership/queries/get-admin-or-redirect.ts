@@ -15,7 +15,11 @@ export const getAdminOrRedirect = async (organizationId: string) => {
     redirect(signInPath());
   }
 
-  if (membership.membershipRole !== "ADMIN") {
+  const isAdmin =
+    membership.membershipRole == "ADMIN" ||
+    membership.membershipRole == "HEADADMIN";
+
+  if (!isAdmin) {
     redirect(signInPath());
   }
 

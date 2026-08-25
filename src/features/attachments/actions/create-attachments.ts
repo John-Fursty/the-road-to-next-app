@@ -26,13 +26,14 @@ export const createAttachments = async (
   formData: FormData,
 ) => {
   const t = await getTranslations("ActionState");
+  const t2 = await getTranslations("Attachments");
 
   const { user } = await getAuthOrRedirect();
 
   const createAttachmentsSchema = z.object({
-    files: filesSchema(t).refine(
+    files: filesSchema(t2).refine(
       (files) => files.length !== 0,
-      t("FileRequiredError"),
+      t2("FileRequiredError"),
     ),
   });
 
@@ -51,7 +52,7 @@ export const createAttachments = async (
 
   try {
     const { files } = createAttachmentsSchema.parse({
-      files: formData.getAll("files"),
+      files: formData.getAll("files") as File[],
     });
 
     await attachmentService.createAttachments({

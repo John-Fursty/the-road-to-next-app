@@ -53,7 +53,7 @@
     "FirstTitle": "Участники",
     "SecondTitle": "Приглашения",
     "ThirdTitle": "Доступы",
-    "Organization": "Организация"
+    "Organization": "Класс"
   },
 
   "Pages": {
@@ -64,15 +64,15 @@
       },
       "Credentials": {
         "Title": "Доступы",
-        "Description": "Управляйте API-ключами вашей организации"
+        "Description": "Управляйте ключами доступа вашего класса"
       },
       "Invitations": {
         "Title": "Приглашения",
-        "Description": "Управляйте приглашениями участников организации"
+        "Description": "Управляйте приглашениями участников класса"
       },
       "Memberships": {
         "Title": "Участники",
-        "Description": "Управляйте участниками вашей организации"
+        "Description": "Управляйте участниками вашего класса"
       },
 
       "LinkLabel": "Создать класс",
@@ -97,7 +97,7 @@
         "buttonLabel": "Перейти к материалам"
       },
       "Organization": {
-        "HeadingDescription": "Все материалы, относящиеся к нашей организации",
+        "HeadingDescription": "Все материалы, относящиеся к нашему классу",
         "CardTitle": "Создать материал",
         "CardDescription": "Будет создан новый материал"
       },
@@ -107,6 +107,11 @@
         "Title": "Создать материал",
         "Description": "Будет создан новый материал"
       }
+    },
+
+    "ReferencedTickets": {
+      "Title": "Связанные материалы",
+      "Description": "Материалы, на которые ссылаются в комментариях"
     },
 
     "EmailInvitation": {
@@ -151,10 +156,10 @@
   },
 
   "OnBoarding": {
-    "Title": "Создать организацию",
-    "Description": "Создайте организацию для начала работы",
+    "Title": "Создать класс",
+    "Description": "Создайте класс для начала работы",
     "SelectActive": {
-      "Title": "Выберите организацию",
+      "Title": "Выберите класс",
       "Description": "Выберите класс для работы"
     }
   },
@@ -197,22 +202,22 @@
     },
     "Credential": {
       "ButtonCreate": "Создать ключ доступа",
-      "Description": "Создайте новый API-ключ для вашей организации",
+      "Description": "Создайте новый ключ доступа для вашего класса",
       "NameLabel": "Название",
       "CancelLabel": "Отмена",
       "CreateButton": "Создать",
       "CreatedAt": "Создан",
       "LastUsed": "Последнее использование",
-      "Placeholder": "Нет ключей доступа для этой организации"
+      "Placeholder": "Нет ключей доступа для этого класса"
     },
     "Invitation": {
       "ButtonCreate": "Пригласить участника",
-      "Description": "Пригласите пользователя по email в вашу организацию",
+      "Description": "Пригласите пользователя по email в ваш класс",
       "Email": "Email",
       "Cancel": "Отмена",
       "InvitedAt": "Приглашён",
       "InvitedBy": "Кем приглашён",
-      "Placeholder": "Нет приглашений для этой организации",
+      "Placeholder": "Нет приглашений для этого класса",
       "ButtonSubmit": "Пригласить"
     },
     "Memberships": {
@@ -223,12 +228,13 @@
       "Role": "Роль",
       "CanDeleteTicket": "Может удалять материалы",
       "Admin": "Администратор",
+      "HeadAdmin": "Главный администратор",
       "Member": "Участник",
       "Roles": "Роли",
       "ToastUpdating": "Обновление роли..."
     },
     "Organization": {
-      "Organization": "Организация",
+      "Organization": "Класс",
       "Name": "Название",
       "JoinedAt": "Дата присоединения",
       "Members": "Участники",
@@ -300,7 +306,7 @@
     "ErrorDeleteCredential": "Ключ доступа не найден",
     "ErrorInvitationToken": "Токен приглашения отозван или недействителен",
     "SuccessInvitation": "Приглашение принято",
-    "SuccessCreateInvitation": "Пользователь приглашён в организацию",
+    "SuccessCreateInvitation": "Пользователь приглашён в класс",
     "ErrorCreateInvitation": "Пользователь уже является участником этого класса",
     "SuccessDeleteInvitation": "Приглашение удалено",
     "ErrorDeleteInvitation": "Приглашение не найдено",
@@ -313,9 +319,9 @@
     "SuccessChangePermission": "Разрешения обновлены",
     "SuccessRolePermission": "Роль обновлена",
     "ErrorDeleteOrganizationLast": "Вы не можете удалить последний класс",
-    "ErrorDeleteOrganizationNotMember": "Вы не являетесь участником этой организации",
-    "SuccessDeleteOrganization": "Организация удалена",
-    "SuccessSwitchOrganization": "Активная организация изменена",
+    "ErrorDeleteOrganizationNotMember": "Вы не являетесь участником этого класса",
+    "SuccessDeleteOrganization": "Класс удалён",
+    "SuccessSwitchOrganization": "Активный класс изменён",
     "ErrorIncorrectEmail": "Неверный email",
     "ErrorIncorrectPassword": "Неверный пароль",
     "SuccessPasswordResetLink": "Проверьте вашу почту для получения ссылки для сброса",
@@ -323,7 +329,8 @@
     "SuccessResetPasword": "Пароль успешно сброшен",
     "PasswordDoNotMatch": "Пароли не совпадают",
     "SuccessProfileChange": "Ваше имя было изменено",
-    "ErrorNotInvitation": "Для регистрации необходимо действительное приглашение"
+    "ErrorNotInvitation": "Для регистрации необходимо действительное приглашение",
+    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можете изменить свою роль, если вы HeadAdmin. Вы можете только покинуть класс или удалить класс."
   },
 
   "Attachments": {
@@ -334,7 +341,17 @@
     "FirstSchemaError": "Максимальный размер файла",
     "SecondSchemaError": "Тип файла не поддерживается",
     "FileRequiredError": "Файл обязателен",
-    "IsRequired": "Обязательно"
+    "IsRequired": "Обязательно",
+    "ErrorLoadingPDF": "Ошибка загрузки PDF:",
+    "FailLoadPdf": "Не удалось загрузить PDF. Попробуйте скачать файл вместо просмотра.",
+    "Previous": "Предыдущая",
+    "Next": "Следующая",
+    "PageFirst": "Страница",
+    "PageSecond": "из"
+  },
+
+  "Error": {
+    "Label": "Что-то пошло не так"
   },
 
   "ConfirmDialog": {
@@ -344,7 +361,7 @@
     "CancelButton": "Отмена",
     "ToastDeleting": "Удаление...",
     "TitleForce": "⚠️ Удалить аккаунт",
-    "DescriptionForce": "Это ваша последняя организация. Выход приведёт к безвозвратному удалению вашего аккаунта и всех связанных данных. Это действие невозможно отменить. Вы уверены, что хотите продолжить?",
+    "DescriptionForce": "Это последний класс пользователя, так что это приведёт к удалению аккаунта. Это действие невозможно отменить. Вы уверены, что хотите продолжить?",
     "ToastDeletingForce": "Удаление аккаунта...",
     "SubmitButtonForce": "Да, удалить мой аккаунт"
   },

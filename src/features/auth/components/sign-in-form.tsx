@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { Form } from "@/components/form/form";
 import { FieldError } from "@/components/form/form-error";

@@ -19,7 +19,8 @@ export type InvitationsStatus = (typeof InvitationsStatus)[keyof typeof Invitati
 
 export const MembershipRole = {
   MEMBER: 'MEMBER',
-  ADMIN: 'ADMIN'
+  ADMIN: 'ADMIN',
+  HEADADMIN: 'HEADADMIN'
 } as const
 
 export type MembershipRole = (typeof MembershipRole)[keyof typeof MembershipRole]

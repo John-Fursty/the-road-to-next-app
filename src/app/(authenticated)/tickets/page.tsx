@@ -1,16 +1,15 @@
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SearchParams } from "nuqs/server";
 import { Suspense } from "react";
 import { CardCompact } from "@/components/card-compact";
 import { Heading } from "@/components/heading";
-import { getAuth } from "@/features/auth/queries/get-auth";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { Spinner } from "@/features/ticket/components/spinner";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { searchParamsCache } from "@/features/ticket/search-params";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { ticketsByOrganizationPath } from "@/paths";
-import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +24,8 @@ const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
   const { user, activeOrganization } = await getAuthOrRedirect();
 
   const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   if (!isAdmin) {
     redirect(ticketsByOrganizationPath());

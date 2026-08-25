@@ -8,11 +8,12 @@ export const usePaginatedComment = (
   paginatedComments: PaginatedData<CommentWithMetadata>,
 ) => {
   const queryKey = ["comments", ticketId];
+  const queryClient = useQueryClient();
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
     useInfiniteQuery({
       queryKey,
-      queryFn: ({ pageParam }) => getComments(ticketId, pageParam),
+      queryFn: ({ pageParam }) => getComments({ ticketId, cursor: pageParam }),
       initialPageParam: undefined as string | undefined,
       getNextPageParam: (lastPage) =>
         lastPage.metadata.hasNextPage ? lastPage.metadata.cursor : undefined,
@@ -29,16 +30,31 @@ export const usePaginatedComment = (
 
   const comments = data.pages.flatMap((page) => page.list);
 
-  const queryCient = useQueryClient();
+  const resetAndRefetch = async () => {
+    const freshData = await getComments({ ticketId, reset: true });
+    queryClient.setQueryData(queryKey, {
+      pages: [
+        {
+          list: freshData.list,
+          metadata: freshData.metadata,
+        },
+      ],
+      pageParams: [undefined],
+    });
+  };
+
+  const invalidate = () => queryClient.invalidateQueries({ queryKey });
 
   return {
     comments,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-    onCreateComment: () => queryCient.invalidateQueries({ queryKey }),
-    onDeleteComment: () => queryCient.invalidateQueries({ queryKey }),
-    onCreateAttachment: () => queryCient.invalidateQueries({ queryKey }),
-    onDeleteAttachment: () => queryCient.invalidateQueries({ queryKey }),
+    onCreateComment: invalidate,
+    onDeleteComment: invalidate,
+    onCreateAttachment: invalidate,
+    onDeleteAttachment: invalidate,
+    refetch,
+    resetAndRefetch,
   };
 };

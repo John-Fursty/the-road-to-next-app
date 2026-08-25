@@ -41,6 +41,8 @@ const Comments = ({
     onCreateComment,
     onDeleteComment,
     onDeleteAttachment,
+    resetAndRefetch,
+    refetch,
   } = usePaginatedComment(ticketId, paginatedComments);
 
   const { ref, inView } = useInView();
@@ -51,6 +53,12 @@ const Comments = ({
     }
   }, [fetchNextPage, hasNextPage, inView, isFetchingNextPage]);
 
+  const handleDelete = async () => {
+    console.log("Удаление начато");
+    await resetAndRefetch();
+    console.log("resetAndRefetch завершён");
+  };
+
   return (
     <>
       {canCreateComment ? (
@@ -60,7 +68,7 @@ const Comments = ({
           content={
             <CommentCreateForm
               ticketId={ticketId}
-              onCreateComment={onCreateComment}
+              onCreateComment={resetAndRefetch}
               placeholder={Placeholder}
               label={Label}
             />
@@ -70,8 +78,10 @@ const Comments = ({
       <div className="flex flex-col gap-y-2 ml-8">
         <CommentList
           comments={comments}
-          onDeleteComment={onDeleteComment}
-          onDeleteAttachment={onDeleteAttachment}
+          onDeleteComment={handleDelete}
+          onDeleteAttachment={async () => {
+            await resetAndRefetch();
+          }}
           isAdmin={isAdmin}
         />
 

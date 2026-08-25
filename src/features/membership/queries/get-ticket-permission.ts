@@ -1,6 +1,5 @@
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { prisma } from "@/lib/prisma";
-import { membershipsPath } from "@/paths";
 
 export const getTicketPermission = async (organizationId?: string) => {
   const { user } = await getAuth();

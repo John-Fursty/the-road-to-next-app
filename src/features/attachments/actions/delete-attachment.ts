@@ -16,7 +16,8 @@ export const deleteAttachment = async (id: string) => {
   const t = await getTranslations("ActionState");
   const { user, activeOrganization } = await getAuthOrRedirect();
   const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const attachment = await attachmentData.getAttachment(id);
 

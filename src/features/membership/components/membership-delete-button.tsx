@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { signInPath } from "@/paths";
 import { checkMembershipCount } from "../actions/check-membership-count";
 import { deleteMembership } from "../actions/delete-membership";
+import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
 
 type MembershipDeleteButtonProps = {
   userId: string;
@@ -28,9 +29,7 @@ const MembershipDeleteButton = ({
   organizationId,
   title,
   description,
-  toastDeleting,
   cancelButton,
-  submitButton,
   titleForce,
   descriptionForce,
   toastDeletingForce,
@@ -41,9 +40,11 @@ const MembershipDeleteButton = ({
 
   useEffect(() => {
     const getCount = async () => {
-      const count = await checkMembershipCount();
+      const count = await checkMembershipCount(userId);
+
       setMembershipCount(count);
     };
+
     getCount();
   }, []);
 

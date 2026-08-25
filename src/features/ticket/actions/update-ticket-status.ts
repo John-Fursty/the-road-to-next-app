@@ -17,7 +17,8 @@ const updateTicketStatus = async (id: string, status: TicketStatus) => {
 
   const { user, activeOrganization } = await getAuthOrRedirect();
   const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   try {
     const ticket = await prisma.ticket.findUnique({

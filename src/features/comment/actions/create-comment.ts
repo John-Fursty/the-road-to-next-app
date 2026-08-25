@@ -74,5 +74,6 @@ export const createComment = async (
   return toActionState("SUCCESS", t2("SuccessCreateComment"), undefined, {
     ...comment,
     isOwner: true,
+    // shouldReset: true,
   });
 };

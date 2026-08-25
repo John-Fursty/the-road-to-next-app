@@ -39,17 +39,18 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
       </TableHeader>
       <TableBody>
         {memberships.map((membership) => {
-          const membershipMoreMenu = (
-            <MembershipMoreMenu
-              userId={membership.userId}
-              organizationId={membership.organizationId}
-              membershipRole={membership.membershipRole}
-              toastUpdating={t("ToastUpdating")}
-              roles={t("Roles")}
-              admin={t("Admin")}
-              member={t("Member")}
-            />
-          );
+          const membershipMoreMenu =
+            membership.membershipRole == "HEADADMIN" ? null : (
+              <MembershipMoreMenu
+                userId={membership.userId}
+                organizationId={membership.organizationId}
+                membershipRole={membership.membershipRole}
+                toastUpdating={t("ToastUpdating")}
+                roles={t("Roles")}
+                admin={t("Admin")}
+                member={t("Member")}
+              />
+            );
 
           const deleteButton = (
             <MembershipDeleteButton
@@ -91,7 +92,9 @@ const MembershipsList = async ({ organizationId }: MembershipsListProps) => {
               <TableCell>
                 {membership.membershipRole == "ADMIN"
                   ? t("Admin")
-                  : t("Member")}
+                  : membership.membershipRole == "HEADADMIN"
+                    ? t("HeadAdmin")
+                    : t("Member")}
               </TableCell>
               <TableCell>
                 <PermissionToggle

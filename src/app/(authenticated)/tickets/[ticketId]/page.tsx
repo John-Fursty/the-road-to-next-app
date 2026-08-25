@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Separator } from "@/components/ui/separator";
 import { Attachments } from "@/features/attachments/components/attachments";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { Comments } from "@/features/comment/components/comments/comments";
 import { getComments } from "@/features/comment/queries/get-comments";
 import { isCommentToOrganization } from "@/features/ticket/actions/is-comment-to-organization";
@@ -10,7 +11,6 @@ import { ReferencedTickets } from "@/features/ticket/components/referenced-ticke
 import { TicketItem } from "@/features/ticket/components/ticket-item";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 import { homePath } from "@/paths";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketPageProps = {
   params: Promise<{ ticketId: string }>;
@@ -20,15 +20,17 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   const t = await getTranslations("Components.Comments");
 
   const auth = await getAuthOrRedirect();
+
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const { ticketId } = await params;
 
   const canCreateComment = await isCommentToOrganization(ticketId);
 
   const ticketPromise = getTicket(ticketId);
-  const commentsPromise = getComments(ticketId);
+  const commentsPromise = getComments({ ticketId });
 
   const [ticket, paginatedComments] = await Promise.all([
     ticketPromise,

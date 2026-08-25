@@ -1,12 +1,11 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { toActionState } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
 import { prisma } from "@/lib/prisma";
-import { signInPath } from "@/paths";
+import { membershipsPath, signInPath } from "@/paths";
 import { getMemberships } from "../queries/get-memberships";
 
 export const deleteMembership = async ({
@@ -20,9 +19,11 @@ export const deleteMembership = async ({
 
   const { user } = await getAuthOrRedirect();
 
-  const organizations = await getOrganizationsByUser();
+  const organizations = await getOrganizationsByUser(userId);
 
   const membershipsCount = organizations.length;
+
+  console.log(organizationId);
 
   const memberships = await getMemberships(organizationId);
 
@@ -47,10 +48,15 @@ export const deleteMembership = async ({
   // Check if user is deleting last admin
 
   const adminMemberships = (memberships ?? []).filter(
-    (membership) => membership.membershipRole === "ADMIN",
+    (membership) =>
+      membership.membershipRole === "ADMIN" ||
+      membership.membershipRole === "HEADADMIN",
   );
 
-  const removesAdmin = targetMembership.membershipRole === "ADMIN";
+  const removesAdmin =
+    targetMembership.membershipRole === "ADMIN" ||
+    targetMembership.membershipRole === "HEADADMIN";
+
   const isLastAdmin = adminMemberships.length <= 1;
 
   if (removesAdmin && isLastAdmin) {
@@ -64,7 +70,9 @@ export const deleteMembership = async ({
   );
 
   const isMyself = user.id === userId;
-  const isAdmin = myMembership?.membershipRole === "ADMIN";
+  const isAdmin =
+    myMembership?.membershipRole === "ADMIN" ||
+    myMembership?.membershipRole === "HEADADMIN";
 
   if (!isAdmin && !isMyself) {
     return toActionState("ERROR", t("ErrorDeleteMembershipNotAdmin"));
@@ -73,11 +81,14 @@ export const deleteMembership = async ({
   if (membershipsCount == 1) {
     await prisma.user.delete({
       where: {
-        id: user.id,
+        id: userId,
       },
     });
 
-    redirect(signInPath());
+    return toActionState(
+      "SUCCESS",
+      isMyself ? t("SuccessDeleteMembership") : t("SuccessLeaveOrganization"),
+    );
   }
 
   // Okay: Everything checked ...
@@ -90,6 +101,8 @@ export const deleteMembership = async ({
       },
     },
   });
+
+  // revalidatePath(membershipsPath(organizationId));
 
   return toActionState(
     "SUCCESS",

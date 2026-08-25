@@ -37,7 +37,10 @@ const CommentDeleteButton = ({
         )}
       </Button>
     ),
-    onSuccess: () => onDeleteComment?.(commentId),
+    onSuccess: () => {
+      console.log("DEEEEEEEEEEEEEEEEEEEELTED");
+      onDeleteComment?.(commentId);
+    },
     title,
     description,
     toastDeleting,

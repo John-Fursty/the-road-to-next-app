@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CardCompact } from "@/components/card-compact";
 import { ticketPath } from "@/paths";
 import { getReferencedTickets } from "../queries/get-referenced-tickets";
+import { getTranslations } from "next-intl/server";
 
 type ReferencedTicketsProps = {
   ticketId: string;
@@ -10,13 +11,14 @@ type ReferencedTicketsProps = {
 
 const ReferencedTickets = async ({ ticketId }: ReferencedTicketsProps) => {
   const referencedTickets = await getReferencedTickets(ticketId);
+  const t = await getTranslations("Pages.ReferencedTickets");
 
   if (!referencedTickets.length) return null;
 
   return (
     <CardCompact
-      title="Referenced Tickets"
-      description="Tickets that have been referenced in comments"
+      title={t("Title")}
+      description={t("Description")}
       content={
         <div className="mx-2 mb-4">
           {referencedTickets.map((referencedTickets) => (

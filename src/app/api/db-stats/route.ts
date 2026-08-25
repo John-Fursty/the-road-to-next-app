@@ -1,7 +1,20 @@
 import { prisma } from "@/lib/prisma";
 
+interface PrismaEngine {
+  _engine?: {
+    adapter?: {
+      pool?: {
+        totalCount: number;
+        idleCount: number;
+        waitingCount: number;
+      };
+    };
+  };
+}
+
 export async function GET() {
-  const pool = (prisma as any)._engine?.adapter?.pool;
+  const prismaWithEngine = prisma as unknown as PrismaEngine;
+  const pool = prismaWithEngine._engine?.adapter?.pool;
 
   return Response.json({
     totalConnections: pool?.totalCount || 0,

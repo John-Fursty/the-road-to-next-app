@@ -3,6 +3,8 @@ export const ACCEPTED = [
   "image/jpeg",
   "image/pdf",
   "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/msword",
 ];
 
-export const MAX_SIZE = 4;
+export const MAX_SIZE = 20;

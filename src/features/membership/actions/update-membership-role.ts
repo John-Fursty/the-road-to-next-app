@@ -37,11 +37,19 @@ export const updateMembershipRole = async ({
   // Check if last admin
 
   const adminMemberships = (memberships ?? []).filter(
-    (membership) => membership.membershipRole === "ADMIN",
+    (membership) =>
+      membership.membershipRole === "ADMIN" ||
+      membership.membershipRole === "HEADADMIN",
   );
 
   const removesAdmin = targetMembership.membershipRole === "ADMIN";
+  const removesHeadAdmin = targetMembership.membershipRole === "HEADADMIN";
+
   const isLastAdmin = adminMemberships.length <= 1;
+
+  if (removesHeadAdmin) {
+    return toActionState("ERROR", t("ErrorUpdateMembershipDeleteHeadAdmin"));
+  }
 
   if (removesAdmin && isLastAdmin) {
     return toActionState("ERROR", t("ErrorDeleteOrganizationLast"));

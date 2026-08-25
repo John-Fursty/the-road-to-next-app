@@ -199,7 +199,8 @@ export const AttachmentScalarFieldEnum = {
   name: 'name',
   entity: 'entity',
   ticketId: 'ticketId',
-  commentId: 'commentId'
+  commentId: 'commentId',
+  fileType: 'fileType'
 } as const
 
 export type AttachmentScalarFieldEnum = (typeof AttachmentScalarFieldEnum)[keyof typeof AttachmentScalarFieldEnum]

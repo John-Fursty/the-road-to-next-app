@@ -80,7 +80,7 @@ const seed = async () => {
         userId: dbUsers[0].id,
         organizationId: dbOrganization.id,
         isActive: true,
-        membershipRole: "ADMIN",
+        membershipRole: "HEADADMIN",
       },
       {
         userId: dbUsers[1].id,

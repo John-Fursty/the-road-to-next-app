@@ -36,6 +36,10 @@ export const togglePermission = async ({
     return toActionState("ERROR", t("ErrorDeleteMembershipNotFound"));
   }
 
+  // if (userId == user.id) {
+  //   return toActionState("ERROR", "Cant secede");
+  // }
+
   await prisma.membership.update({
     where,
     data: {

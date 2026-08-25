@@ -28,8 +28,11 @@ export const createOrganization = async (
   const t2 = await getTranslations("Components.Organization");
 
   const { user, activeOrganization } = await getAuthOrRedirect();
+  const isAdmin =
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
-  if (activeOrganization?.membershipByUser.membershipRole !== "ADMIN") {
+  if (!isAdmin) {
     redirect(signInPath());
   }
 
@@ -48,7 +51,7 @@ export const createOrganization = async (
             create: {
               userId: user.id,
               isActive: true,
-              membershipRole: "ADMIN",
+              membershipRole: "HEADADMIN",
             },
           },
         },

@@ -1,7 +1,7 @@
 import { getRequestConfig } from "next-intl/server";
 import { getLocale } from "@/components/language/get-locale";
 
-export default getRequestConfig(async (requestLocale) => {
+export default getRequestConfig(async () => {
   const locale = await getLocale();
 
   return {

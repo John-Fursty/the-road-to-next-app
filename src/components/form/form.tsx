@@ -1,5 +1,5 @@
 import { toast, ToastT } from "sonner";
-import { useActioncFeedback } from "./hooks/use-action-feedback";
+import { useActionFeedback } from "./hooks/use-action-feedback";
 import { ActionState } from "./utils/to-action-state";
 
 type FormProps = {
@@ -19,7 +19,7 @@ const Form = ({
   onError,
   toastOptions,
 }: FormProps) => {
-  useActioncFeedback(actionState, {
+  useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
       if (actionState.message) {
         toast.success(actionState.message, toastOptions);

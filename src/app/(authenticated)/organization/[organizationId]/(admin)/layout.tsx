@@ -1,4 +1,3 @@
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 
 export default async function AuthenticatedLayout({

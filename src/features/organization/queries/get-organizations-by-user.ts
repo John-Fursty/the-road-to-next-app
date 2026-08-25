@@ -1,7 +1,7 @@
 import { getAuth } from "@/features/auth/queries/get-auth";
 import { prisma } from "@/lib/prisma";
 
-const getOrganizationsByUser = async () => {
+const getOrganizationsByUser = async (userId?: string) => {
   const { user } = await getAuth();
 
   // console.log("from getOrganizationsByUser", user);
@@ -14,7 +14,7 @@ const getOrganizationsByUser = async () => {
     where: {
       memberships: {
         some: {
-          userId: user.id,
+          userId: userId ? userId : user.id,
         },
       },
     },
@@ -26,7 +26,7 @@ const getOrganizationsByUser = async () => {
     include: {
       memberships: {
         where: {
-          userId: user.id,
+          userId: userId ? userId : user.id,
         },
       },
       _count: {

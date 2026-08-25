@@ -55,8 +55,9 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
         <TableBody>
           {organizations.map((organization) => {
             const isActive = organization.membershipByUser.isActive;
-            const isAmin =
-              organization.membershipByUser.membershipRole === "ADMIN";
+            const isAdmin =
+              organization.membershipByUser.membershipRole === "ADMIN" ||
+              organization.membershipByUser.membershipRole == "HEADADMIN";
 
             const switchButton = (
               <OrganizationSwitchButton
@@ -132,10 +133,10 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
             const buttons = (
               <>
                 {switchButton}
-                {limitedAccess ? null : isAmin ? detailButton : placeholer}
-                {limitedAccess ? null : isAmin ? editButton : placeholer}
+                {limitedAccess ? null : isAdmin ? detailButton : placeholer}
+                {limitedAccess ? null : isAdmin ? editButton : placeholer}
                 {limitedAccess ? null : leaveButton}
-                {limitedAccess ? null : isAmin ? deleteButton : placeholer}
+                {limitedAccess ? null : isAdmin ? deleteButton : placeholer}
               </>
             );
 

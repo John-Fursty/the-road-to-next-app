@@ -3,7 +3,6 @@ import { AttachmentEntity } from "@/generated/prisma/enums";
 import { s3 } from "@/lib/aws";
 import * as attachmentData from "../data";
 import * as attachmentSujectDTO from "../dto/attachment-subject-dto";
-import { AttachmentSubject } from "../types";
 import { generateS3Key } from "../utils/generate-s3-key";
 
 type createAttachmentsArgs = {
@@ -25,10 +24,15 @@ export const createAttachments = async ({
     for (const file of files) {
       const buffer = await Buffer.from(await file.arrayBuffer());
 
+      const fileType = file.name.split(".").pop()?.toLowerCase() || "";
+
+      console.log(fileType);
+
       const attachment = await attachmentData.createAttachment({
         name: file.name,
         entity,
         entityId,
+        fileType,
       });
 
       attachments.push(attachment);

@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CardCompact } from "@/components/card-compact";
 import { Separator } from "@/components/ui/separator";
+import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 import { getTicket } from "@/features/ticket/queries/get-ticket";
 import { homePath, ticketPath } from "@/paths";
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
 
 type TicketEditPageProps = {
   params: {
@@ -17,7 +17,8 @@ type TicketEditPageProps = {
 const ticketEditPage = async ({ params }: TicketEditPageProps) => {
   const auth = await getAuthOrRedirect();
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const resolvedParams = await params;
   const ticket = await getTicket(resolvedParams.ticketId);

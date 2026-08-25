@@ -1,17 +1,17 @@
 {
   "AccountDropdown": {
-    "Label": "My Account",
+    "Label": "My account",
     "Profile": "Profile",
     "Password": "Password",
     "ConfirmPassword": "Confirm password",
-    "SignOut": "Sign Out",
-    "SignUp": "Sign Up",
-    "SignIn": "Sign In",
+    "SignOut": "Sign out",
+    "SignUp": "Sign up",
+    "SignIn": "Sign in",
     "ResetPasswordLabel": "Reset password"
   },
 
   "TicketBounty": {
-    "Logo": "The website of Informatics teacher Natalia Viktorovna Rybachonak"
+    "Logo": "Website of computer science teacher Natalia Viktorovna Rybachyonok"
   },
 
   "Pagination": {
@@ -22,15 +22,15 @@
 
   "Sidebar": {
     "Admin": {
-      "FirstSection": "All material",
-      "SecondSection": "Material of class",
-      "ThirdSection": "My material",
+      "FirstSection": "All materials",
+      "SecondSection": "Class materials",
+      "ThirdSection": "My materials",
       "FourthSection": "Account",
-      "FifthSection": "My Classes"
+      "FifthSection": "My classes"
     },
     "Member": {
-      "FirstSection": "All material",
-      "SecondSection": "Material of class",
+      "FirstSection": "All materials",
+      "SecondSection": "Class materials",
       "ThirdSection": "Account",
       "FourthSection": "Class"
     }
@@ -39,40 +39,40 @@
     "PasswordTitle": "Password",
     "PasswordDescription": "Keep your account secure",
     "PasswordChangeTitle": "Change password",
-    "PasswordChangeDescription": "Enter your current passwort",
+    "PasswordChangeDescription": "Enter current password",
     "ProfileLabel": "Profile",
     "PasswordLabel": "Password",
     "PasswordSendLabel": "Send password",
     "PasswordDescriptionHeading": "All your profile information",
-    "ProfileChangeTitle": "Change your username",
-    "ProfileChangeDescription": "Enter your new username",
+    "ProfileChangeTitle": "Change username",
+    "ProfileChangeDescription": "Enter new username",
     "ProfilePlaceholder": "username",
     "ProfileSendLabel": "Change username"
   },
   "Credentials": {
-    "FirstTitle": "Memberships",
-    "SecondTitle": "Invitation",
-    "ThirdTitle": "Credentials",
-    "Organization": "Organization"
+    "FirstTitle": "Members",
+    "SecondTitle": "Invitations",
+    "ThirdTitle": "Access keys",
+    "Organization": "Class"
   },
 
   "Pages": {
     "Organization": {
       "Create": {
-        "Title": "Create classes",
+        "Title": "Create class",
         "Description": "Create a new class"
       },
       "Credentials": {
-        "Title": "Credentials",
-        "Description": "Manage your organization's API secrets"
+        "Title": "Access keys",
+        "Description": "Manage your class access keys"
       },
       "Invitations": {
         "Title": "Invitations",
-        "Description": "Manage members in organization's invitations"
+        "Description": "Manage class member invitations"
       },
       "Memberships": {
-        "Title": "Memberships",
-        "Description": "Manage members in your organization"
+        "Title": "Members",
+        "Description": "Manage your class members"
       },
 
       "LinkLabel": "Create class",
@@ -85,37 +85,42 @@
       "InProgress": "In progress",
       "Done": "Done",
       "Edit": {
-        "Title": "Edit Ticket",
-        "Description": "Edit an current ticket",
+        "Title": "Edit material",
+        "Description": "Edit current material",
         "BreadCrumbs": {
-          "FirstBreadCrumb": "Material",
-          "SecondBreadCrumb": "Edit"
+          "FirstBreadCrumb": "Materials",
+          "SecondBreadCrumb": "Editing"
         }
       },
       "NotFound": {
-        "Label": "Ticket not found!",
-        "buttonLabel": "Go to Material"
+        "Label": "Material not found!",
+        "buttonLabel": "Go to materials"
       },
       "Organization": {
-        "HeadingDescription": "All tickets related to our organization",
-        "CardTitle": "Create Ticket",
-        "CardDescription": "A new ticket will be created"
+        "HeadingDescription": "All materials related to our class",
+        "CardTitle": "Create material",
+        "CardDescription": "A new material will be created"
       },
       "Create": {
-        "HeadingTitle": "My Material",
-        "HeadingDescription": "All your tickets at one place",
-        "Title": "Create Ticket",
-        "Description": "A new ticket will be created"
+        "HeadingTitle": "My materials",
+        "HeadingDescription": "All your materials in one place",
+        "Title": "Create material",
+        "Description": "A new material will be created"
       }
     },
 
+    "ReferencedTickets": {
+      "Title": "Related materials",
+      "Description": "Materials referenced in comments"
+    },
+
     "EmailInvitation": {
-      "Title": "Invitation to Class",
+      "Title": "Class invitation",
       "Description": "Accept the invitation to join the class"
     },
 
     "EmailVerification": {
-      "Title": "Verify Email",
+      "Title": "Email verification",
       "Description": "Please verify your email to continue"
     },
 
@@ -127,121 +132,122 @@
     },
 
     "PasswordResetPage": {
-      "Title": "New Password",
+      "Title": "New password",
       "Description": "Enter a new password for your account"
     },
 
     "SignIn": {
-      "Title": "Sign In",
+      "Title": "Sign in",
       "Description": "Sign in to your account",
-      "FirstLink": "No account yet?",
-      "SecondLink": "Forgot Password"
+      "FirstLink": "Don't have an account?",
+      "SecondLink": "Forgot password"
     },
 
     "SignUp": {
-      "Title": "Sign Up",
-      "Description": "Create account to get started",
-      "FirstLink": "Have an account? Sign In now."
+      "Title": "Sign up",
+      "Description": "Create an account to get started",
+      "FirstLink": "Already have an account? Sign in now."
     },
 
     "Home": {
-      "Title": "All Material",
-      "Description": "Material by everyone at one place"
+      "Title": "All materials",
+      "Description": "Materials from everyone in one place"
     }
   },
 
   "OnBoarding": {
-    "Title": "Create Organization",
-    "Description": "Create an organization to get started",
+    "Title": "Create class",
+    "Description": "Create a class to get started",
     "SelectActive": {
-      "Title": "Select organization",
-      "Description": "Pick one class to work with"
+      "Title": "Select class",
+      "Description": "Select a class to work with"
     }
   },
 
   "Email": {
     "errorToSend": "Failed to send verification email",
-    "successToSend": "Verification email has been sent",
+    "successToSend": "Verification email sent",
     "errorVerified": "Invalid or expired code",
     "sucessVerified": "Email verified",
-    "errorResend": "You can only resend the verification email once every minute"
+    "errorResend": "You can resend the verification email no more than once per minute"
   },
 
   "auth": {
-    "errorInvalid": "Incorrect email or password",
-    "emailResend": "Email verification from 'The website of Informatics teacher Natalia Viktorovna Rybachonak'",
+    "errorInvalid": "Invalid email or password",
+    "emailResend": "Email verification from 'Website of computer science teacher Natalia Viktorovna Rybachyonok'",
     "invitationResendFirst": "Invitation to",
-    "invitationResendSecond": "from 'The website of Informatics teacher Natalia Viktorovna Rybachonak'"
+    "invitationResendSecond": "from 'Website of computer science teacher Natalia Viktorovna Rybachyonok'"
   },
 
   "Components": {
     "SubmitForEmail": "Verify email",
-    "SubmitForResendEmail": "Resend email",
+    "SubmitForResendEmail": "Resend",
     "Email": "Email",
     "Password": "Password",
     "Username": "Username",
-    "ConfirmPassword": "Confirm Password",
-    "SignIn": "Sign In",
-    "SignUp": "Sign Up",
+    "ConfirmPassword": "Confirm password",
+    "SignIn": "Sign in",
+    "SignUp": "Sign up",
     "Accept": "Accept",
     "Created": "created",
     "Create": "Create",
     "Delete": "Delete",
     "Comments": {
-      "Title": "Create Comment",
+      "Title": "Create comment",
       "Description": "A new comment will be created",
       "NoMoreComment": "No more comments",
       "Label": "Comment",
       "Placeholder": "What's on your mind",
-      "Tickets": "Материалы"
+      "Tickets": "Materials"
     },
     "Credential": {
-      "ButtonCreate": "Create Credential",
-      "Description": "Create a new API secret api for your organization",
+      "ButtonCreate": "Create access key",
+      "Description": "Create a new access key for your class",
       "NameLabel": "Name",
       "CancelLabel": "Cancel",
       "CreateButton": "Create",
-      "CreatedAt": "Created At",
-      "LastUsed": "Last Used",
-      "Placeholder": "No credentials for this organization"
+      "CreatedAt": "Created",
+      "LastUsed": "Last used",
+      "Placeholder": "No access keys for this class"
     },
     "Invitation": {
-      "ButtonCreate": "Invite Member",
-      "Description": "Invite a user by email to your organization",
+      "ButtonCreate": "Invite member",
+      "Description": "Invite a user by email to your class",
       "Email": "Email",
       "Cancel": "Cancel",
-      "InvitedAt": "Invited At",
-      "InvitedBy": "Invited By",
-      "Placeholder": "No invitations for this organization",
+      "InvitedAt": "Invited",
+      "InvitedBy": "Invited by",
+      "Placeholder": "No invitations for this class",
       "ButtonSubmit": "Invite"
     },
     "Memberships": {
       "Username": "Username",
       "Email": "Email",
-      "JoinedAt": "JoinedAt",
-      "VerifiedEmail": "Verified Email",
+      "JoinedAt": "Joined at",
+      "VerifiedEmail": "Email verified",
       "Role": "Role",
-      "CanDeleteTicket": "Can Delete Ticket",
-      "Admin": "Admin",
+      "CanDeleteTicket": "Can delete materials",
+      "Admin": "Administrator",
+      "HeadAdmin": "Head administrator",
       "Member": "Member",
       "Roles": "Roles",
       "ToastUpdating": "Updating role..."
     },
     "Organization": {
-      "Organization": "Organization",
+      "Organization": "Class",
       "Name": "Name",
-      "JoinedAt": "JoinedAt",
+      "JoinedAt": "Joined at",
       "Members": "Members",
-      "MyRole": "My Role",
+      "MyRole": "My role",
       "ActivateLabel": "Activate",
       "SwitchLabel": "Switch"
     },
     "Ticket": {
-      "NoTicketFound": "No tickets found",
-      "FirstSortLabel": "Newest",
-      "SecondSortLabel": "Oldest",
-      "ThirdSortLabel": "Bounty",
-      "FourthSortLabel": "Title",
+      "NoTicketFound": "No materials found",
+      "FirstSortLabel": "Newest first",
+      "SecondSortLabel": "Oldest first",
+      "ThirdSortLabel": "By reward",
+      "FourthSortLabel": "By title",
       "Delete": "Delete",
       "ToastUpdating": "Updating status...",
       "Title": "Title",
@@ -250,103 +256,114 @@
       "Edit": "Edit",
       "Create": "Create",
       "AuthorBy": "by",
-      "SearchTickets": "Search tickets..."
+      "SearchTickets": "Search materials..."
     }
   },
 
   "EmailVerification": {
     "FirstPartText": "Hello",
-    "SecondPartText": "please verify your email address by using the following code:"
+    "SecondPartText": "please verify your email address using the following code:"
   },
 
   "EmailInvitation": {
-    "FirstPartText": "Hello there",
-    "SecondPartText": "invited you to join",
+    "FirstPartText": "Hello",
+    "SecondPartText": "has invited you to join",
     "ThirdPartText": "Click the link below to accept the invitation.",
-    "ButtonLabel": "Accept Invitation",
-    "Title": "Invitation to Class",
-    "Description:": "Accept the invitation to join the class"
+    "ButtonLabel": "Accept invitation",
+    "Title": "Class invitation",
+    "Description": "Accept the invitation to join the class"
   },
 
   "EmailPasswordReset": {
     "FirstPartText": "Hello",
-    "SecondPartText": "you have requested to reset your password. Click the button below to reset your password.",
-    "ButtonLabel": "Reset Password"
+    "SecondPartText": "you requested a password reset. Click the button below to reset your password.",
+    "ButtonLabel": "Reset password"
   },
 
   "SendEmailPasswordReset": {
-    "subject": "Password Reset from The website of Informatics teacher Natalia Viktorovna Rybachonak"
+    "subject": "Password reset from Website of computer science teacher Natalia Viktorovna Rybachyonok"
   },
 
   "Cookies": {
-    "TicketDeleted": "Ticket deleted",
-    "TicketCreated": "Ticket created"
+    "TicketDeleted": "Material deleted",
+    "TicketCreated": "Material created"
   },
 
   "ActionState": {
     "SuccessStatusUpdated": "Status updated",
     "SuccessUpload": "Attachment(s) uploaded",
     "SuccessDeleted": "Attachment deleted",
-    "SuccessTicetCreated": "Ticket created",
-    "ErrorNotOwner": "Not the owner of this subject",
-    "ErrorNotFound": "Subject not found",
+    "SuccessTicetCreated": "Material created",
+    "ErrorNotOwner": "You are not the owner of this object",
+    "ErrorNotFound": "Object not found",
     "ErrorNotAuthorized": "Not authorized",
     "ErrorCreateComment": "Comment not created",
     "SuccessCreateComment": "Comment created",
     "SuccessDeleteComment": "Comment deleted",
     "ErrorDeleteComment": "Not authorized",
-    "SuccessCredential": "Copy the sercet, we will not show it again:",
-    "SuccessDeleteCredential": "Credential deleted",
-    "ErrorDeleteCredential": "Credential not found",
-    "ErrorInvitationToken": "Revoked or invalid verification token",
+    "SuccessCredential": "Copy the secret, we won't show it again:",
+    "SuccessDeleteCredential": "Access key deleted",
+    "ErrorDeleteCredential": "Access key not found",
+    "ErrorInvitationToken": "Invitation token revoked or invalid",
     "SuccessInvitation": "Invitation accepted",
-    "SuccessCreateInvitation": "User invited to organization",
-    "ErrorCreateInvitation": "User is already a member of this clas",
+    "SuccessCreateInvitation": "User invited to the class",
+    "ErrorCreateInvitation": "User is already a member of this class",
     "SuccessDeleteInvitation": "Invitation deleted",
     "ErrorDeleteInvitation": "Invitation not found",
-    "ErrorDeleteMembershipLastMember": "You can't delete the last membership of an class",
-    "ErrorDeleteMembershipNotFound": "Membership not found",
-    "ErrorDeleteMembershipLastAdmin": "You cannot delete the last admin of an class",
-    "ErrorDeleteMembershipNotAdmin": "You can only delete memberships as an admin",
-    "SuccessDeleteMembership": "The membership has been deleted",
-    "SuccessLeaveOrganization": "You have left the class",
-    "SuccessChangePermission": "Permission updated",
-    "SuccessRolePermission": "The role has been updated",
-    "ErrorDeleteOrganizationLast": "You cannot remove the last of an class",
-    "ErrorDeleteOrganizationNotMember": "Not a member of this organization",
-    "SuccessDeleteOrganization": "Organization deleted",
-    "SuccessSwitchOrganization": "Active organization has been switched",
+    "ErrorDeleteMembershipLastMember": "You cannot remove the last member of the class",
+    "ErrorDeleteMembershipNotFound": "Member not found",
+    "ErrorDeleteMembershipLastAdmin": "You cannot remove the last administrator of the class",
+    "ErrorDeleteMembershipNotAdmin": "You can only remove members as an administrator",
+    "SuccessDeleteMembership": "Member removed",
+    "SuccessLeaveOrganization": "You left the class",
+    "SuccessChangePermission": "Permissions updated",
+    "SuccessRolePermission": "Role updated",
+    "ErrorDeleteOrganizationLast": "You cannot delete the last class",
+    "ErrorDeleteOrganizationNotMember": "You are not a member of this class",
+    "SuccessDeleteOrganization": "Class deleted",
+    "SuccessSwitchOrganization": "Active class changed",
     "ErrorIncorrectEmail": "Incorrect email",
     "ErrorIncorrectPassword": "Incorrect password",
-    "SuccessPasswordResetLink": "Check your email for a reset link",
-    "ErrorVerificationToken": "Expires or invalid verification token",
-    "SuccessResetPasword": "Successfully reset password",
+    "SuccessPasswordResetLink": "Check your email for the reset link",
+    "ErrorVerificationToken": "Expired or invalid verification token",
+    "SuccessResetPasword": "Password successfully reset",
     "PasswordDoNotMatch": "Passwords do not match",
-    "SuccessProfileChange": "Your username was changed",
-    "ErrorNotInvitation": "You must have a valid invitation to sign up"
+    "SuccessProfileChange": "Your name has been changed",
+    "ErrorNotInvitation": "A valid invitation is required to register",
+    "ErrorUpdateMembershipDeleteHeadAdmin": "You cannot change your role if you are the HeadAdmin. You can only leave the class or delete the class."
   },
 
   "Attachments": {
-    "TitleUpload": "Upload File(s)",
+    "TitleUpload": "Upload file(s)",
     "DescriptionUpload": "Attach images or PDFs",
     "Title": "Attachments",
     "Description": "Attached images or PDFs",
-    "FirstSchemaError": "The maximum file size is",
-    "SecondSchemaError": "File type is not supported",
+    "FirstSchemaError": "Maximum file size",
+    "SecondSchemaError": "File type not supported",
     "FileRequiredError": "File is required",
-    "IsRequired": "Is required"
+    "IsRequired": "Required",
+    "ErrorLoadingPDF": "Error loading PDF:",
+    "FailLoadPdf": "Failed to load PDF. Try downloading the file instead of viewing.",
+    "Previous": "Previous",
+    "Next": "Next",
+    "PageFirst": "Page",
+    "PageSecond": "of"
+  },
+
+  "Error": {
+    "Label": "Something went wrong"
   },
 
   "ConfirmDialog": {
-    "Title": "Are you absolutely sure",
-    "Description": "This action cannot be undone. Make sure you understand the consequences",
+    "Title": "Are you absolutely sure?",
+    "Description": "This action cannot be undone. Please make sure you understand the consequences",
     "SubmitButton": "Confirm",
     "CancelButton": "Cancel",
     "ToastDeleting": "Deleting...",
-    "TitleForce": "⚠️ Delete Account",
-    "DescriptionForce": "This is your last organization. Leaving will permanently delete your account and all associated data. This action cannot be undone. Are you sure you want to proceed?",
+    "TitleForce": "⚠️ Delete account",
+    "DescriptionForce": "This is the user's last class, so this will delete the account. This action cannot be undone. Are you sure you want to continue?",
     "ToastDeletingForce": "Deleting account...",
-    "SubmitButtonForce": "Yes, Delete My Account"
+    "SubmitButtonForce": "Yes, delete my account"
   },
 
   "FileInput": {

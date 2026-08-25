@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { emailInvitationPath, passwordResetPath } from "@/paths";
+import { emailInvitationPath } from "@/paths";
 import { generateRandomToken, hashToken } from "@/utils/crypto";
 import { getBaseUrl } from "@/utils/url";
 

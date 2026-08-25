@@ -8,7 +8,6 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state";
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect";
-import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect";
 import { prisma } from "@/lib/prisma";
 
 const profileChangeScheme = z.object({
@@ -24,7 +23,8 @@ export const profileChange = async (
   const auth = await getAuthOrRedirect();
 
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   if (!isAdmin) {
     return toActionState("ERROR", t("ErrorNotAuthorized"));

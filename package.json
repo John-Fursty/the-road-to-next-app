@@ -28,6 +28,8 @@
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@react-email/ui": "^6.6.5",
+    "@react-pdf-viewer/core": "^3.12.0",
+    "@react-pdf-viewer/default-layout": "^3.12.0",
     "@remixicon/react": "^4.9.0",
     "@tanstack/react-query": "^5.101.1",
     "@vercel/analytics": "^2.0.1",
@@ -59,6 +61,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@react-pdf/renderer": "^4.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/big.js": "^6.2.2",
     "@types/node": "^20",
@@ -72,6 +75,7 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-email": "^6.6.5",
+    "react-pdf": "^10.4.1",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5"

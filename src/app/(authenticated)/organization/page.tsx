@@ -13,8 +13,10 @@ const OrganizationPage = async () => {
   const t = await getTranslations("Pages.Organization");
 
   const auth = await getAuthOrRedirect();
+
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">

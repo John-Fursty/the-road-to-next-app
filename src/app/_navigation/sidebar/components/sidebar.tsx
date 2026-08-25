@@ -14,7 +14,8 @@ const SideBar = async () => {
     const auth2 = await getAuthOrRedirect();
 
     const isAdmin =
-      auth2.activeOrganization?.membershipByUser.membershipRole == "ADMIN";
+      auth2.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+      auth2.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
     return <SidebarClient isAdmin={isAdmin} />;
   }

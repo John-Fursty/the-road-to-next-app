@@ -35,7 +35,7 @@ export const getAuth = cache(async () => {
         sessionCookie.attributes,
       );
     }
-  } catch (error) {
+  } catch {
     // do nothing if in RSC
   }
 

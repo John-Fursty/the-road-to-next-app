@@ -30,6 +30,7 @@ export type AttachmentMinAggregateOutputType = {
   entity: $Enums.AttachmentEntity | null
   ticketId: string | null
   commentId: string | null
+  fileType: string | null
 }
 
 export type AttachmentMaxAggregateOutputType = {
@@ -38,6 +39,7 @@ export type AttachmentMaxAggregateOutputType = {
   entity: $Enums.AttachmentEntity | null
   ticketId: string | null
   commentId: string | null
+  fileType: string | null
 }
 
 export type AttachmentCountAggregateOutputType = {
@@ -46,6 +48,7 @@ export type AttachmentCountAggregateOutputType = {
   entity: number
   ticketId: number
   commentId: number
+  fileType: number
   _all: number
 }
 
@@ -56,6 +59,7 @@ export type AttachmentMinAggregateInputType = {
   entity?: true
   ticketId?: true
   commentId?: true
+  fileType?: true
 }
 
 export type AttachmentMaxAggregateInputType = {
@@ -64,6 +68,7 @@ export type AttachmentMaxAggregateInputType = {
   entity?: true
   ticketId?: true
   commentId?: true
+  fileType?: true
 }
 
 export type AttachmentCountAggregateInputType = {
@@ -72,6 +77,7 @@ export type AttachmentCountAggregateInputType = {
   entity?: true
   ticketId?: true
   commentId?: true
+  fileType?: true
   _all?: true
 }
 
@@ -153,6 +159,7 @@ export type AttachmentGroupByOutputType = {
   entity: $Enums.AttachmentEntity
   ticketId: string | null
   commentId: string | null
+  fileType: string | null
   _count: AttachmentCountAggregateOutputType | null
   _min: AttachmentMinAggregateOutputType | null
   _max: AttachmentMaxAggregateOutputType | null
@@ -182,6 +189,7 @@ export type AttachmentWhereInput = {
   entity?: Prisma.EnumAttachmentEntityFilter<"Attachment"> | $Enums.AttachmentEntity
   ticketId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   commentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  fileType?: Prisma.StringNullableFilter<"Attachment"> | string | null
   ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
   comment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
 }
@@ -192,6 +200,7 @@ export type AttachmentOrderByWithRelationInput = {
   entity?: Prisma.SortOrder
   ticketId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileType?: Prisma.SortOrderInput | Prisma.SortOrder
   ticket?: Prisma.TicketOrderByWithRelationInput
   comment?: Prisma.CommentOrderByWithRelationInput
 }
@@ -205,6 +214,7 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   entity?: Prisma.EnumAttachmentEntityFilter<"Attachment"> | $Enums.AttachmentEntity
   ticketId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   commentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  fileType?: Prisma.StringNullableFilter<"Attachment"> | string | null
   ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
   comment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
 }, "id">
@@ -215,6 +225,7 @@ export type AttachmentOrderByWithAggregationInput = {
   entity?: Prisma.SortOrder
   ticketId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileType?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AttachmentCountOrderByAggregateInput
   _max?: Prisma.AttachmentMaxOrderByAggregateInput
   _min?: Prisma.AttachmentMinOrderByAggregateInput
@@ -229,12 +240,14 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   entity?: Prisma.EnumAttachmentEntityWithAggregatesFilter<"Attachment"> | $Enums.AttachmentEntity
   ticketId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
   commentId?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  fileType?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
 }
 
 export type AttachmentCreateInput = {
   id?: string
   name: string
   entity: $Enums.AttachmentEntity
+  fileType?: string | null
   ticket?: Prisma.TicketCreateNestedOneWithoutAttachmentsInput
   comment?: Prisma.CommentCreateNestedOneWithoutAttachmentsInput
 }
@@ -245,12 +258,14 @@ export type AttachmentUncheckedCreateInput = {
   entity: $Enums.AttachmentEntity
   ticketId?: string | null
   commentId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ticket?: Prisma.TicketUpdateOneWithoutAttachmentsNestedInput
   comment?: Prisma.CommentUpdateOneWithoutAttachmentsNestedInput
 }
@@ -261,6 +276,7 @@ export type AttachmentUncheckedUpdateInput = {
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   ticketId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyInput = {
@@ -269,12 +285,14 @@ export type AttachmentCreateManyInput = {
   entity: $Enums.AttachmentEntity
   ticketId?: string | null
   commentId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentUncheckedUpdateManyInput = {
@@ -283,6 +301,7 @@ export type AttachmentUncheckedUpdateManyInput = {
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   ticketId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentListRelationFilter = {
@@ -301,6 +320,7 @@ export type AttachmentCountOrderByAggregateInput = {
   entity?: Prisma.SortOrder
   ticketId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
+  fileType?: Prisma.SortOrder
 }
 
 export type AttachmentMaxOrderByAggregateInput = {
@@ -309,6 +329,7 @@ export type AttachmentMaxOrderByAggregateInput = {
   entity?: Prisma.SortOrder
   ticketId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
+  fileType?: Prisma.SortOrder
 }
 
 export type AttachmentMinOrderByAggregateInput = {
@@ -317,6 +338,7 @@ export type AttachmentMinOrderByAggregateInput = {
   entity?: Prisma.SortOrder
   ticketId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
+  fileType?: Prisma.SortOrder
 }
 
 export type AttachmentCreateNestedManyWithoutCommentInput = {
@@ -411,6 +433,7 @@ export type AttachmentCreateWithoutCommentInput = {
   id?: string
   name: string
   entity: $Enums.AttachmentEntity
+  fileType?: string | null
   ticket?: Prisma.TicketCreateNestedOneWithoutAttachmentsInput
 }
 
@@ -419,6 +442,7 @@ export type AttachmentUncheckedCreateWithoutCommentInput = {
   name: string
   entity: $Enums.AttachmentEntity
   ticketId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentCreateOrConnectWithoutCommentInput = {
@@ -456,12 +480,14 @@ export type AttachmentScalarWhereInput = {
   entity?: Prisma.EnumAttachmentEntityFilter<"Attachment"> | $Enums.AttachmentEntity
   ticketId?: Prisma.StringNullableFilter<"Attachment"> | string | null
   commentId?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  fileType?: Prisma.StringNullableFilter<"Attachment"> | string | null
 }
 
 export type AttachmentCreateWithoutTicketInput = {
   id?: string
   name: string
   entity: $Enums.AttachmentEntity
+  fileType?: string | null
   comment?: Prisma.CommentCreateNestedOneWithoutAttachmentsInput
 }
 
@@ -470,6 +496,7 @@ export type AttachmentUncheckedCreateWithoutTicketInput = {
   name: string
   entity: $Enums.AttachmentEntity
   commentId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentCreateOrConnectWithoutTicketInput = {
@@ -503,12 +530,14 @@ export type AttachmentCreateManyCommentInput = {
   name: string
   entity: $Enums.AttachmentEntity
   ticketId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentUpdateWithoutCommentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ticket?: Prisma.TicketUpdateOneWithoutAttachmentsNestedInput
 }
 
@@ -517,6 +546,7 @@ export type AttachmentUncheckedUpdateWithoutCommentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   ticketId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentUncheckedUpdateManyWithoutCommentInput = {
@@ -524,6 +554,7 @@ export type AttachmentUncheckedUpdateManyWithoutCommentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   ticketId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentCreateManyTicketInput = {
@@ -531,12 +562,14 @@ export type AttachmentCreateManyTicketInput = {
   name: string
   entity: $Enums.AttachmentEntity
   commentId?: string | null
+  fileType?: string | null
 }
 
 export type AttachmentUpdateWithoutTicketInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comment?: Prisma.CommentUpdateOneWithoutAttachmentsNestedInput
 }
 
@@ -545,6 +578,7 @@ export type AttachmentUncheckedUpdateWithoutTicketInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttachmentUncheckedUpdateManyWithoutTicketInput = {
@@ -552,6 +586,7 @@ export type AttachmentUncheckedUpdateManyWithoutTicketInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EnumAttachmentEntityFieldUpdateOperationsInput | $Enums.AttachmentEntity
   commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -562,6 +597,7 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   entity?: boolean
   ticketId?: boolean
   commentId?: boolean
+  fileType?: boolean
   ticket?: boolean | Prisma.Attachment$ticketArgs<ExtArgs>
   comment?: boolean | Prisma.Attachment$commentArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
@@ -572,6 +608,7 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   entity?: boolean
   ticketId?: boolean
   commentId?: boolean
+  fileType?: boolean
   ticket?: boolean | Prisma.Attachment$ticketArgs<ExtArgs>
   comment?: boolean | Prisma.Attachment$commentArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
@@ -582,6 +619,7 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   entity?: boolean
   ticketId?: boolean
   commentId?: boolean
+  fileType?: boolean
   ticket?: boolean | Prisma.Attachment$ticketArgs<ExtArgs>
   comment?: boolean | Prisma.Attachment$commentArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
@@ -592,9 +630,10 @@ export type AttachmentSelectScalar = {
   entity?: boolean
   ticketId?: boolean
   commentId?: boolean
+  fileType?: boolean
 }
 
-export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "entity" | "ticketId" | "commentId", ExtArgs["result"]["attachment"]>
+export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "entity" | "ticketId" | "commentId" | "fileType", ExtArgs["result"]["attachment"]>
 export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ticket?: boolean | Prisma.Attachment$ticketArgs<ExtArgs>
   comment?: boolean | Prisma.Attachment$commentArgs<ExtArgs>
@@ -620,6 +659,7 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     entity: $Enums.AttachmentEntity
     ticketId: string | null
     commentId: string | null
+    fileType: string | null
   }, ExtArgs["result"]["attachment"]>
   composites: {}
 }
@@ -1050,6 +1090,7 @@ export interface AttachmentFieldRefs {
   readonly entity: Prisma.FieldRef<"Attachment", 'AttachmentEntity'>
   readonly ticketId: Prisma.FieldRef<"Attachment", 'String'>
   readonly commentId: Prisma.FieldRef<"Attachment", 'String'>
+  readonly fileType: Prisma.FieldRef<"Attachment", 'String'>
 }
     
 
