@@ -27,7 +27,6 @@ export const passwordResetEvent = inngest.createFunction(
       user.email,
       passwordResetLink,
     );
-    console.log(passwordResetLink); // TODO: remove after validated email will be integrited
 
     if (result.error) {
       throw new Error(`${result.error.name}: ${result.error.message}`);

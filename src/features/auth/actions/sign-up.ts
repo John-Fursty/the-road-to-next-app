@@ -138,8 +138,6 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
       email,
     );
 
-    console.log(verificationCode);
-
     await inngest.send({
       name: "app/auth.sign-up",
       data: { userId: user.id },

@@ -55,8 +55,6 @@ export const passwordChange = async (
       name: "app/password.password-reset",
       data: { userId: user.id },
     });
-
-    console.log(passwordResetLink);
   } catch (error) {
     return fromErrorToAction(error, formData);
   }

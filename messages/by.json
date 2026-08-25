@@ -191,9 +191,10 @@
     "SignIn": "Увайсці",
     "SignUp": "Зарэгістравацца",
     "Accept": "Прыняць",
-    "Created": "створана",
+    "Created": "створаны",
     "Create": "Стварыць",
     "Delete": "Выдаліць",
+    "Updated": "перайменаваўся",
     "Comments": {
       "Title": "Стварыць каментар",
       "Description": "Будзе створаны новы каментар",
@@ -242,7 +243,9 @@
       "Members": "Удзельнікі",
       "MyRole": "Мая роля",
       "ActivateLabel": "Актываваць",
-      "SwitchLabel": "Пераключыць"
+      "SwitchLabel": "Пераключыць",
+      "EditLabel": "Перайменаваць клас",
+      "EditPlaceholder": "Увядзіце новае назву..."
     },
     "Ticket": {
       "NoTicketFound": "Матэрыялы не знойдзены",
@@ -332,7 +335,8 @@
     "PasswordDoNotMatch": "Паролі не супадаюць",
     "SuccessProfileChange": "Ваша імя карыстальніка было зменена",
     "ErrorNotInvitation": "Для рэгістрацыі неабходна сапраўднае запрашэнне",
-    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можаце змяніць сваю ролю, калі вы HeadAdmin. Вы можаце толькі пакінуць клас або выдаліць клас."
+    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можаце змяніць сваю ролю, калі вы HeadAdmin. Вы можаце толькі пакінуць клас або выдаліць клас.",
+    "ErrorInvalidClassName": "Некарэктная назва класа"
   },
 
   "Attachments": {
@@ -361,11 +365,13 @@
     "Description": "Гэта дзеянне немагчыма адмяніць. Пераканайцеся, што вы разумееце наступствы",
     "SubmitButton": "Пацвердзіць",
     "CancelButton": "Адмена",
+    "ToastUpdating": "Абнаўленне імя...",
     "ToastDeleting": "Выдаленне...",
     "TitleForce": "⚠️ Выдаліць уліковы запіс",
     "DescriptionForce": "Гэта апошні клас карыстальніка, таму гэта прывядзе да выдалення ўліковага запісу. Гэта дзеянне немагчыма адмяніць. Вы ўпэўнены, што жадаеце працягнуць?",
     "ToastDeletingForce": "Выдаленне ўліковага запісу...",
-    "SubmitButtonForce": "Так, выдаліць мой уліковы запіс"
+    "SubmitButtonForce": "Так, выдаліць мой уліковы запіс",
+    "EditButton": "Перайменаваць"
   },
 
   "FileInput": {

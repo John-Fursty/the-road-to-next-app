@@ -35,8 +35,6 @@ export const emailVerificationResend = async () => {
       verificationCode,
     );
 
-    console.log(verificationCode); // TODO: remove after validated email will be integrited
-
     if (result.error) {
       return toActionState("ERROR", t("errorToSend"));
     }

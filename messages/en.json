@@ -192,6 +192,7 @@
     "Created": "created",
     "Create": "Create",
     "Delete": "Delete",
+    "Updated": "renamed",
     "Comments": {
       "Title": "Create comment",
       "Description": "A new comment will be created",
@@ -240,7 +241,9 @@
       "Members": "Members",
       "MyRole": "My role",
       "ActivateLabel": "Activate",
-      "SwitchLabel": "Switch"
+      "SwitchLabel": "Switch",
+      "EditLabel": "Rename class",
+      "EditPlaceholder": "Type new name here..."
     },
     "Ticket": {
       "NoTicketFound": "No materials found",
@@ -330,7 +333,8 @@
     "PasswordDoNotMatch": "Passwords do not match",
     "SuccessProfileChange": "Your name has been changed",
     "ErrorNotInvitation": "A valid invitation is required to register",
-    "ErrorUpdateMembershipDeleteHeadAdmin": "You cannot change your role if you are the HeadAdmin. You can only leave the class or delete the class."
+    "ErrorUpdateMembershipDeleteHeadAdmin": "You cannot change your role if you are the HeadAdmin. You can only leave the class or delete the class.",
+    "ErrorInvalidClassName": "Invalid class name"
   },
 
   "Attachments": {
@@ -359,11 +363,13 @@
     "Description": "This action cannot be undone. Please make sure you understand the consequences",
     "SubmitButton": "Confirm",
     "CancelButton": "Cancel",
+    "ToastUpdating": "Updating name",
     "ToastDeleting": "Deleting...",
     "TitleForce": "⚠️ Delete account",
     "DescriptionForce": "This is the user's last class, so this will delete the account. This action cannot be undone. Are you sure you want to continue?",
     "ToastDeletingForce": "Deleting account...",
-    "SubmitButtonForce": "Yes, delete my account"
+    "SubmitButtonForce": "Yes, delete my account",
+    "EditButton": "Rename"
   },
 
   "FileInput": {

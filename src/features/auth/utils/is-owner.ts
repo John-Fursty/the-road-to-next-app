@@ -13,12 +13,12 @@ export const isOwner = (
     return false;
   }
 
-  if (!entity.userId) {
-    return false;
-  }
-
   if (isAdmin) {
     return true;
+  }
+
+  if (!entity.userId) {
+    return false;
   }
 
   if (entity.userId !== authUser.id) {

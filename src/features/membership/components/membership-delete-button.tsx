@@ -34,6 +34,8 @@ const MembershipDeleteButton = ({
   descriptionForce,
   toastDeletingForce,
   submitButtonForce,
+  submitButton,
+  toastDeleting,
 }: MembershipDeleteButtonProps) => {
   const router = useRouter();
   const [membershipCount, setMembershipCount] = useState<number | null>(null);
@@ -70,9 +72,9 @@ const MembershipDeleteButton = ({
     },
     title: isLastMembership ? titleForce : title,
     description: isLastMembership ? descriptionForce : description,
-    toastDeleting: isLastMembership ? toastDeletingForce : title,
+    toastDeleting: isLastMembership ? toastDeletingForce : toastDeleting,
     cancelButton,
-    submitButton: isLastMembership ? submitButtonForce : title,
+    submitButton: isLastMembership ? submitButtonForce : submitButton,
   });
 
   return (

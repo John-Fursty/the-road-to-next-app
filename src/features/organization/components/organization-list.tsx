@@ -21,6 +21,7 @@ import { membershipsPath } from "@/paths";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 import { OrganizationDeleteButton } from "./organization-delete-button";
 import { OrganizationSwitchButton } from "./organization-switch-button";
+import { OrganizationEditButton } from "./organization-edit-button";
 
 type OrganizationListProps = {
   limitedAccess?: boolean;
@@ -94,9 +95,16 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
             );
 
             const editButton = (
-              <Button variant="outline" size="icon">
-                <LucidePen className="w-4 h-4"></LucidePen>
-              </Button>
+              <OrganizationEditButton
+                organizationId={organization.id}
+                title={t("EditLabel")}
+                description={""}
+                toastUpdating={t2("ToastUpdating")}
+                cancelButton={t2("CancelButton")}
+                submitButton={t2("EditButton")}
+                currentName={organization.name}
+                inputPlaceholder={t("EditPlaceholder")}
+              ></OrganizationEditButton>
             );
 
             const leaveButton = (
@@ -105,13 +113,13 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
                 userId={organization.membershipByUser.userId}
                 title={t2("Title")}
                 description={t2("Description")}
-                toastDeleting={t2("SubmitButton")}
+                toastDeleting={t2("ToastDeleting")}
                 cancelButton={t2("CancelButton")}
-                submitButton={t2("ToastDeleting")}
+                submitButton={t2("SubmitButton")}
                 titleForce={t2("TitleForce")}
                 descriptionForce={t2("DescriptionForce")}
-                toastDeletingForce={t2("SubmitButtonForce")}
-                submitButtonForce={t2("ToastDeletingForce")}
+                toastDeletingForce={t2("ToastDeletingForce")}
+                submitButtonForce={t2("SubmitButton")}
               />
             );
 
@@ -119,10 +127,15 @@ const OrganizationList = async ({ limitedAccess }: OrganizationListProps) => {
               <OrganizationDeleteButton
                 organizationId={organization.id}
                 title={t2("Title")}
+                userId={organization.membershipByUser.userId}
                 description={t2("Description")}
-                toastDeleting={t2("SubmitButton")}
+                toastDeleting={t2("ToastDeleting")}
                 cancelButton={t2("CancelButton")}
-                submitButton={t2("ToastDeleting")}
+                submitButton={t2("SubmitButton")}
+                titleForce={t2("TitleForce")}
+                descriptionForce={t2("DescriptionForce")}
+                toastDeletingForce={t2("ToastDeletingForce")}
+                submitButtonForce={t2("SubmitButton")}
               />
             );
 

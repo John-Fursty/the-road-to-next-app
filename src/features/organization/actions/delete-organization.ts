@@ -12,9 +12,11 @@ import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 export const deleteOrganization = async (organizationId: string) => {
   const t = await getTranslations("ActionState");
 
-  await getAdminOrRedirect(organizationId);
+  const { user } = await getAdminOrRedirect(organizationId);
 
   const organizations = await getOrganizationsByUser();
+
+  const membershipsCount = organizations.length;
 
   const canDelete = organizations.some((organization) => {
     return organization.id === organizationId;
@@ -25,6 +27,25 @@ export const deleteOrganization = async (organizationId: string) => {
   }
 
   try {
+    if (membershipsCount == 1) {
+      await prisma.organization.delete({
+        where: {
+          id: organizationId,
+        },
+      });
+
+      await prisma.user.delete({
+        where: {
+          id: user.id,
+        },
+      });
+
+      return toActionState(
+        "SUCCESS",
+        user.id ? t("SuccessDeleteMembership") : t("SuccessDeleteOrganization"),
+      );
+    }
+
     await prisma.organization.delete({
       where: {
         id: organizationId,

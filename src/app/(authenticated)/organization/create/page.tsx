@@ -10,7 +10,11 @@ const OrganizationCreatePage = async () => {
   const t2 = await getTranslations("Components");
   const auth = await getAuthOrRedirect();
   if (auth.activeOrganization?.membershipByUser.membershipRole !== "ADMIN") {
-    redirect(signInPath());
+    if (
+      auth.activeOrganization?.membershipByUser.membershipRole !== "HEADADMIN"
+    ) {
+      redirect(signInPath());
+    }
   }
 
   return (

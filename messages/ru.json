@@ -189,9 +189,10 @@
     "SignIn": "Войти",
     "SignUp": "Зарегистрироваться",
     "Accept": "Принять",
-    "Created": "создано",
+    "Created": "создан",
     "Create": "Создать",
     "Delete": "Удалить",
+    "Updated": "переименовался",
     "Comments": {
       "Title": "Создать комментарий",
       "Description": "Будет создан новый комментарий",
@@ -240,7 +241,9 @@
       "Members": "Участники",
       "MyRole": "Моя роль",
       "ActivateLabel": "Активировать",
-      "SwitchLabel": "Переключить"
+      "SwitchLabel": "Переключить",
+      "EditLabel": "Переименовать класс",
+      "EditPlaceholder": "Введите новое название..."
     },
     "Ticket": {
       "NoTicketFound": "Материалы не найдены",
@@ -330,7 +333,8 @@
     "PasswordDoNotMatch": "Пароли не совпадают",
     "SuccessProfileChange": "Ваше имя было изменено",
     "ErrorNotInvitation": "Для регистрации необходимо действительное приглашение",
-    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можете изменить свою роль, если вы HeadAdmin. Вы можете только покинуть класс или удалить класс."
+    "ErrorUpdateMembershipDeleteHeadAdmin": "Вы не можете изменить свою роль, если вы HeadAdmin. Вы можете только покинуть класс или удалить класс.",
+    "ErrorInvalidClassName": "Некорректное название класса"
   },
 
   "Attachments": {
@@ -359,11 +363,13 @@
     "Description": "Это действие невозможно отменить. Убедитесь, что вы понимаете последствия",
     "SubmitButton": "Подтвердить",
     "CancelButton": "Отмена",
+    "ToastUpdating": "Обновление имени...",
     "ToastDeleting": "Удаление...",
     "TitleForce": "⚠️ Удалить аккаунт",
     "DescriptionForce": "Это последний класс пользователя, так что это приведёт к удалению аккаунта. Это действие невозможно отменить. Вы уверены, что хотите продолжить?",
     "ToastDeletingForce": "Удаление аккаунта...",
-    "SubmitButtonForce": "Да, удалить мой аккаунт"
+    "SubmitButtonForce": "Да, удалить мой аккаунт",
+    "EditButton": "Переименовать"
   },
 
   "FileInput": {

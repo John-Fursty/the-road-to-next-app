@@ -23,8 +23,6 @@ export const deleteMembership = async ({
 
   const membershipsCount = organizations.length;
 
-  console.log(organizationId);
-
   const memberships = await getMemberships(organizationId);
 
   // Check if it's the last membership

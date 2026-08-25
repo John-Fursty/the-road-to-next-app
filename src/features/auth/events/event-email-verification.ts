@@ -31,8 +31,6 @@ export const emailVerificationEvent = inngest.createFunction(
       verificationCode,
     );
 
-    console.log(verificationCode); // TODO: remove after validated email will be integrited
-
     if (result.error) {
       throw new Error(`${result.error.name}: ${result.error.message}`);
     }

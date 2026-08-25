@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
 } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
+import { LucideLoaderCircle } from "lucide-react";
 
 type UseConfirmDialogProps = {
   title: string;
@@ -33,6 +34,8 @@ type UseConfirmDialogProps = {
     | React.ReactElement<{ onClick?: () => void }>
     | ((isPending: boolean) => React.ReactElement<{ onClick?: () => void }>);
   onSuccess?: (actionState: ActionState) => void;
+  renderContent?: (props: { isPending: boolean }) => React.ReactNode;
+  children?: (props: { isPending: boolean }) => React.ReactNode;
 };
 
 const useConfirmDialog = ({
@@ -43,6 +46,9 @@ const useConfirmDialog = ({
   submitButton,
   action,
   trigger,
+  onSuccess,
+  renderContent,
+  children,
 }: UseConfirmDialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -72,12 +78,15 @@ const useConfirmDialog = ({
         toast.dismiss(toastRef.current);
       }
     };
-  }, [isPending, toastDeleting]); // Added toastDeleting
+  }, [isPending, toastDeleting]);
 
   useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
       if (actionState.message) {
         toast.success(actionState.message);
+        if (onSuccess) {
+          onSuccess(actionState);
+        }
       }
     },
     onError: ({ actionState }) => {
@@ -87,18 +96,35 @@ const useConfirmDialog = ({
     },
   });
 
+  const content = renderContent || children;
+  const customContent = content ? content({ isPending }) : null;
+
   const dialog = (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
+          {description ? (
+            <AlertDialogDescription>{description}</AlertDialogDescription>
+          ) : null}
         </AlertDialogHeader>
+
+        {customContent && <div>{customContent}</div>}
+
         <AlertDialogFooter>
           <AlertDialogCancel>{cancelButton}</AlertDialogCancel>
           <AlertDialogAction asChild>
             <form action={formAction}>
-              <Button type="submit">{submitButton}</Button>
+              <Button type="submit" disabled={isPending}>
+                {isPending ? (
+                  <>
+                    <LucideLoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                    {submitButton}
+                  </>
+                ) : (
+                  submitButton
+                )}
+              </Button>
             </form>
           </AlertDialogAction>
         </AlertDialogFooter>

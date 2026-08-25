@@ -34,8 +34,6 @@ export const passwordForgot = async (
 
     const passwordResetLink = await generatePasswordResetLink(user.id);
 
-    console.log(passwordResetLink); //TODO: replace with email
-
     await inngest.send({
       name: "app/password.password-reset",
       data: { userId: user.id },

@@ -26,8 +26,6 @@ export const createAttachments = async ({
 
       const fileType = file.name.split(".").pop()?.toLowerCase() || "";
 
-      console.log(fileType);
-
       const attachment = await attachmentData.createAttachment({
         name: file.name,
         entity,

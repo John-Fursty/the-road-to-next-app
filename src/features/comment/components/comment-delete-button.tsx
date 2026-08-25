@@ -38,7 +38,6 @@ const CommentDeleteButton = ({
       </Button>
     ),
     onSuccess: () => {
-      console.log("DEEEEEEEEEEEEEEEEEEEELTED");
       onDeleteComment?.(commentId);
     },
     title,

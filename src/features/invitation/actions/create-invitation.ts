@@ -45,8 +45,6 @@ export const createInvitation = async (
       return toActionState("ERROR", t("ErrorCreateInvitation"));
     }
 
-    // TODO: invite by email link to join organization
-
     const emailInvitationLink = await generateInvitationLink(
       user.id,
       organizationId,
@@ -62,8 +60,6 @@ export const createInvitation = async (
         emailInvitationLink,
       },
     });
-
-    console.log(emailInvitationLink);
   } catch (error) {
     return fromErrorToAction(error);
   }

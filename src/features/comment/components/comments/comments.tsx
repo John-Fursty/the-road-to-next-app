@@ -54,9 +54,7 @@ const Comments = ({
   }, [fetchNextPage, hasNextPage, inView, isFetchingNextPage]);
 
   const handleDelete = async () => {
-    console.log("Удаление начато");
     await resetAndRefetch();
-    console.log("resetAndRefetch завершён");
   };
 
   return (
