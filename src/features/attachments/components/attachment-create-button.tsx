@@ -33,6 +33,8 @@ const AttachmentCreateButton = ({
 
   const [open, setOpen] = useState(false);
 
+  console.log("🔍 Dialog open state:", open);
+
   const handleSuccess = () => {
     onCreateAttachment?.();
     setOpen(false);

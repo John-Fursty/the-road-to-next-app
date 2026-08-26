@@ -23,11 +23,14 @@ const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
 
   const { user, activeOrganization } = await getAuthOrRedirect();
 
-  const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
-    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
+  // const isAdmin =
+  //   activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+  //   activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
-  if (!isAdmin) {
+  const isSuperAdmin =
+    user.email == "admin@admin.com" || user.email == "r_natalyaa@mail.ru";
+
+  if (!isSuperAdmin) {
     redirect(ticketsByOrganizationPath());
   }
 
@@ -49,6 +52,8 @@ const TicketsPage = async ({ searchParams }: TicketsPageProps) => {
             deadline={t2("Deadline")}
             edit={t2("Edit")}
             create={t2("Create")}
+            commentsEnabledLabel={t2("CommentsEnabled")}
+            commentsDisabledLabel={t2("CommentsDisabled")}
           />
         }
       />

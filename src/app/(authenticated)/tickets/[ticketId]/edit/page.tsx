@@ -61,6 +61,8 @@ const ticketEditPage = async ({ params }: TicketEditPageProps) => {
               deadline={t2("Deadline")}
               edit={t2("Edit")}
               create={t2("Create")}
+              commentsEnabledLabel={t2("CommentsEnabled")}
+              commentsDisabledLabel={t2("CommentsDisabled")}
             />
           }
         />

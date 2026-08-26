@@ -80,11 +80,11 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.9.0
+ * Prisma Client JS version: 7.9.1
  * Query Engine version: e922089b7d7502aff4249d5da3420f6fa55fc6ad
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.9.0",
+  client: "7.9.1",
   engine: "e922089b7d7502aff4249d5da3420f6fa55fc6ad"
 }
 
@@ -405,6 +405,8 @@ export const ModelName = {
   EmailVerificationToken: 'EmailVerificationToken',
   PasswordResetToken: 'PasswordResetToken',
   Session: 'Session',
+  ResourceSection: 'ResourceSection',
+  ResourceLink: 'ResourceLink',
   Comment: 'Comment',
   Ticket: 'Ticket',
   Attachment: 'Attachment'
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "credential" | "invitation" | "membership" | "user" | "emailVerificationToken" | "passwordResetToken" | "session" | "comment" | "ticket" | "attachment"
+    modelProps: "organization" | "credential" | "invitation" | "membership" | "user" | "emailVerificationToken" | "passwordResetToken" | "session" | "resourceSection" | "resourceLink" | "comment" | "ticket" | "attachment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1019,6 +1021,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ResourceSection: {
+      payload: Prisma.$ResourceSectionPayload<ExtArgs>
+      fields: Prisma.ResourceSectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResourceSectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResourceSectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        findFirst: {
+          args: Prisma.ResourceSectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResourceSectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        findMany: {
+          args: Prisma.ResourceSectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>[]
+        }
+        create: {
+          args: Prisma.ResourceSectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        createMany: {
+          args: Prisma.ResourceSectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResourceSectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>[]
+        }
+        delete: {
+          args: Prisma.ResourceSectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        update: {
+          args: Prisma.ResourceSectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResourceSectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResourceSectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResourceSectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResourceSectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceSectionPayload>
+        }
+        aggregate: {
+          args: Prisma.ResourceSectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResourceSection>
+        }
+        groupBy: {
+          args: Prisma.ResourceSectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResourceSectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResourceSectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResourceSectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResourceLink: {
+      payload: Prisma.$ResourceLinkPayload<ExtArgs>
+      fields: Prisma.ResourceLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResourceLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResourceLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.ResourceLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResourceLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        findMany: {
+          args: Prisma.ResourceLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>[]
+        }
+        create: {
+          args: Prisma.ResourceLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        createMany: {
+          args: Prisma.ResourceLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResourceLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.ResourceLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        update: {
+          args: Prisma.ResourceLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResourceLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResourceLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResourceLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResourceLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.ResourceLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResourceLink>
+        }
+        groupBy: {
+          args: Prisma.ResourceLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResourceLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResourceLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResourceLinkCountAggregateOutputType> | number
+        }
+      }
+    }
     Comment: {
       payload: Prisma.$CommentPayload<ExtArgs>
       fields: Prisma.CommentFieldRefs
@@ -1368,6 +1518,31 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const ResourceSectionScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResourceSectionScalarFieldEnum = (typeof ResourceSectionScalarFieldEnum)[keyof typeof ResourceSectionScalarFieldEnum]
+
+
+export const ResourceLinkScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  url: 'url',
+  logo: 'logo',
+  sectionId: 'sectionId',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResourceLinkScalarFieldEnum = (typeof ResourceLinkScalarFieldEnum)[keyof typeof ResourceLinkScalarFieldEnum]
+
+
 export const CommentScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -1388,7 +1563,8 @@ export const TicketScalarFieldEnum = {
   status: 'status',
   deadline: 'deadline',
   userId: 'userId',
-  organizationId: 'organizationId'
+  organizationId: 'organizationId',
+  commentsEnabled: 'commentsEnabled'
 } as const
 
 export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
@@ -1500,6 +1676,20 @@ export type ListEnumMembershipRoleFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'TicketStatus'
  */
 export type EnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus'>
@@ -1528,16 +1718,16 @@ export type ListEnumAttachmentEntityFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
- * Reference to a field of type 'Int'
+ * Reference to a field of type 'Float'
  */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
 /**
- * Reference to a field of type 'Int[]'
+ * Reference to a field of type 'Float[]'
  */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -1699,6 +1889,8 @@ export type GlobalOmitConfig = {
   emailVerificationToken?: Prisma.EmailVerificationTokenOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   session?: Prisma.SessionOmit
+  resourceSection?: Prisma.ResourceSectionOmit
+  resourceLink?: Prisma.ResourceLinkOmit
   comment?: Prisma.CommentOmit
   ticket?: Prisma.TicketOmit
   attachment?: Prisma.AttachmentOmit

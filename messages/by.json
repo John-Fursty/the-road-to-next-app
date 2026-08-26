@@ -11,7 +11,7 @@
   },
 
   "TicketBounty": {
-    "Logo": "Сайт настаўніцы інфарматыкі Рыбачонак Наталлі Віктараўны"
+    "Logo": "Сайт настаўніцы інфарматыкі Рыбачонак Наталіі Віктараўны"
   },
 
   "Pagination": {
@@ -22,17 +22,16 @@
 
   "Sidebar": {
     "Admin": {
-      "FirstSection": "Усе матэрыялы",
+      "FirstSection": "Метадычныя матэрыялы",
       "SecondSection": "Матэрыялы класа",
-      "ThirdSection": "Мае матэрыялы",
-      "FourthSection": "Уліковы запіс",
-      "FifthSection": "Мае класы"
+      "SecondAddedSection": "Карысныя матэрыялы",
+      "ThirdSection": "Уліковы запіс",
+      "FourthSection": "Мае класы"
     },
     "Member": {
-      "FirstSection": "Усе матэрыялы",
-      "SecondSection": "Матэрыялы класа",
-      "ThirdSection": "Уліковы запіс",
-      "FourthSection": "Клас"
+      "FirstSection": "Матэрыялы класа",
+      "SecondAddedSection": "Карысныя матэрыялы",
+      "SecondSection": "Клас"
     }
   },
 
@@ -154,6 +153,11 @@
     "Home": {
       "Title": "Усе матэрыялы",
       "Description": "Матэрыялы ад усіх у адным месцы"
+    },
+
+    "Resource": {
+      "UFMaterialLabel": "Карысныя матэрыялы",
+      "UFMaterialDescription": "Тут размешчаны спасылкі на карысныя рэсурсы"
     }
   },
 
@@ -202,6 +206,22 @@
       "Label": "Каментар",
       "Placeholder": "Што ў вас на думцы",
       "Tickets": "Матэрыялы"
+    },
+    "Resource": {
+      "AddSection": "Дадаць раздзел",
+      "AddNewSection": "Дадаць новы раздзел",
+      "AddSectionPlaceholder": "Назва раздзела, напрыклад: ІІ для музыкі",
+      "CreatingLoading": "Стварэнне...",
+      "AddingLoading": "Даданне...",
+      "AddResourceLabel": "Дадаць рэсурс",
+      "CreateSection": "Стварыць раздзел",
+      "NoSections": "Няма раздзелаў",
+      "NoResources": "Няма рэсурсаў",
+      "NoSectionsLabel": "Націсніце \"Дадаць раздзел\", каб стварыць першы",
+      "AddResource": "Дадаць рэсурс у",
+      "NameLabel": "Назва нейронкі, напрыклад: DeepSeek",
+      "LinkLabel": "Спасылка, напрыклад: https://chat.deepseek.com/",
+      "LinkEmodzi": "Лагатып (эмодзі ці URL), напрыклад: 🎬"
     },
     "Credential": {
       "ButtonCreate": "Стварыць ключ доступу",
@@ -257,11 +277,13 @@
       "ToastUpdating": "Абнаўленне статусу...",
       "Title": "Назва",
       "Content": "Змест",
-      "Deadline": "Тэрмін",
+      "Deadline": "Дата",
       "Edit": "Рэдагаваць",
       "Create": "Стварыць",
       "AuthorBy": "ад",
-      "SearchTickets": "Шукаць матэрыялы..."
+      "SearchTickets": "Шукаць матэрыялы...",
+      "CommentsEnabled": "Уключыць каментары",
+      "CommentsDisabled": "Адключыць каментары"
     }
   },
 
@@ -302,6 +324,9 @@
     "ErrorNotOwner": "Вы не з'яўляецеся ўладальнікам гэтага аб'екта",
     "ErrorNotFound": "Аб'ект не знойдзены",
     "ErrorNotAuthorized": "Не аўтарызаваны",
+    "ErrorNotResourceId": "ID рэсурса абавязковы",
+    "ErrorNotSectionId": "ID раздзела абавязковы",
+    "ErrorNoTitle": "Назва абавязковая",
     "ErrorCreateComment": "Каментар не створаны",
     "SuccessCreateComment": "Каментар створаны",
     "SuccessDeleteComment": "Каментар выдалены",

@@ -22,17 +22,16 @@
 
   "Sidebar": {
     "Admin": {
-      "FirstSection": "All materials",
+      "FirstSection": "Methodological materials",
       "SecondSection": "Class materials",
-      "ThirdSection": "My materials",
-      "FourthSection": "Account",
-      "FifthSection": "My classes"
+      "SecondAddedSection": "Useful materials",
+      "ThirdSection": "Account",
+      "FourthSection": "My classes"
     },
     "Member": {
-      "FirstSection": "All materials",
-      "SecondSection": "Class materials",
-      "ThirdSection": "Account",
-      "FourthSection": "Class"
+      "FirstSection": "Class materials",
+      "SecondAddedSection": "Useful materials",
+      "SecondSection": "Class"
     }
   },
   "Profile": {
@@ -152,6 +151,11 @@
     "Home": {
       "Title": "All materials",
       "Description": "Materials from everyone in one place"
+    },
+
+    "Resource": {
+      "UFMaterialLabel": "Useful materials",
+      "UFMaterialDescription": "Useful resources are provided here."
     }
   },
 
@@ -200,6 +204,22 @@
       "Label": "Comment",
       "Placeholder": "What's on your mind",
       "Tickets": "Materials"
+    },
+    "Resource": {
+      "AddSection": "Add section",
+      "AddNewSection": "Add new section",
+      "AddSectionPlaceholder": "Section title, e.g.: AI for Music",
+      "CreatingLoading": "Creating...",
+      "AddingLoading": "Adding...",
+      "AddResourceLabel": "Add resource",
+      "CreateSection": "Create section",
+      "NoSections": "No sections",
+      "NoResources": "No resources",
+      "NoSectionsLabel": "Click \"Add section\" to create your first one",
+      "AddResource": "Add resource to",
+      "NameLabel": "Neural network name, e.g.: DeepSeek",
+      "LinkLabel": "URL, e.g.: https://chat.deepseek.com/",
+      "LinkEmodzi": "Logo (emoji or URL), e.g.: 🎬"
     },
     "Credential": {
       "ButtonCreate": "Create access key",
@@ -255,11 +275,13 @@
       "ToastUpdating": "Updating status...",
       "Title": "Title",
       "Content": "Content",
-      "Deadline": "Deadline",
+      "Deadline": "Date",
       "Edit": "Edit",
       "Create": "Create",
       "AuthorBy": "by",
-      "SearchTickets": "Search materials..."
+      "SearchTickets": "Search materials...",
+      "CommentsEnabled": "Enable comments",
+      "CommentsDisabled": "Disable comments"
     }
   },
 
@@ -299,8 +321,12 @@
     "SuccessTicetCreated": "Material created",
     "ErrorNotOwner": "You are not the owner of this object",
     "ErrorNotFound": "Object not found",
+    "ErrorNotResourceId": "Resource ID is required",
+    "ErrorNotSectionId": "Section ID is required",
+    "ErrorNoTitle": "Title is required",
     "ErrorNotAuthorized": "Not authorized",
     "ErrorCreateComment": "Comment not created",
+    "ErrorAddResource": "Failed to add resource:",
     "SuccessCreateComment": "Comment created",
     "SuccessDeleteComment": "Comment deleted",
     "ErrorDeleteComment": "Not authorized",

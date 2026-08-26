@@ -23,6 +23,28 @@
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.book-cover-animate {
+  animation: float 4s ease-in-out infinite;
+}
+
+.book-cover-animate:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.book-cover-animate:nth-child(3) {
+  animation-delay: 2s;
+}
+
 @keyframes header-from-top {
   from {
     transform: translateY(-100%);

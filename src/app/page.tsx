@@ -16,7 +16,6 @@ const HomePage = ({ searchParams }: HomePageProps) => {
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Heading title={t("Title")} description={t("Description")} />
-
       <Suspense fallback={<Spinner />}>
         <TicketList searchParams={searchParamsCache.parse(searchParams)} />
       </Suspense>

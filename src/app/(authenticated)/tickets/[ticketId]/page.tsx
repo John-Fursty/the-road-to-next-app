@@ -41,6 +41,8 @@ const TicketPage = async ({ params }: TicketPageProps) => {
     notFound();
   }
 
+  const isComments = ticket.commentsEnabled;
+
   return (
     <div className="flex-1 flex flex-col gap-y-8">
       <Breadcrumbs
@@ -65,17 +67,19 @@ const TicketPage = async ({ params }: TicketPageProps) => {
           }
           referencedTickets={<ReferencedTickets ticketId={ticket.id} />}
           comments={
-            <Comments
-              ticketId={ticket.id}
-              paginatedComments={paginatedComments}
-              Title={t("Title")}
-              Description={t("Description")}
-              Placeholder={t("Placeholder")}
-              Label={t("Label")}
-              NoMoreComment={t("NoMoreComment")}
-              canCreateComment={canCreateComment}
-              isAdmin={isAdmin}
-            />
+            isComments ? (
+              <Comments
+                ticketId={ticket.id}
+                paginatedComments={paginatedComments}
+                Title={t("Title")}
+                Description={t("Description")}
+                Placeholder={t("Placeholder")}
+                Label={t("Label")}
+                NoMoreComment={t("NoMoreComment")}
+                canCreateComment={canCreateComment}
+                isAdmin={isAdmin}
+              />
+            ) : null
           }
         />
       </div>

@@ -11,7 +11,7 @@
   },
 
   "TicketBounty": {
-    "Logo": "Сайт учителя информатики Рыбачёнок Натальи Викторовны"
+    "Logo": "Сайт учителя информатики Рыбачёнок Наталии Викторовны"
   },
 
   "Pagination": {
@@ -22,17 +22,16 @@
 
   "Sidebar": {
     "Admin": {
-      "FirstSection": "Все материалы",
+      "FirstSection": "Методические материалы",
       "SecondSection": "Материалы класса",
-      "ThirdSection": "Мои материалы",
-      "FourthSection": "Аккаунт",
-      "FifthSection": "Мои классы"
+      "SecondAddedSection": "Полезные материалы",
+      "ThirdSection": "Аккаунт",
+      "FourthSection": "Мои классы"
     },
     "Member": {
-      "FirstSection": "Все материалы",
-      "SecondSection": "Материалы класса",
-      "ThirdSection": "Аккаунт",
-      "FourthSection": "Класс"
+      "FirstSection": "Материалы класса",
+      "SecondAddedSection": "Полезные материалы",
+      "SecondSection": "Класс"
     }
   },
   "Profile": {
@@ -152,6 +151,11 @@
     "Home": {
       "Title": "Все материалы",
       "Description": "Материалы от всех в одном месте"
+    },
+
+    "Resource": {
+      "UFMaterialLabel": "Полезные материалы",
+      "UFMaterialDescription": "Здесь размещенны ссылки на полезные ресурсы"
     }
   },
 
@@ -200,6 +204,22 @@
       "Label": "Комментарий",
       "Placeholder": "Что у вас на уме",
       "Tickets": "Материалы"
+    },
+    "Resource": {
+      "AddSection": "Добавить раздел",
+      "AddNewSection": "Добавить новый раздел",
+      "AddSectionPlaceholder": "Название раздела, например: ИИ для музыки",
+      "CreatingLoading": "Создание...",
+      "AddingLoading": "Добавление...",
+      "AddResourceLabel": "Добавить ресурс",
+      "CreateSection": "Создать раздел",
+      "NoSections": "Нет разделов",
+      "NoResources": "Нет ресурсов",
+      "NoSectionsLabel": "Нажмите \"Добавить раздел\" чтобы создать первый",
+      "AddResource": "Добавить ресурс в",
+      "NameLabel": "Название нейронки, например: Deepseek",
+      "LinkLabel": "Ссылка, например: https://chat.deepseek.com/",
+      "LinkEmodzi": "Логотип (эмодзи или URL), например: 🎬"
     },
     "Credential": {
       "ButtonCreate": "Создать ключ доступа",
@@ -255,11 +275,13 @@
       "ToastUpdating": "Обновление статуса...",
       "Title": "Название",
       "Content": "Содержание",
-      "Deadline": "Срок",
+      "Deadline": "Дата",
       "Edit": "Редактировать",
       "Create": "Создать",
       "AuthorBy": "от",
-      "SearchTickets": "Искать материалы..."
+      "SearchTickets": "Искать материалы...",
+      "CommentsEnabled": "Включить комментарии",
+      "CommentsDisabled": "Отключить комментарии"
     }
   },
 
@@ -300,6 +322,9 @@
     "ErrorNotOwner": "Вы не являетесь владельцем этого объекта",
     "ErrorNotFound": "Объект не найден",
     "ErrorNotAuthorized": "Не авторизован",
+    "ErrorNotResourceId": "ID ресурса обязателен",
+    "ErrorNotSectionId": "ID раздела обязателен",
+    "ErrorNoTitle": "Название обязательно",
     "ErrorCreateComment": "Комментарий не создан",
     "SuccessCreateComment": "Комментарий создан",
     "SuccessDeleteComment": "Комментарий удалён",

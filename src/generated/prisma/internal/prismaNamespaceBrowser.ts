@@ -59,6 +59,8 @@ export const ModelName = {
   EmailVerificationToken: 'EmailVerificationToken',
   PasswordResetToken: 'PasswordResetToken',
   Session: 'Session',
+  ResourceSection: 'ResourceSection',
+  ResourceLink: 'ResourceLink',
   Comment: 'Comment',
   Ticket: 'Ticket',
   Attachment: 'Attachment'
@@ -168,6 +170,31 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const ResourceSectionScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResourceSectionScalarFieldEnum = (typeof ResourceSectionScalarFieldEnum)[keyof typeof ResourceSectionScalarFieldEnum]
+
+
+export const ResourceLinkScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  url: 'url',
+  logo: 'logo',
+  sectionId: 'sectionId',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResourceLinkScalarFieldEnum = (typeof ResourceLinkScalarFieldEnum)[keyof typeof ResourceLinkScalarFieldEnum]
+
+
 export const CommentScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -188,7 +215,8 @@ export const TicketScalarFieldEnum = {
   status: 'status',
   deadline: 'deadline',
   userId: 'userId',
-  organizationId: 'organizationId'
+  organizationId: 'organizationId',
+  commentsEnabled: 'commentsEnabled'
 } as const
 
 export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]

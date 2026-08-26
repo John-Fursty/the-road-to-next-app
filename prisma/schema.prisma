@@ -26,7 +26,6 @@ model Credential {
   lastUsed DateTime?
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   organizationId String
-
 }
 
 model Invitation {
@@ -119,6 +118,31 @@ model Session {
   @@index([userId])
 }
 
+model ResourceSection {
+  id        String           @id @default(cuid())
+  title     String
+  order     Int              @default(0)
+  resources ResourceLink[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@map("resource_sections")
+}
+
+model ResourceLink {
+  id         String   @id @default(cuid())
+  name       String
+  url        String
+  logo       String?
+  sectionId  String
+  section    ResourceSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  order      Int              @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("resource_links")
+}
+
 model Comment {
   id String @id @default(cuid())
   createdAt DateTime @default(now())
@@ -146,6 +170,7 @@ model Ticket {
   organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   organizationId     String
   comments           Comment[]
+  commentsEnabled Boolean @default(true)
   attachments        Attachment[]
   referencedTickets  Ticket[] @relation("TicketReferences")
   referencingTickets Ticket[] @relation("TicketReferences")

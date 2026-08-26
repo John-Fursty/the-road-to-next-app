@@ -19,6 +19,7 @@ type CommentCreateFormProps = {
   onCreateComment?: (comment: CommentWithMetadata | undefined) => void;
   label: string;
   placeholder: string;
+  isAdmin: boolean;
 };
 
 const CommentCreateForm = ({
@@ -26,6 +27,7 @@ const CommentCreateForm = ({
   onCreateComment,
   label,
   placeholder,
+  isAdmin,
 }: CommentCreateFormProps) => {
   const [actionState, action] = useActionState(
     createComment.bind(null, ticketId),
@@ -43,8 +45,17 @@ const CommentCreateForm = ({
       <Textarea name="content" placeholder={placeholder}></Textarea>
       <FieldError name="content" actionState={actionState} />
 
-      <FileInput name="files" id="files" multiple accept={ACCEPTED.join(",")} />
-      <FieldError actionState={actionState} name="files"></FieldError>
+      {isAdmin ? (
+        <>
+          <FileInput
+            name="files"
+            id="files"
+            multiple
+            accept={ACCEPTED.join(",")}
+          />
+          <FieldError actionState={actionState} name="files"></FieldError>
+        </>
+      ) : null}
 
       <SubmitButton label={label} />
     </Form>

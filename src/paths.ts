@@ -26,6 +26,8 @@ export const invitationPath = (organizationId: string) =>
 export const credentialsPath = (organizationId: string) =>
   `/organization/${organizationId}/credentials`;
 
+export const usefulTicketsPath = () => "/useful-material";
+
 export const ticketsPath = () => "/tickets";
 export const ticketsByOrganizationPath = () => "/tickets/organization";
 export const ticketPath = (ticketId: string) => `/tickets/${ticketId}`;

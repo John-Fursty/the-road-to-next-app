@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useActionState, useRef, useState } from "react";
 import {
   DatePicker,
   ImperativeHandleFromDatePicker,
@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Ticket } from "@/generated/prisma/client";
 import { upsertTicket } from "../actions/upsert-ticket";
+import { CustomSwitch } from "@/components/ui/custom-switch";
 
 type TicketUpsertFormProps = {
   ticket?: Ticket;
@@ -22,6 +23,8 @@ type TicketUpsertFormProps = {
   edit: string;
   deadline: string;
   create: string;
+  commentsEnabledLabel: string;
+  commentsDisabledLabel: string;
 };
 
 export const TicketUpsertForm = ({
@@ -31,6 +34,8 @@ export const TicketUpsertForm = ({
   deadline,
   edit,
   create,
+  commentsEnabledLabel,
+  commentsDisabledLabel,
 }: TicketUpsertFormProps) => {
   const [actionState, action] = useActionState(
     upsertTicket.bind(null, ticket?.id),
@@ -39,6 +44,10 @@ export const TicketUpsertForm = ({
 
   const dataPickerImperativeHandleRef =
     useRef<ImperativeHandleFromDatePicker>(null);
+
+  const [commentsEnabled, setCommentsEnabled] = useState(
+    ticket?.commentsEnabled ?? true,
+  );
 
   const handleSuccess = () => {
     dataPickerImperativeHandleRef.current?.reset();
@@ -64,22 +73,45 @@ export const TicketUpsertForm = ({
         defaultValue={
           (actionState.payload?.get("content") as string) ?? ticket?.content
         }
-      ></Textarea>
+      />
       <FieldError actionState={actionState} name="content" />
 
-      <div className="flex gap-x-2 mb-1">
-        <div className="w-1/2 flex flex-col gap-y-1">
-          <Label htmlFor="deadline">{deadline}</Label>
-          <DatePicker
-            /* key={actionState.timestamp} */ id="deadline"
-            defaultValue={
-              (actionState.payload?.get("deadline") as string) ??
-              ticket?.deadline
-            }
-            name="deadline"
-            imperativeHandleRef={dataPickerImperativeHandleRef}
-          />
-          <FieldError actionState={actionState} name="deadline" />
+      <div className="flex flex-col gap-y-2">
+        <div className="flex gap-x-2">
+          <div className="w-1/2 flex flex-col gap-y-1 mr-10">
+            <Label htmlFor="deadline">{deadline}</Label>
+            <DatePicker
+              id="deadline"
+              defaultValue={
+                (actionState.payload?.get("deadline") as string) ??
+                ticket?.deadline
+              }
+              name="deadline"
+              imperativeHandleRef={dataPickerImperativeHandleRef}
+            />
+            <FieldError actionState={actionState} name="deadline" />
+          </div>
+
+          <div className="w-1/2 flex flex-col gap-y-1">
+            <Label htmlFor="commentsEnabled">
+              {commentsEnabled ? commentsEnabledLabel : commentsDisabledLabel}
+            </Label>
+            <div className="flex items-center gap-x-3 pt-1">
+              <CustomSwitch
+                id="commentsEnabled"
+                name="commentsEnabled"
+                checked={commentsEnabled}
+                onCheckedChange={setCommentsEnabled}
+                size="md" // sm | md | lg | xl
+                color="danger" // primary | success | warning | danger
+              />
+            </div>
+            <input
+              type="hidden"
+              name="commentsEnabled"
+              value={String(commentsEnabled)}
+            />
+          </div>
         </div>
       </div>
 

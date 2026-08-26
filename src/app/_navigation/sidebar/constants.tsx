@@ -3,6 +3,7 @@
 import {
   LucideBook,
   LucideBookCopy,
+  LucideBookOpen,
   LucideCircleUser,
   LucideLibrary,
   LucideUsers,
@@ -14,6 +15,7 @@ import {
   organizationsPath,
   ticketsByOrganizationPath,
   ticketsPath,
+  usefulTicketsPath,
 } from "@/paths";
 import { NavItem } from "./types";
 
@@ -33,18 +35,18 @@ export const useNavItems = (isAdmin: boolean): NavItem[] => {
         href: ticketsByOrganizationPath(),
       },
       {
-        title: t("Admin.ThirdSection"),
-        icon: <LucideBook />,
-        href: ticketsPath(),
+        title: t("Admin.SecondAddedSection"),
+        icon: <LucideBookOpen />,
+        href: usefulTicketsPath(),
       },
       {
         separator: true,
-        title: t("Admin.FourthSection"),
+        title: t("Admin.ThirdSection"),
         icon: <LucideCircleUser />,
         href: accountProfilePath(),
       },
       {
-        title: t("Admin.FifthSection"),
+        title: t("Admin.FourthSection"),
         icon: <LucideUsers />,
         href: organizationsPath(),
       },
@@ -53,22 +55,17 @@ export const useNavItems = (isAdmin: boolean): NavItem[] => {
     return [
       {
         title: t("Member.FirstSection"),
-        icon: <LucideLibrary />,
-        href: homePath(),
-      },
-      {
-        title: t("Member.SecondSection"),
         icon: <LucideBookCopy />,
         href: ticketsByOrganizationPath(),
       },
       {
-        separator: true,
-        title: t("Member.ThirdSection"),
-        icon: <LucideCircleUser />,
-        href: accountProfilePath(),
+        title: t("Member.SecondAddedSection"),
+        icon: <LucideBookOpen />,
+        href: usefulTicketsPath(),
       },
       {
-        title: t("Member.FourthSection"),
+        separator: true,
+        title: t("Member.SecondSection"),
         icon: <LucideUsers />,
         href: organizationsPath(),
       },

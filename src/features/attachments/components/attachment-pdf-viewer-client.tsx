@@ -1,4 +1,3 @@
-// app/components/PDFViewerClient.tsx
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,7 @@ export const PDFViewerClient = ({
   const [pageNumber, setPageNumber] = useState(1);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const [pageWidth, setPageWidth] = useState(800);
+  const [scale, setScale] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,18 +62,21 @@ export const PDFViewerClient = ({
   }, [url]);
 
   useEffect(() => {
-    const updateWidth = () => {
+    const updateScale = () => {
       if (containerRef.current) {
         const containerWidth = containerRef.current.clientWidth;
-        // Пакідаем больш месца для padding
-        const newWidth = Math.min(Math.max(containerWidth - 60, 300), 800);
-        setPageWidth(newWidth);
+        const baseWidth = 600;
+        const newScale = Math.max(
+          Math.min((containerWidth - 60) / baseWidth, 1.5),
+          0.5,
+        );
+        setScale(newScale);
       }
     };
 
-    updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
+    updateScale();
+    window.addEventListener("resize", updateScale);
+    return () => window.removeEventListener("resize", updateScale);
   }, []);
 
   const file = useMemo(() => fileUrl, [fileUrl]);
@@ -91,9 +93,8 @@ export const PDFViewerClient = ({
     <div className="flex flex-col items-center gap-4">
       <div
         ref={containerRef}
-        className="border rounded-lg overflow-auto h-[600px] w-full bg-gray-50"
+        className="border rounded-lg overflow-auto h-150 w-full bg-gray-50"
       >
-        {/* Дадаем padding зверху і знізу для прадухілення абрэзкі */}
         <div className="flex items-center justify-center min-h-full py-8 px-4">
           <Document
             file={file}
@@ -106,7 +107,7 @@ export const PDFViewerClient = ({
             <Page
               pageNumber={pageNumber}
               className="shadow-lg"
-              width={pageWidth}
+              scale={scale}
               loading={<Spinner size="small" />}
               renderTextLayer={true}
               renderAnnotationLayer={true}

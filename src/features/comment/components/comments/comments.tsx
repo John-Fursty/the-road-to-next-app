@@ -69,6 +69,7 @@ const Comments = ({
               onCreateComment={resetAndRefetch}
               placeholder={Placeholder}
               label={Label}
+              isAdmin={isAdmin}
             />
           }
         />

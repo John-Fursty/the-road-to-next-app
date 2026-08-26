@@ -37,7 +37,7 @@ const SidebarClient = ({ isAdmin }: SidebarClientProps) => {
       className={cn(
         "sidebar-from-left h-screen border-r pt-24",
         isTransition && "duration-200",
-        isOpen ? "md:w-60 w-19.5" : "w-19.5",
+        isOpen ? "md:w-70 w-19.5" : "w-19.5",
       )}
       onMouseEnter={() => handleToggle(true)}
       onMouseLeave={() => handleToggle(false)}

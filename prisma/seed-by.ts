@@ -28,18 +28,21 @@ const tickets = [
     content: "Гэта першы матэрыял з базы даных",
     status: "DONE" as const,
     deadline: "2026-05-07",
+    commentsEnabled: true,
   },
   {
     title: "Матэрыял 2",
     content: "Гэта другі матэрыял з базы даных",
     status: "OPEN" as const,
     deadline: "2026-05-07",
+    commentsEnabled: false,
   },
   {
     title: "Матэрыял 3",
     content: "Гэта трэці матэрыял з базы даных",
     status: "IN_PROGRESS" as const,
     deadline: "2026-05-07",
+    commentsEnabled: true,
   },
 ];
 
@@ -65,7 +68,7 @@ const seed = async () => {
     },
   });
 
-  const passwordHash = await hash("geheimnis");
+  const passwordHash = await hash("geheimnisilovedasha");
 
   const dbUsers = await prisma.user.createManyAndReturn({
     data: users.map((user) => ({

@@ -82,6 +82,16 @@ export type PasswordResetToken = Prisma.PasswordResetTokenModel
  */
 export type Session = Prisma.SessionModel
 /**
+ * Model ResourceSection
+ * 
+ */
+export type ResourceSection = Prisma.ResourceSectionModel
+/**
+ * Model ResourceLink
+ * 
+ */
+export type ResourceLink = Prisma.ResourceLinkModel
+/**
  * Model Comment
  * 
  */
