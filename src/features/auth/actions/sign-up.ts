@@ -68,14 +68,26 @@ export const signUp = async (
     // console.log(username, email, password);
 
     const passwordHash = await hash(password);
+    let user;
 
-    const user = await prisma.user.create({
-      data: {
-        username,
-        email,
-        passwordHash,
-      },
-    });
+    if (organizationId) {
+      user = await prisma.user.create({
+        data: {
+          username,
+          email,
+          passwordHash,
+          emailVerified: true,
+        },
+      });
+    } else {
+      user = await prisma.user.create({
+        data: {
+          username,
+          email,
+          passwordHash,
+        },
+      });
+    }
 
     if (organizationId) {
       const existing = await prisma.membership.findUnique({
