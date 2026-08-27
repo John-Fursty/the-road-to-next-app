@@ -19,9 +19,13 @@ export const deleteTicket = async (id: string) => {
   const t2 = await getTranslations("Cookies");
 
   const { user, activeOrganization } = await getAuthOrRedirect();
-  const isAdmin =
-    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
-    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
+
+  // const isAdmin =
+  //   activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+  //   activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
+
+  const isSuperAdmin =
+    user.email == "admin@admin.com" || user.email == "r_natalyaa@mail.ru";
 
   try {
     const ticket = await prisma.ticket.findUnique({
@@ -30,7 +34,7 @@ export const deleteTicket = async (id: string) => {
       },
     });
 
-    if (!ticket || !isOwner(user, ticket, isAdmin)) {
+    if (!ticket || !isOwner(user, ticket, isSuperAdmin)) {
       return toActionState("ERROR", t("ErrorNotAuthorized"));
     }
 

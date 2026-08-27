@@ -10,9 +10,15 @@ type AttachmentsProps = {
   entityId: string;
   entity: AttachmentEntity;
   isOwner: boolean;
+  isAdmin: boolean;
 };
 
-const Attachments = async ({ entityId, entity, isOwner }: AttachmentsProps) => {
+const Attachments = async ({
+  entityId,
+  entity,
+  isOwner,
+  isAdmin,
+}: AttachmentsProps) => {
   const attachments = await getAttachments(entityId, entity);
   const t = await getTranslations("Attachments");
   const t2 = await getTranslations("ConfirmDialog");
@@ -25,6 +31,7 @@ const Attachments = async ({ entityId, entity, isOwner }: AttachmentsProps) => {
         <>
           <AttachmentList
             attachments={attachments}
+            isAdmin={isAdmin}
             buttons={(attachmentId) => [
               ...(isOwner
                 ? [

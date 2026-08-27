@@ -6,8 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { usefulTicketsPath } from "@/paths";
 import { getTranslations } from "next-intl/server";
 import { toActionState } from "@/components/form/utils/to-action-state";
+import { deleteLogo } from "@/lib/blob";
 
-export const deleteResource = async (id: string) => {
+export const deleteResource = async (resourceId: string) => {
   const t = await getTranslations("ActionState");
   const { activeOrganization } = await getAuthOrRedirect();
 
@@ -18,12 +19,25 @@ export const deleteResource = async (id: string) => {
   if (!isAdmin) {
     return toActionState("ERROR", t("ErrorNotAuthorized"));
   }
-  if (!id) {
+
+  if (!resourceId) {
     return toActionState("ERROR", t("ErrorNotResourceId"));
   }
 
+  const resource = await prisma.resourceLink.findUnique({
+    where: { id: resourceId },
+  });
+
+  if (!resource) {
+    return toActionState("ERROR", t("ErrorNotResourceId"));
+  }
+
+  if (resource.logo) {
+    await deleteLogo(resource.logo);
+  }
+
   await prisma.resourceLink.delete({
-    where: { id },
+    where: { id: resourceId },
   });
 
   revalidatePath(usefulTicketsPath());

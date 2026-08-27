@@ -4,7 +4,10 @@ import { useActionState } from "react";
 import { Form } from "@/components/form/form";
 import { FieldError } from "@/components/form/form-error";
 import { SubmitButton } from "@/components/form/submit-button";
-import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
+import {
+  ActionState,
+  EMPTY_ACTION_STATE,
+} from "@/components/form/utils/to-action-state";
 import { Input } from "@/components/ui/input";
 import { signUp } from "../actions/sign-up";
 
@@ -14,6 +17,7 @@ type SignUpFormProps = {
   passwordPlaceholder: string;
   confirmPasswordPlaceholder: string;
   signUpLabel: string;
+  organizationId?: string;
 };
 
 const SignUpForm = ({
@@ -22,8 +26,19 @@ const SignUpForm = ({
   passwordPlaceholder,
   confirmPasswordPlaceholder,
   signUpLabel,
+  organizationId,
 }: SignUpFormProps) => {
-  const [actionState, action] = useActionState(signUp, EMPTY_ACTION_STATE);
+  // const [actionState, action] = useActionState(
+  //   organizationId ? signUp.bind(null, organizationId) : signUp,
+  //   EMPTY_ACTION_STATE,
+  // );
+  const [actionState, action] = useActionState(
+    async (state: ActionState, formData: FormData) => {
+      // Передаём organizationId, state, formData (соответствует сигнатуре signUp)
+      return signUp(state, formData, organizationId);
+    },
+    EMPTY_ACTION_STATE,
+  );
 
   return (
     <Form action={action} actionState={actionState}>

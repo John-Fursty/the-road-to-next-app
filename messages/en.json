@@ -239,7 +239,16 @@
       "InvitedAt": "Invited",
       "InvitedBy": "Invited by",
       "Placeholder": "No invitations for this class",
-      "ButtonSubmit": "Invite"
+      "ButtonSubmit": "Invite",
+      "Auth": {
+        "ButtonCreate": "Create account",
+        "Description": "Create an account for a student with already verified email",
+        "Email": "Email",
+        "ButtonSubmit": "Create",
+        "UsernamePlaceholder": "Username",
+        "PasswordPlaceholder": "Password",
+        "ConfirmPasswordPlaceholder": "Confirm password"
+      }
     },
     "Memberships": {
       "Username": "Username",

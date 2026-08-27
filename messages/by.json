@@ -241,7 +241,16 @@
       "InvitedAt": "Запрошаны",
       "InvitedBy": "Кім запрошаны",
       "Placeholder": "Няма запрашэнняў для гэтага класа",
-      "ButtonSubmit": "Запрасіць"
+      "ButtonSubmit": "Запрасіць",
+      "Auth": {
+        "ButtonCreate": "Стварыць уліковы запіс",
+        "Description": "Стварыце ўліковы запіс для вучня з ужо верыфіцараванай поштай",
+        "Email": "Email",
+        "ButtonSubmit": "Стварыць",
+        "UsernamePlaceholder": "Імя карыстальніка",
+        "PasswordPlaceholder": "Пароль",
+        "ConfirmPasswordPlaceholder": "Пацвердзіце пароль"
+      }
     },
     "Memberships": {
       "Username": "Імя карыстальніка",

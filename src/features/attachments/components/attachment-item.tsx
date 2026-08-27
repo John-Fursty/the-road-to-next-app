@@ -8,17 +8,27 @@ import { useTranslations } from "next-intl";
 type AttachmentItemProps = {
   attachment: Attachment;
   buttons: React.ReactNode[];
+  isAdmin?: boolean;
 };
 
-const AttachmentItem = ({ attachment, buttons }: AttachmentItemProps) => {
+const AttachmentItem = ({
+  attachment,
+  buttons,
+  isAdmin,
+}: AttachmentItemProps) => {
   const t = useTranslations("Attachments");
+  let href = "#";
+
+  if (isAdmin) {
+    href = attachmentDownoloadPath(attachment.id);
+  }
 
   return (
     <>
       <div className="flex justify-between items-center">
         <Link
           className="flex gap-x-2 items-center text-sm truncate"
-          href={attachmentDownoloadPath(attachment.id)}
+          href={href}
         >
           <LucideArrowUpRightFromSquare className="w-4 h-4" />
           {attachment.name}

@@ -239,7 +239,16 @@
       "InvitedAt": "Приглашён",
       "InvitedBy": "Кем приглашён",
       "Placeholder": "Нет приглашений для этого класса",
-      "ButtonSubmit": "Пригласить"
+      "ButtonSubmit": "Пригласить",
+      "Auth": {
+        "ButtonCreate": "Создать учетную запись",
+        "Description": "Создайте учетную запись для ученика с уже верифицированной почтой",
+        "Email": "Email",
+        "ButtonSubmit": "Создать",
+        "UsernamePlaceholder": "Имя пользователя",
+        "PasswordPlaceholder": "Пароль",
+        "ConfirmPasswordPlaceholder": "Подтвердите пароль"
+      }
     },
     "Memberships": {
       "Username": "Имя пользователя",

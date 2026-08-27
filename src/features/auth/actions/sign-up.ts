@@ -15,7 +15,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { inngest } from "@/lib/inngest";
 import { lucia } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
-import { emailVerificationPath } from "@/paths";
+import { emailVerificationPath, organizationsPath } from "@/paths";
 import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 
 const signUpScheme = z
@@ -45,7 +45,11 @@ const signUpScheme = z
     }
   });
 
-export const signUp = async (_actionate: ActionState, formData: FormData) => {
+export const signUp = async (
+  _actionate: ActionState,
+  formData: FormData,
+  organizationId?: string,
+) => {
   const t = await getTranslations("ActionState");
 
   try {
@@ -56,7 +60,9 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
     );
 
     if (!invitationEmail || invitationEmail !== email) {
-      return toActionState("ERROR", t("ErrorNotInvitation"));
+      if (!organizationId) {
+        return toActionState("ERROR", t("ErrorNotInvitation"));
+      }
     }
 
     // console.log(username, email, password);
@@ -71,13 +77,34 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
       },
     });
 
+    if (organizationId) {
+      const existing = await prisma.membership.findUnique({
+        where: {
+          membershipId: {
+            userId: user.id,
+            organizationId: organizationId,
+          },
+        },
+      });
+      if (!existing) {
+        await prisma.membership.create({
+          data: {
+            userId: user.id,
+            organizationId: organizationId,
+            membershipRole: "MEMBER",
+            isActive: true,
+          },
+        });
+      }
+    }
+
     const invitations = await prisma.invitation.findMany({
       where: {
         email,
       },
     });
 
-    if (invitations.length < 2) {
+    if (invitations.length == 1) {
       await prisma.$transaction([
         prisma.invitation.deleteMany({
           where: {
@@ -133,11 +160,6 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
       }
     }
 
-    const verificationCode = await generateEmailVerificationCode(
-      user.id,
-      email,
-    );
-
     await inngest.send({
       name: "app/auth.sign-up",
       data: { userId: user.id },
@@ -155,18 +177,20 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
     //   sessionCookie.attributes,
     // );
 
-    const session = await lucia.createSession(user.id, {});
-    const sessionCookie = lucia.createSessionCookie(session.id);
+    if (!organizationId) {
+      const session = await lucia.createSession(user.id, {});
+      const sessionCookie = lucia.createSessionCookie(session.id);
 
-    const cookieStore = await cookies();
+      const cookieStore = await cookies();
 
-    cookieStore.set(
-      sessionCookie.name,
-      sessionCookie.value,
-      sessionCookie.attributes,
-    );
+      cookieStore.set(
+        sessionCookie.name,
+        sessionCookie.value,
+        sessionCookie.attributes,
+      );
 
-    await deleteCookieByKey("invitation_email");
+      await deleteCookieByKey("invitation_email");
+    }
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -180,6 +204,10 @@ export const signUp = async (_actionate: ActionState, formData: FormData) => {
     }
 
     return fromErrorToAction(error, formData);
+  }
+
+  if (organizationId) {
+    redirect(organizationsPath());
   }
 
   redirect(emailVerificationPath());

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Trash2, Plus, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,13 +17,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 interface SectionProps {
-  section: ResourceSection & {
-    resources: ResourceLink[];
-  };
+  section: ResourceSection & { resources: ResourceLink[] };
   onDeleteSection: (id: string) => void;
   onAddResource: (
     sectionId: string,
-    resource: { name: string; url: string; logo?: string },
+    formData: FormData,
   ) => Promise<ResourceLink>;
   onDeleteResource: (sectionId: string, resourceId: string) => void;
   isSuperAdmin: boolean;
@@ -42,26 +40,31 @@ export const Section = ({
   const [isCreating, setIsCreating] = useState(false);
   const [newResourceName, setNewResourceName] = useState("");
   const [newResourceUrl, setNewResourceUrl] = useState("");
-  const [newResourceLogo, setNewResourceLogo] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
-  const handleAddResource = async () => {
-    if (!newResourceName.trim() || !newResourceUrl.trim()) return;
+  const handleAddResource = async (formData: FormData) => {
+    const name = formData.get("name") as string;
+    const url = formData.get("url") as string;
+    if (!name.trim() || !url.trim()) return;
+
     try {
       setIsCreating(true);
-      await onAddResource(section.id, {
-        name: newResourceName.trim(),
-        url: newResourceUrl.trim(),
-        logo: newResourceLogo.trim() || "🔗",
-      });
+      await onAddResource(section.id, formData);
       setNewResourceName("");
       setNewResourceUrl("");
-      setNewResourceLogo("");
+      setSelectedFile(null);
       setIsDialogOpen(false);
     } catch (error) {
-      throw error; //return toActionState("ERROR", t2("ErrorAddResource"));
+      console.error(error);
     } finally {
       setIsCreating(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    handleAddResource(formData);
   };
 
   return (
@@ -85,33 +88,47 @@ export const Section = ({
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>
-                  `{t("AddResource")} "{section.title}" `
+                  {t("AddResource")} "{section.title}"
                 </DialogTitle>
               </DialogHeader>
-              <div className="space-y-4 pt-4">
+              <form onSubmit={handleSubmit} className="space-y-4 pt-4">
                 <Input
+                  name="name"
                   placeholder={t("NameLabel")}
                   value={newResourceName}
                   onChange={(e) => setNewResourceName(e.target.value)}
                   disabled={isCreating}
+                  required
                 />
                 <Input
+                  name="url"
                   placeholder={t("LinkLabel")}
                   value={newResourceUrl}
                   onChange={(e) => setNewResourceUrl(e.target.value)}
                   disabled={isCreating}
+                  required
                 />
-                <Input
-                  placeholder={t("LinkEmodzi")}
-                  value={newResourceLogo}
-                  onChange={(e) => setNewResourceLogo(e.target.value)}
-                  disabled={isCreating}
-                />
-                <Button
-                  onClick={handleAddResource}
-                  className="w-full"
-                  disabled={isCreating}
-                >
+                <div>
+                  <label className="block text-sm font-medium text-muted-foreground mb-1">
+                    {t("LogoImage") || "Логотип (изображение)"}
+                  </label>
+                  <Input
+                    type="file"
+                    name="logoFile"
+                    accept="image/jpeg,image/png,image/webp,image/svg+xml"
+                    onChange={(e) =>
+                      setSelectedFile(e.target.files?.[0] || null)
+                    }
+                    disabled={isCreating}
+                  />
+                  {selectedFile && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {selectedFile.name} (
+                      {(selectedFile.size / 1024).toFixed(0)} KB)
+                    </p>
+                  )}
+                </div>
+                <Button type="submit" className="w-full" disabled={isCreating}>
                   {isCreating ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -121,7 +138,7 @@ export const Section = ({
                     t("AddResourceLabel")
                   )}
                 </Button>
-              </div>
+              </form>
             </DialogContent>
           </Dialog>
           {isSuperAdmin ? (

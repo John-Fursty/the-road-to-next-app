@@ -62,10 +62,12 @@ export const ResourcesSection = ({
 
   const handleCreateResource = async (
     sectionId: string,
-    resource: { name: string; url: string; logo?: string },
+    formData: FormData,
   ) => {
     try {
-      const newResource = await createResource({ sectionId, ...resource });
+      formData.append("sectionId", sectionId);
+
+      const newResource = await createResource(formData);
 
       setSections((prev) =>
         prev.map((section) =>

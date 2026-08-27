@@ -19,11 +19,11 @@ type TicketPageProps = {
 const TicketPage = async ({ params }: TicketPageProps) => {
   const t = await getTranslations("Components.Comments");
 
-  const auth = await getAuthOrRedirect();
+  const { activeOrganization } = await getAuthOrRedirect();
 
   const isAdmin =
-    auth.activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
-    auth.activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
+    activeOrganization?.membershipByUser.membershipRole === "ADMIN" ||
+    activeOrganization?.membershipByUser.membershipRole === "HEADADMIN";
 
   const { ticketId } = await params;
 
@@ -63,6 +63,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
               entityId={ticket.id}
               entity="TICKET"
               isOwner={ticket.isOwner || isAdmin}
+              isAdmin={isAdmin}
             />
           }
           referencedTickets={<ReferencedTickets ticketId={ticket.id} />}
