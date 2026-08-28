@@ -221,7 +221,8 @@
       "AddResource": "Дадаць рэсурс у",
       "NameLabel": "Назва нейронкі, напрыклад: DeepSeek",
       "LinkLabel": "Спасылка, напрыклад: https://chat.deepseek.com/",
-      "LinkEmodzi": "Лагатып (эмодзі ці URL), напрыклад: 🎬"
+      "LinkEmodzi": "Лагатып (эмодзі ці URL), напрыклад: 🎬",
+      "LogoImage": "Лагатып (выява)"
     },
     "Credential": {
       "ButtonCreate": "Стварыць ключ доступу",

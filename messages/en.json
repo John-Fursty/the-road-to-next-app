@@ -219,7 +219,8 @@
       "AddResource": "Add resource to",
       "NameLabel": "Neural network name, e.g.: DeepSeek",
       "LinkLabel": "URL, e.g.: https://chat.deepseek.com/",
-      "LinkEmodzi": "Logo (emoji or URL), e.g.: 🎬"
+      "LinkEmodzi": "Logo (emoji or URL), e.g.: 🎬",
+      "LogoImage": "Logo (image)"
     },
     "Credential": {
       "ButtonCreate": "Create access key",
